@@ -1,29 +1,186 @@
 {
-  "_note": "Single source of truth for the Urdu narration / subtitles and the seven clip time ranges (seconds). {k}...{/k} marks highlighted English keywords.",
-  "clips": [
-    {"n": 1, "name": "Opening hook",                      "t0": 0,  "t1": 8},
-    {"n": 2, "name": "Breaking the myth",                 "t0": 8,  "t1": 17},
-    {"n": 3, "name": "Understanding the reality",         "t0": 17, "t1": 26},
-    {"n": 4, "name": "Real student achievements",         "t0": 26, "t1": 36},
-    {"n": 5, "name": "The PTE perspective",               "t0": 36, "t1": 46},
-    {"n": 6, "name": "Change your mindset",               "t0": 46, "t1": 57},
-    {"n": 7, "name": "International future & brand reveal","t0": 57, "t1": 74}
+ "offset": 0.4,
+ "clips": [
+  {
+   "n": 1,
+   "name": "Opening hook",
+   "t0": 0.0,
+   "t1": 5.56
+  },
+  {
+   "n": 2,
+   "name": "Breaking the myth",
+   "t0": 5.56,
+   "t1": 17.56
+  },
+  {
+   "n": 3,
+   "name": "Understanding the reality",
+   "t0": 17.56,
+   "t1": 33.48
+  },
+  {
+   "n": 4,
+   "name": "Real student achievements",
+   "t0": 33.48,
+   "t1": 43.22
+  },
+  {
+   "n": 5,
+   "name": "The PTE perspective",
+   "t0": 43.22,
+   "t1": 56.66
+  },
+  {
+   "n": 6,
+   "name": "Change your mindset",
+   "t0": 56.66,
+   "t1": 66.08
+  },
+  {
+   "n": 7,
+   "name": "International future & brand reveal",
+   "t0": 66.08,
+   "t1": 84.0
+  }
+ ],
+ "cues": {
+  "listening": 20.42,
+  "reading": 21.34,
+  "writing": 22.26,
+  "speaking": 23.66,
+  "band75": 40.08,
+  "band80": 41.14,
+  "speed": 50.3,
+  "accuracy": 50.86,
+  "task": 52.18,
+  "english": 59.42,
+  "strategy": 61.98,
+  "practice": 64.62,
+  "future": 71.1,
+  "brand": 74.32,
+  "duration": 84.0
+ },
+ "subs": [
+  [
+   0.4,
+   1.81,
+   "آپ کی {k}English{/k} اچھی ہے…"
   ],
-  "subs": [
-    [0.6,  4.2,  "آپ کی {k}English{/k} اچھی ہے…"],
-    [4.2,  7.8,  "لیکن کیا آپ کا {k}IELTS score{/k} بھی اتنا ہی اچھا ہوگا؟"],
-    [8.2,  12.4, "بہت سے {k}students{/k} سمجھتے ہیں کہ {k}IELTS{/k} اور {k}PTE{/k} بس ایک {k}basic English test{/k} ہے۔"],
-    [12.4, 16.8, "اگر {k}English{/k} آتی ہے تو {k}score{/k} خود آ جائے گا… لیکن حقیقت کچھ اور ہے۔"],
-    [17.2, 21.2, "{k}IELTS{/k} میں چار {k}skills{/k} ہیں: {k}Listening, Reading, Writing{/k} اور {k}Speaking{/k}۔"],
-    [21.2, 25.8, "ہر ایک کا {k}format{/k} الگ ہے، اور {k}time management{/k} بہت ضروری ہے۔"],
-    [26.2, 31.0, "صحیح {k}preparation{/k} اور {k}strategy{/k} کے ساتھ ہمارے {k}students{/k} نے"],
-    [31.0, 35.8, "{k}IELTS{/k} میں {k}7.5{/k} اور {k}8.0 Bands{/k} حاصل کیے ہیں۔"],
-    [36.2, 40.4, "{k}PTE{/k} بھی صرف {k}English{/k} نہیں۔ یہ ایک {k}computer-based test{/k} ہے،"],
-    [40.4, 45.8, "جہاں {k}speed, accuracy{/k} اور ہر {k}task{/k} کی سمجھ آپ کا {k}score{/k} بناتی ہے۔"],
-    [46.2, 50.8, "اس لیے اپنی سوچ بدلیں۔ {k}English{/k} کے ساتھ صحیح {k}strategy{/k}"],
-    [50.8, 56.6, "اور مسلسل {k}practice{/k}… یہی آپ کو آپ کے {k}target score{/k} تک لے جاتی ہے۔"],
-    [57.2, 61.6, "کیونکہ ایک اچھا {k}score{/k} صرف ایک نمبر نہیں…"],
-    [61.6, 65.6, "یہ آپ کے {k}international future{/k} کا پہلا قدم ہے۔"],
-    [66.4, 71.8, "{k}OrbisNexa Consultancy{/k} — آپ کا سفر صحیح {k}guidance{/k} سے شروع ہوتا ہے۔"]
+  [
+   1.86,
+   5.51,
+   "لیکن کیا آپ کا {k}IELTS score{/k} بھی اتنا ہی اچھا ہوگا؟"
+  ],
+  [
+   5.56,
+   9.209999999999999,
+   "بہت سے {k}students{/k} سمجھتے ہیں کہ {k}IELTS{/k} اور {k}PTE{/k}"
+  ],
+  [
+   9.26,
+   11.01,
+   "بس ایک {k}basic English test{/k} ہیں۔"
+  ],
+  [
+   11.06,
+   14.629999999999999,
+   "اگر {k}English{/k} آتی ہے تو اچھا {k}score{/k} خود ہی آ جائے گا…"
+  ],
+  [
+   14.68,
+   17.509999999999998,
+   "لیکن حقیقت اس سے کچھ مختلف ہے۔"
+  ],
+  [
+   17.56,
+   20.37,
+   "{k}IELTS{/k} میں چار اہم {k}skills{/k} ہوتی ہیں:"
+  ],
+  [
+   20.42,
+   24.509999999999998,
+   "{k}Listening, Reading, Writing{/k} اور {k}Speaking{/k}۔"
+  ],
+  [
+   24.56,
+   27.689999999999998,
+   "اور ان چاروں میں صرف {k}English{/k} جاننا کافی نہیں ہوتا،"
+  ],
+  [
+   27.74,
+   30.349999999999998,
+   "بلکہ ہر {k}task{/k} کا {k}format{/k} سمجھنا"
+  ],
+  [
+   30.4,
+   33.43,
+   "اور وقت کا صحیح استعمال کرنا بھی بہت ضروری ہے۔"
+  ],
+  [
+   33.48,
+   38.290000000000006,
+   "صحیح {k}preparation{/k}، مسلسل {k}practice{/k} اور بہتر {k}strategy{/k} کے ساتھ"
+  ],
+  [
+   38.34,
+   43.17,
+   "ہمارے {k}students{/k} {k}IELTS{/k} میں {k}7.5{/k} اور {k}8.0 Bands{/k} تک حاصل کر چکے ہیں۔"
+  ],
+  [
+   43.22,
+   46.910000000000004,
+   "دوسری طرف {k}PTE{/k} بھی صرف {k}English{/k} کا ٹیسٹ نہیں ہے۔"
+  ],
+  [
+   46.96,
+   49.230000000000004,
+   "یہ ایک {k}computer-based{/k} امتحان ہے،"
+  ],
+  [
+   49.28,
+   54.07,
+   "جہاں آپ کی {k}speed, accuracy{/k} اور ہر {k}task{/k} کو سمجھنے کی صلاحیت"
+  ],
+  [
+   54.12,
+   56.61,
+   "آپ کے {k}score{/k} میں اہم کردار ادا کرتی ہے۔"
+  ],
+  [
+   56.66,
+   58.59,
+   "تو اب اپنی سوچ بدلیں۔"
+  ],
+  [
+   58.64,
+   60.650000000000006,
+   "صرف {k}English{/k} سیکھنا کافی نہیں،"
+  ],
+  [
+   60.7,
+   63.57,
+   "بلکہ صحیح {k}strategy{/k} کے ساتھ تیاری کرنا"
+  ],
+  [
+   63.62,
+   66.03,
+   "اور مسلسل {k}practice{/k} کرنا بھی ضروری ہے۔"
+  ],
+  [
+   66.08,
+   69.51,
+   "کیونکہ ایک اچھا {k}score{/k} صرف ایک نمبر نہیں ہوتا،"
+  ],
+  [
+   69.56,
+   74.27,
+   "بلکہ یہ آپ کے {k}international future{/k} کی طرف پہلا قدم ہوتا ہے۔"
+  ],
+  [
+   74.32,
+   82.11,
+   "{k}OrbisNexa Consultancy{/k} — آپ کا سفر صحیح {k}guidance{/k} کے ساتھ"
   ]
+ ]
 }

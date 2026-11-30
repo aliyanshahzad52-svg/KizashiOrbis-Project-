@@ -1,16 +1,17 @@
 """Assemble reel.html: shot list (which graded still plays when, with which camera move) + script."""
 import json
 
-SHOTS = [  # id (image name), t0, t1, move
-    ("c1_face", 0.0, 4.6, "in"), ("c1_hall", 4.6, 8.0, "l"),
-    ("c2_books", 8.0, 12.3, "out"), ("c2_screen", 12.3, 17.0, "in"),
-    ("c1_hall", 17.0, 19.3, "up"),
-    ("c3_listen", 19.3, 20.95, "in"), ("c3_read", 20.95, 22.6, "r"), ("c3_write", 22.6, 24.25, "in"), ("c3_speak", 24.25, 26.0, "l"),
-    ("c4_celebrate", 26.0, 36.0, "in"),
-    ("c5_pte", 36.0, 41.0, "r"), ("c5_mic", 41.0, 46.0, "in"),
-    ("c6_practice", 46.0, 51.5, "out"), ("c6_library", 51.5, 57.0, "up"),
-    ("c7_plane", 57.0, 59.4, "r"), ("c7_airport", 59.4, 61.2, "in"), ("c7_luggage", 61.2, 63.0, "l"),
-    ("c7_city", 63.0, 64.6, "out"), ("c7_campus", 64.6, 65.6, "in"), ("c7_walk", 65.6, 66.6, "in"),
+SHOTS = [  # image (graded still in bg/), t0, t1, camera move - timed to the voiceover (script.json)
+    ("c1_face", 0.0, 3.2, "in"), ("c1_hall", 3.2, 5.56, "l"),
+    ("c2_books", 5.56, 9.3, "out"), ("c2_screen", 9.3, 14.7, "in"), ("c1_face_b", 14.7, 17.56, "out"),
+    ("c1_hall_b", 17.56, 20.42, "up"),
+    ("c3_listen", 20.42, 21.34, "in"), ("c3_read", 21.34, 22.26, "r"), ("c3_write", 22.26, 23.66, "in"), ("c3_speak", 23.66, 24.56, "l"),
+    ("c2_screen_b", 24.56, 27.74, "in"), ("c3_write_b", 27.74, 30.4, "r"), ("c6_practice_b", 30.4, 33.48, "out"),
+    ("c6_library_b", 33.48, 37.9, "up"), ("c4_celebrate", 37.9, 43.22, "in"),
+    ("c5_pte", 43.22, 48.9, "r"), ("c5_mic", 48.9, 53.0, "in"), ("c5_pte_b", 53.0, 56.66, "out"),
+    ("c6_practice", 56.66, 61.2, "out"), ("c6_library", 61.2, 66.08, "up"),
+    ("c7_plane", 66.08, 67.9, "r"), ("c7_airport", 67.9, 69.4, "in"), ("c7_luggage", 69.4, 70.9, "l"),
+    ("c7_city", 70.9, 72.2, "out"), ("c7_campus", 72.2, 73.3, "in"), ("c7_walk", 73.3, 74.7, "in"),
 ]
 shots = []
 html_shots = []
