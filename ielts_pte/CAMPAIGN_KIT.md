@@ -50,22 +50,53 @@ OrbisNexa Consultancy — آپ کا سفر صحیح guidance سے شروع ہو�
 
 ## 2. English on-screen text (per clip)
 
+Final clip timings (re-timed to the voiceover): Clip 1 0:00.0–0:05.6 · Clip 2 0:05.6–0:17.6 · Clip 3 0:17.6–0:33.5 · Clip 4 0:33.5–0:43.2 · Clip 5 0:43.2–0:56.7 · Clip 6 0:56.7–1:06.1 · Clip 7 1:06.1–1:24.0
+
+
 | Clip | Time | On-screen text |
 |---|---|---|
 | 1 | 0–8 s | YOUR ENGLISH IS GOOD. / BUT WHAT ABOUT YOUR **IELTS** SCORE? |
-| 2 | 8–17 s | IELTS IS JUST A BASIC **ENGLISH TEST?** |
-| 3 | 17–26 s | **4** SKILLS. ONE PERFORMANCE. → LISTENING · READING · WRITING · SPEAKING |
+| 2 | 8–17 s | IELTS IS JUST A BASIC **ENGLISH TEST?** → THINK AGAIN. |
+| 3 | 17–26 s | **4** SKILLS. ONE PERFORMANCE. → LISTENING · READING · WRITING · SPEAKING → TASK FORMAT · TIME MANAGEMENT |
 | 4 | 26–36 s | REAL STUDENT ACHIEVEMENTS · IELTS **7.5** Overall Band · IELTS **8.0** Overall Band |
-| 5 | 36–46 s | **PTE** IS MORE THAN JUST ENGLISH. · PTE Academic — Successful Results |
+| 5 | 36–46 s | **PTE** IS MORE THAN JUST ENGLISH. · SPEED · ACCURACY · TASK UNDERSTANDING |
 | 6 | 46–57 s | ENGLISH **+ STRATEGY** + PRACTICE |
 | 7 | 57–74 s | PREPARE SMART. **AIM HIGHER.** → OrbisNexa logo · "Your Journey Starts With The Right Guidance." · +92 370 0035896 · +92 312 4222204 |
 
 ---
 
-## 3. Urdu subtitles (synchronised, as burned into the video)
+## 3. Urdu subtitles (synchronised to your ElevenLabs voiceover, as burned into the video)
 
 | Time | Subtitle |
 |---|---|
+| 0:00.4–0:01.8 | آپ کی **English** اچھی ہے… |
+| 0:01.9–0:05.5 | لیکن کیا آپ کا **IELTS score** بھی اتنا ہی اچھا ہوگا؟ |
+| 0:05.6–0:09.2 | بہت سے **students** سمجھتے ہیں کہ **IELTS** اور **PTE** |
+| 0:09.3–0:11.0 | بس ایک **basic English test** ہیں۔ |
+| 0:11.1–0:14.6 | اگر **English** آتی ہے تو اچھا **score** خود ہی آ جائے گا… |
+| 0:14.7–0:17.5 | لیکن حقیقت اس سے کچھ مختلف ہے۔ |
+| 0:17.6–0:20.4 | **IELTS** میں چار اہم **skills** ہوتی ہیں: |
+| 0:20.4–0:24.5 | **Listening, Reading, Writing** اور **Speaking**۔ |
+| 0:24.6–0:27.7 | اور ان چاروں میں صرف **English** جاننا کافی نہیں ہوتا، |
+| 0:27.7–0:30.3 | بلکہ ہر **task** کا **format** سمجھنا |
+| 0:30.4–0:33.4 | اور وقت کا صحیح استعمال کرنا بھی بہت ضروری ہے۔ |
+| 0:33.5–0:38.3 | صحیح **preparation**، مسلسل **practice** اور بہتر **strategy** کے ساتھ |
+| 0:38.3–0:43.2 | ہمارے **students** **IELTS** میں **7.5** اور **8.0 Bands** تک حاصل کر چکے ہیں۔ |
+| 0:43.2–0:46.9 | دوسری طرف **PTE** بھی صرف **English** کا ٹیسٹ نہیں ہے۔ |
+| 0:47.0–0:49.2 | یہ ایک **computer-based** امتحان ہے، |
+| 0:49.3–0:54.1 | جہاں آپ کی **speed, accuracy** اور ہر **task** کو سمجھنے کی صلاحیت |
+| 0:54.1–0:56.6 | آپ کے **score** میں اہم کردار ادا کرتی ہے۔ |
+| 0:56.7–0:58.6 | تو اب اپنی سوچ بدلیں۔ |
+| 0:58.6–1:00.7 | صرف **English** سیکھنا کافی نہیں، |
+| 1:00.7–1:03.6 | بلکہ صحیح **strategy** کے ساتھ تیاری کرنا |
+| 1:03.6–1:06.0 | اور مسلسل **practice** کرنا بھی ضروری ہے۔ |
+| 1:06.1–1:09.5 | کیونکہ ایک اچھا **score** صرف ایک نمبر نہیں ہوتا، |
+| 1:09.6–1:14.3 | بلکہ یہ آپ کے **international future** کی طرف پہلا قدم ہوتا ہے۔ |
+| 1:14.3–1:22.1 | **OrbisNexa Consultancy** — آپ کا سفر صحیح **guidance** کے ساتھ |
+
+Bold = English keyword (gold in the video). Timings come from the voiceover itself (word-level alignment).
+
+---|---|
 | 0:00.6–0:04.2 | آپ کی **English** اچھی ہے… |
 | 0:04.2–0:07.8 | لیکن کیا آپ کا **IELTS score** بھی اتنا ہی اچھا ہوگا؟ |
 | 0:08.2–0:12.4 | بہت سے **students** سمجھتے ہیں کہ **IELTS** اور **PTE** بس ایک **basic English test** ہے۔ |
@@ -185,7 +216,7 @@ Book your free IELTS / PTE guidance session with OrbisNexa Consultancy today.
 ---
 
 ### Notes
+- **Voiceover:** the final video uses your ElevenLabs voiceover (Saira, 79 s). Its wording differs slightly from the script in section 1, and the subtitles follow what is actually spoken. The final line ends at "…صحیح guidance کے ساتھ". If you want it to finish with "…شروع ہوتا ہے", regenerate just that last line and I'll drop it in.
 - **Results:** the 7.5 and 8.0 Bands and the PTE results come from your own records. No names or certificates are shown and no scores are promised.
   - Send real result screenshots or photos (with the students' consent) and I'll put them on the cards.
-  - Send the actual PTE score and I'll add it to the PTE card.
-- **Voiceover:** after generating the ElevenLabs voiceover, send the MP3. I'll lay it in, re-time the subtitles to the real voice, and lower the music under it.
+  - The PTE section shows what the test measures (speed, accuracy, task understanding) rather than a score, because no PTE score was supplied. Send the actual PTE score and I'll add a score card.
