@@ -1,10 +1,10 @@
 """Original background music for the OrbisNexa 'Top 20 Universities in Italy' video (royalty-free, synthesized).
 
-120 BPM, D major, I-V-vi-IV. Arrangement locked to italy20/index.html:
-  0.0-5.2    title          : pads + plucks, impact on TOP 20
-  5.2-77.2   20 universities: full groove (every 8th bar drops the kick for a breath)
-  77.2-84.8  announcement   : half-time, pads, impact on ADMISSIONS OPEN
-  84.8-93.2  brand ending   : riser, impact on the logo landing, ring-out
+120 BPM, B minor (vi-IV-I-V). Arrangement locked to italy20/index.html:
+  0.0-5.0    title          : half-time build, riser, drop on the first university
+  5.0-105.0  20 universities: driving groove (rolling bass, stabs, 16th arps), fill + crash every 8 bars
+  105-112    announcement   : half-time, impact on ADMISSIONS OPEN
+  112-120.5  brand ending   : riser, impact on the logo landing, ring-out
 Usage: python3 music.py out.wav duration
 """
 import sys
@@ -177,58 +177,100 @@ def add_mono(buf, sig, t0, gain=1.0):
 
 
 kick_times = []
-T0, TA, TE = 5.2, 77.2, 84.8
+T0, TA, TE = 5.0, 105.0, 112.0
+# minor-key colour for a more driving, cinematic feel: Bm - G - D - A (vi-IV-I-V)
+CHORDS = [[59, 62, 66, 71], [59, 62, 67, 71], [62, 66, 69, 74], [61, 64, 69, 73]]
+ROOTS = [35, 43, 38, 45]
+ARP = [[71, 74, 78, 83], [71, 74, 79, 83], [74, 78, 81, 86], [73, 76, 81, 85]]
+
+
+def snare():
+    n = int(SR * 0.25)
+    t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * 190 * t) * np.exp(-t / 0.05)
+    nz = fft_filter(rng.uniform(-1, 1, n), lo=1500, hi=9000) * np.exp(-t / 0.07)
+    return (body * 0.6 + nz) * 0.7
+
+
+def stab(notes, d=0.22):
+    n = int(SR * (d + 0.25))
+    t = np.arange(n) / SR
+    s = np.zeros(n)
+    for note in notes:
+        for det in (-.07, .06):
+            f = midi(note) * 2 ** (det / 12)
+            s += 2 * ((t * f) % 1) - 1
+    s = fft_filter(s, hi=2600)
+    e = np.minimum(t / .004, 1) * np.exp(-np.maximum(t - d, 0) / .08)
+    return s * e / (len(notes) * 2.5)
 
 
 def groove(t):
-    return T0 <= t < TA and int((t - T0) // BAR) % 8 != 7
+    return T0 <= t < TA
 
 
 for b in range(NBARS):
     t0 = b * BAR
     ch = CHORDS[b % 4]
-    outro = t0 >= TE
-    add_mono(pads, pad(ch, BAR + 0.05, bright=0.5), t0, 0.5 if t0 < TA else 0.62)
-    step = 0.25 if T0 <= t0 < TA else 0.5
+    in_groove = groove(t0)
+    bar_in_sec = int((t0 - T0) // BAR) if t0 >= T0 else -1
+    add_mono(pads, pad(ch, BAR + 0.05, bright=0.55), t0, 0.38 if in_groove else 0.55)
+    # 16th-note arpeggio during the groove, 8ths elsewhere
+    step = 0.125 if in_groove else 0.25
     for k in range(int(BAR / step)):
         tt = t0 + k * step
-        note = ARP[b % 4][k % 4] + (12 if k % 8 == 7 else 0)
-        add(pluck(note, 0.55), tt, 0.14 if step == .25 else 0.2, pan=(-0.35 if k % 2 else 0.35))
+        note = ARP[b % 4][k % 4] + (12 if k % 8 == 6 else 0)
+        add(pluck(note, 0.4), tt, 0.10 if in_groove else 0.16, pan=(-0.4 if k % 2 else 0.4))
     for beat in range(4):
         tb = t0 + beat * BEAT
-        if groove(tb):
-            add(bass(ROOTS[b % 4], 0.24), tb + 0.25, 0.4)
-            add_mono(drums_l, kick(0.95), tb); add_mono(drums_r, kick(0.95), tb); kick_times.append(tb)
+        if in_groove:
+            # rolling 16th bass, accented on the off-beat
+            for q, g in ((0, .22), (.125, .3), (.25, .45), (.375, .3)):
+                add(bass(ROOTS[b % 4] + (12 if q == .375 and beat == 3 else 0), 0.11), tb + q, g)
+            add_mono(drums_l, kick(1.0), tb); add_mono(drums_r, kick(1.0), tb); kick_times.append(tb)
             if beat in (1, 3):
-                c = clap(); add_mono(drums_l, c, tb, 0.5); add_mono(drums_r, c, tb + 0.004, 0.5)
-            h = hat(open_=(beat % 2 == 1)); add_mono(drums_l, h, tb + 0.25, 0.3); add_mono(drums_r, h, tb + 0.25, 0.4)
+                c = clap(); add_mono(drums_l, c, tb, 0.45); add_mono(drums_r, c, tb + 0.004, 0.45)
+                sn = snare(); add_mono(drums_l, sn, tb, 0.3); add_mono(drums_r, sn, tb, 0.3)
+            h = hat(open_=True); add_mono(drums_l, h, tb + 0.25, 0.26); add_mono(drums_r, h, tb + 0.25, 0.34)
             for q in (0.125, 0.375):
-                hh = hat(); add_mono(drums_l, hh, tb + q, 0.11); add_mono(drums_r, hh, tb + q, 0.15)
-        elif TA <= tb < TE and beat in (0, 2):          # half-time pulse under the announcement
-            add_mono(drums_l, kick(0.7), tb); add_mono(drums_r, kick(0.7), tb); kick_times.append(tb)
+                hh = hat(); add_mono(drums_l, hh, tb + q, 0.12); add_mono(drums_r, hh, tb + q, 0.16)
+            # off-beat chord stabs (the 'sophisticated' house colour)
+            if beat in (0, 2):
+                add(stab(ch[1:]), tb + 0.375, 0.32, pan=-.2)
+            # 8-bar phrase: a snare fill on the last beat, crash on the downbeat
+            if bar_in_sec % 8 == 7 and beat == 3:
+                for q in (0, .0625, .125, .1875, .25, .3125, .375, .4375):
+                    add(snare(), tb + q, 0.18 + q * .5)
+            if bar_in_sec % 8 == 0 and beat == 0 and bar_in_sec > 0:
+                add(hat(open_=True) * 2.5, tb, 0.4)
+        elif t0 < T0 and beat in (0, 2) and t0 >= 2.0:     # title build: half-time pulse
+            add_mono(drums_l, kick(0.75), tb); add_mono(drums_r, kick(0.75), tb); kick_times.append(tb)
+        elif TA <= tb < TE and beat in (0, 2):              # announcement: half-time
+            add_mono(drums_l, kick(0.75), tb); add_mono(drums_r, kick(0.75), tb); kick_times.append(tb)
             if beat == 2:
                 c = clap(); add_mono(drums_l, c, tb, 0.35); add_mono(drums_r, c, tb + 0.004, 0.35)
 
-add_mono(pads, pad(CHORDS[0] + [50], 3.5, bright=0.6), DUR - 3.6, 0.5)
+add_mono(pads, pad(CHORDS[2] + [50], 3.5, bright=0.6), DUR - 3.6, 0.5)
 
 duck = np.ones(N)
 for tk in kick_times:
-    i0 = int(tk * SR); n = int(0.28 * SR)
-    seg = 1 - 0.55 * np.exp(-np.arange(n) / (0.08 * SR)); j = min(N, i0 + n)
+    i0 = int(tk * SR); n = int(0.3 * SR)
+    seg = 1 - 0.6 * np.exp(-np.arange(n) / (0.09 * SR)); j = min(N, i0 + n)
     duck[i0:j] = np.minimum(duck[i0:j], seg[: j - i0])
 pads *= duck
-L *= duck ** 0.6
-R *= duck ** 0.6
+L *= duck ** 0.7
+R *= duck ** 0.7
 L += pads * 0.95 + drums_l
 R += pads * 1.0 + drums_r
 
-add(impact(False), 0.8, 0.6)          # TOP 20 lands
-add(riser(1.6), T0 - 1.6, 0.45)       # into the first university
-add(impact(False), T0, 0.5)
-add(riser(1.4), TA - 1.4, 0.45)       # into the announcement
-add(impact(True), TA + 0.9, 0.7)      # ADMISSIONS OPEN
-add(riser(1.2), TE, 0.4)              # into the logo
-add(impact(True), TE + 1.25, 0.85)    # logo lands in the centre
+add(impact(False), 0.6, 0.55)          # TOP 20 lands
+add(riser(2.0), T0 - 2.0, 0.5)         # build into the first university
+add(impact(True), T0, 0.6)             # drop
+add(riser(1.4), TA - 1.4, 0.45)        # into the announcement
+add(impact(True), TA + 0.6, 0.7)       # ADMISSIONS OPEN
+add(riser(1.0), TE, 0.4)               # into the logo
+add(impact(True), TE + 1.15, 0.85)     # logo lands in the centre
+
 # simple stereo reverb (exponential noise IR)
 ir_n = int(SR * 1.8)
 tt = np.arange(ir_n) / SR

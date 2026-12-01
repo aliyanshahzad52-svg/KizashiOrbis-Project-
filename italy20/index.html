@@ -28,24 +28,37 @@
   #tsub { top: 1310px; font: 500 34px/1.3 P; letter-spacing: 3px; color: rgba(200,226,255,.85); opacity: 0; }
   /* university scenes */
   .scene { position: absolute; inset: 0; visibility: hidden; background: var(--navy); }
-  .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1330px; overflow: hidden; }
-  .ph img { position: absolute; height: 100%; left: 50%; top: 0; transform-origin: 50% 50%; }
-  .ph::after { content: ''; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(11,26,51,.55) 0%, rgba(11,26,51,0) 16%, rgba(11,26,51,0) 58%, rgba(11,26,51,.85) 88%, #0b1a33 100%); }
-  /* no-photo fallback: the university's own crest as a soft, large watermark on the brand gradient */
-  .ph .crest { position: absolute; inset: -60px; background: no-repeat 50% 44% / 96% auto; filter: grayscale(1) brightness(3); opacity: .09; }
-  .ph:has(.crest) { background: radial-gradient(900px 900px at 50% 40%, #1a4b8f 0%, #0f2f60 55%, #0b1a33 100%); }
-  .rank { right: 54px; top: 46px; text-align: right; font-family: BC; line-height: .85; }
-  .rank b { display: block; font-weight: 900; font-size: 150px; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.35); }
-  .rank i { display: block; font-style: normal; font-weight: 800; font-size: 34px; letter-spacing: 6px; color: var(--sky); margin-top: 6px; }
-  .lcard { left: 140px; width: 800px; top: 1150px; height: 230px; border-radius: 26px; background: #fff;
+  .ph { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(1000px 1100px at 50% 30%, #1a4b8f 0%, #0f2f60 55%, #0b1a33 100%); }
+  .ph .crest { position: absolute; inset: -60px; background: no-repeat 50% 30% / 96% auto; filter: grayscale(1) brightness(3); opacity: .08; }
+  .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,26,51,0) 40%, rgba(11,26,51,.65) 100%); }
+  .rank { right: 50px; top: 52px; text-align: right; font-family: BC; line-height: 1; }
+  .rank b { font-weight: 900; font-size: 64px; color: #fff; }
+  .rank i { font-style: normal; font-weight: 800; font-size: 34px; letter-spacing: 3px; color: var(--sky); }
+  .lcard { left: 140px; width: 800px; top: 360px; height: 250px; border-radius: 28px; background: #fff;
     box-shadow: 0 24px 60px rgba(0,0,0,.4); display: grid; place-items: center; }
-  .lcard img { width: 700px; height: 180px; object-fit: contain; }
-  .name { top: 1440px; padding: 0 70px; box-sizing: border-box; font: 700 66px/1.18 P; }
+  .lcard img { width: 700px; height: 196px; object-fit: contain; }
+  .name { top: 680px; padding: 0 70px; box-sizing: border-box; font: 700 64px/1.16 P; }
   .name .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 6px; }
   .name .w span { display: inline-block; }
-  .city { top: 1660px; font: 800 40px/1 BC; letter-spacing: 8px; color: var(--sky); display: flex; justify-content: center; align-items: center; gap: 14px; }
-  .city svg { width: 30px; height: 30px; fill: var(--sky); }
+  .info { left: 90px; width: 900px; top: 930px; }
+  .tiles { display: flex; gap: 28px; justify-content: center; }
+  .tile { flex: 1; max-width: 436px; height: 236px; border-radius: 24px; box-sizing: border-box; padding: 26px 30px 0;
+    background: linear-gradient(160deg, rgba(27,134,214,.22), rgba(10,79,158,.18)); border: 1.5px solid rgba(92,188,255,.38);
+    box-shadow: 0 18px 40px rgba(2,10,30,.35); text-align: left; position: relative; overflow: hidden; }
+  .tile::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: linear-gradient(180deg, #5cbcff, #1b86d6); }
+  .tile small { display: block; font: 800 30px/1.2 BC; letter-spacing: 3px; color: var(--sky); }
+  .tile small em { font-style: normal; color: rgba(214,232,255,.7); }
+  .tile b { display: block; font: 900 120px/1.05 BC; color: #fff; margin-top: 8px; white-space: nowrap; }
+  .tile b.long { font-size: 96px; margin-top: 20px; }
+  .tile b span.h { font-size: .55em; color: var(--sky); vertical-align: .55em; margin-right: 4px; }
+  .row { display: flex; align-items: center; gap: 24px; margin-top: 44px; padding: 0 10px; }
+  .row .ic2 { width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    background: linear-gradient(145deg, #1b86d6, #0a4f9e); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+  .row .ic2 svg { width: 32px; height: 32px; fill: #fff; }
+  .row p { margin: 0; font: 600 46px/1.2 P; color: #fff; }
+  .row p small { display: block; font: 800 26px/1.3 BC; letter-spacing: 4px; color: var(--sky); margin-bottom: 4px; }
+  .row.fact p { font: 500 40px/1.25 P; color: rgba(232,242,255,.95); }
+  .src { left: 0; width: 1080px; top: 1800px; text-align: center; font: 500 22px/1 P; color: rgba(190,214,245,.55); letter-spacing: 1px; }
   /* brand wipe between scenes */
   .wipe { position: absolute; top: -200px; height: 2320px; width: 1500px; left: 0; transform: translateX(1300px) skewX(-12deg); }
   #wA { background: linear-gradient(90deg, #1b86d6, #5cbcff); z-index: 40; }
@@ -64,11 +77,12 @@
   #aT { top: 1420px; padding: 0 120px; box-sizing: border-box; font: 500 34px/1.5 P; color: rgba(214,232,255,.88); }
   /* ending */
   #white { background: radial-gradient(1100px 1300px at 50% 40%, #ffffff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); z-index: 50; }
-  #elogo { left: 260px; top: 500px; width: 560px; z-index: 51; opacity: 0; }
-  #enum { left: 0; width: 1080px; top: 1090px; display: flex; flex-direction: column; align-items: center; gap: 26px; z-index: 51; }
+  #elogo { left: 260px; top: 440px; width: 560px; z-index: 51; opacity: 0; }
+  #etag { top: 1010px; font: 800 76px/1 BC; letter-spacing: 6px; color: var(--royal); opacity: 0; z-index: 51; }
+  #enum { left: 0; width: 1080px; top: 1150px; display: flex; flex-direction: column; align-items: center; gap: 26px; z-index: 51; }
   #enum span, #eaddr { display: flex; align-items: center; justify-content: center; gap: 18px; font-family: P; opacity: 0; }
   #enum span { font-size: 56px; font-weight: 700; color: var(--navy); }
-  #eaddr { left: 0; width: 1080px; top: 1330px; font-size: 32px; font-weight: 500; color: var(--ink); z-index: 51; }
+  #eaddr { left: 0; width: 1080px; top: 1390px; font-size: 32px; font-weight: 500; color: var(--ink); z-index: 51; }
   .ic { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(145deg, #1b86d6, #0a4f9e); display: grid; place-items: center;
     box-shadow: 0 8px 20px rgba(10,79,158,.3); flex: none; }
   #eaddr .ic { width: 54px; height: 54px; }
@@ -81,7 +95,7 @@
     <div class="abs c mask t1"><span>TOP 20</span></div>
     <div class="abs c mask t2"><span>UNIVERSITIES</span></div>
     <div class="abs c mask t3"><span>IN ITALY</span></div>
-    <div id="tsub" class="abs c">STUDY IN ITALY · WITH ORBISNEXA</div>
+    <div id="tsub" class="abs c">RANKED BY QS WORLD UNIVERSITY RANKINGS 2027</div>
   </div>
   <div id="scenes"></div>
   <div id="ann" class="full">
@@ -91,10 +105,12 @@
     <div id="aQ" class="abs c">Admissions for 2027 are Open.</div>
     <div id="aT" class="abs c">Contact OrbisNexa Consultancy for professional admission guidance and application assistance.</div>
   </div>
+  <div id="srcnote" class="abs src">Rankings: QS World University Rankings 2027 · QS Europe 2026</div>
   <div id="badge" class="abs"><img src="assets/logo.png"></div>
   <div id="wA" class="wipe"></div><div id="wB" class="wipe"></div>
   <div id="white" class="full"></div>
   <img id="elogo" class="abs" src="assets/logo.png">
+  <div id="etag" class="abs c">ADMISSIONS OPEN 2027</div>
   <div id="enum" class="abs"><span><i class="ic"></i>+92 370 0035896</span><span><i class="ic"></i>+92 312 4222204</span></div>
   <div id="eaddr" class="abs"><i class="ic"></i><span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</span></div>
 </div>
@@ -108,21 +124,28 @@ const PIN = '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 
 $$('#enum .ic').forEach(e => e.innerHTML = PHONE); $('#eaddr .ic').innerHTML = PIN;
 
 // timing
-const T0 = 5.2, SCN = 3.6, NU = UNIS.length;            // 20 scenes
+const T0 = 5.0, SCN = 5.0, NU = UNIS.length;            // 20 scenes, 10 beats each at 120 BPM
 const TA = T0 + NU * SCN;                                 // announcement
-const TE = TA + 7.6;                                      // ending
-const DUR = TE + 8.4;
+const TE = TA + 7.0;                                      // ending
+const DUR = TE + 8.5;
 window.DUR = DUR;
 
-$('#scenes').innerHTML = UNIS.map((u, i) => `
+const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>';
+const CAP = '<svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.6v3.9L12 20l6.8-3.5v-3.9L12 16.3l-6.8-3.7z"/></svg>';
+$('#scenes').innerHTML = UNIS.map((u, i) => {
+  const tile = (lbl, yr, v) => `<div class="tile"><small>${lbl} <em>${yr}</em></small><b class="${v.length > 5 ? 'long' : ''}"><span class="h">#</span><span class="v" data-v="${v}">${v}</span></b></div>`;
+  return `
   <div class="scene" id="sc${i}">
-    <div class="ph">${u.photo ? `<img src="photos/${u.id}.jpg">` : `<div class="crest" style="background-image:url(logos/${u.id}.png)"></div>`}</div>
-    <div class="abs rank"><b>${String(i + 1).padStart(2, '0')}</b><i>OF 20</i></div>
+    <div class="ph"><div class="crest" style="background-image:url(logos/${u.id}.png)"></div></div>
+    <div class="abs rank"><b>${String(i + 1).padStart(2, '0')}</b><i> / 20</i></div>
     <div class="abs lcard"><img src="logos/${u.id}.png"></div>
     <div class="abs c name">${u.name.split(' ').map(w => `<span class="w"><span>${w}</span></span>`).join(' ')}</div>
-    <div class="abs c city">${PIN}<span>${u.city.toUpperCase()}, ITALY</span></div>
-  </div>`).join('');
-
+    <div class="abs info">
+      <div class="tiles">${tile('QS WORLD RANKING', RANK_YEAR, u.world)}${u.europe ? tile('QS EUROPE RANKING', EUROPE_YEAR, u.europe) : ''}</div>
+      <div class="row loc"><i class="ic2">${PIN}</i><p><small>LOCATION</small>${u.city}, ${u.region}</p></div>
+      <div class="row fact"><i class="ic2">${CAP}</i><p><small>EST. ${u.est}</small>${u.fact}</p></div>
+    </div>
+  </div>`; }).join('');
 const tl = gsap.timeline({ paused: true });
 tl.set({}, {}, DUR);
 tl.fromTo('#grid', { backgroundPosition: '0px 0px' }, { backgroundPosition: '0px -240px', duration: DUR, ease: 'none' }, 0);
@@ -147,18 +170,32 @@ tl.fromTo('#title', { scale: 1 }, { scale: 1.04, duration: 4.6, ease: 'none' }, 
 UNIS.forEach((u, i) => {
   const s = T0 + i * SCN, sc = `#sc${i}`;
   wipe(s - .45, t => { tl.set(i ? `#sc${i - 1}` : '#title', { visibility: 'hidden' }, t); tl.set(sc, { visibility: 'visible' }, t); if (!i) tl.set('#grid', { visibility: 'hidden' }, t); });
-  const img = $(`${sc} .ph img`), pan = u.pan || 0;
-  if (img) tl.fromTo(img, { xPercent: -50 + pan, scale: 1.12 }, { xPercent: -50 - pan, scale: 1.0, duration: SCN + .5, ease: 'none' }, s - .45);
-  else tl.fromTo(`${sc} .crest`, { scale: 1.1, rotation: -3 }, { scale: 1.0, rotation: 0, duration: SCN + .5, ease: 'none' }, s - .45);
-  tl.fromTo(`${sc} .rank`, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out' }, s + .1);
-  tl.fromTo(`${sc} .lcard`, { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(1.6)' }, s + .25);
-  S('pop', s + .3, .6);
-  tl.fromTo(`${sc} .name .w > span`, { yPercent: 110 }, { yPercent: 0, duration: .6, stagger: .06, ease: 'power4.out' }, s + .55);
-  S('swoosh_up', s + .55, .35);
-  tl.fromTo(`${sc} .city`, { opacity: 0, y: 20, letterSpacing: '16px' }, { opacity: 1, y: 0, letterSpacing: '8px', duration: .6, ease: 'power3.out' }, s + .95);
-  S('tick', s + 1.0, .35);
+  tl.fromTo(`${sc} .crest`, { scale: 1.12, rotation: -3 }, { scale: 1.0, rotation: 0, duration: SCN + .5, ease: 'none' }, s - .45);
+  // 1 logo  2 name  3 QS world  4 QS Europe  5 location  6 fact
+  tl.fromTo(`${sc} .rank`, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: .45, ease: 'power3.out' }, s + .05);
+  tl.fromTo(`${sc} .lcard`, { opacity: 0, y: 50, scale: .86 }, { opacity: 1, y: 0, scale: 1, duration: .55, ease: 'back.out(1.7)' }, s + .1);
+  S('pop', s + .14, .6);
+  tl.fromTo(`${sc} .name .w > span`, { yPercent: 110 }, { yPercent: 0, duration: .55, stagger: .05, ease: 'power4.out' }, s + .45);
+  S('swoosh_up', s + .45, .4);
+  $$(`${sc} .tile`).forEach((el, k) => {
+    const t = s + 1.0 + k * .42, vEl = el.querySelector('.v'), v = vEl.dataset.v, n = parseInt(v.replace(/[^0-9]/g, ''), 10);
+    tl.fromTo(el, { opacity: 0, y: 46, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(1.6)' }, t);
+    S('whoosh', t, .3);
+    if (/^=?\d+$/.test(v)) {                       // count up to the rank, one tick per visible step, chime on the final number
+      const o = { x: 0 }, eq = v.startsWith('=') ? '=' : '', du = .75;
+      tl.fromTo(o, { x: Math.max(1, Math.round(n * .55)) }, { x: n, duration: du, ease: 'power2.out', onUpdate: () => { vEl.textContent = eq + Math.round(o.x); } }, t + .1);
+      for (let j = 1; j <= 7; j++) S('tick', t + .1 + (1 - Math.sqrt(1 - j / 7)) * du, .34);
+      S('ding', t + .1 + du, .34);
+    } else S('pop', t + .1, .45);
+  });
+  const tLoc = s + 1.0 + $$(`${sc} .tile`).length * .42 + .45;
+  tl.fromTo(`${sc} .loc`, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out' }, tLoc);
+  tl.fromTo(`${sc} .loc .ic2`, { scale: .2 }, { scale: 1, duration: .45, ease: 'back.out(2.4)' }, tLoc); S('pop', tLoc + .03, .45);
+  tl.fromTo(`${sc} .fact`, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out' }, tLoc + .4);
+  tl.fromTo(`${sc} .fact .ic2`, { scale: .2 }, { scale: 1, duration: .45, ease: 'back.out(2.4)' }, tLoc + .4); S('swoosh_up', tLoc + .4, .3);
 });
 tl.set('#badge', { opacity: 1 }, T0 - .1);
+tl.fromTo('#srcnote', { opacity: 0 }, { opacity: 1, duration: .5 }, T0 + .3); tl.set('#srcnote', { opacity: 0 }, TA - .1);
 
 // 3  admissions announcement
 wipe(TA - .45, t => { tl.set(`#sc${NU - 1}`, { visibility: 'hidden' }, t); tl.set(['#ann', '#grid'], { visibility: 'visible' }, t); });
@@ -170,14 +207,15 @@ tl.fromTo('#aT', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .7, ease: 
 
 // 4  ending: white panel, logo rotates down from the top into the centre, contacts
 tl.to('#white', { y: 0, duration: .6, ease: 'power3.inOut' }, TE); S('whoosh', TE, .5);
-tl.set(['#ann', '#badge', '#grid'], { visibility: 'hidden' }, TE + .6);
+tl.set(['#ann', '#badge', '#grid', '#srcnote'], { visibility: 'hidden' }, TE + .6);
 tl.fromTo('#elogo', { y: -1000, rotation: -360, scale: .55, opacity: 1 }, { y: 0, rotation: 0, scale: 1, duration: 1.4, ease: 'power3.out' }, TE + .3);
 S('swoosh_up', TE + .3, .45); S('impact_soft', TE + 1.25, .7); S('shimmer', TE + 1.3, .5);
-$$('#enum span').forEach((el, i) => { const t = TE + 1.9 + i * .3;
+tl.fromTo('#etag', { opacity: 0, y: 26, letterSpacing: '18px' }, { opacity: 1, y: 0, letterSpacing: '6px', duration: .7, ease: 'power3.out' }, TE + 1.7); S('swoosh_up', TE + 1.7, .4);
+$$('#enum span').forEach((el, i) => { const t = TE + 2.3 + i * .3;
   tl.fromTo(el, { opacity: 0, y: 30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, t);
   tl.fromTo(el.querySelector('.ic'), { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, t); S('pop', t + .05, .6); });
-tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, TE + 2.6);
-tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, TE + 2.6); S('pop', TE + 2.65, .55);
+tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, TE + 3.0);
+tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, TE + 3.0); S('pop', TE + 3.05, .55);
 tl.to('#elogo', { y: -10, duration: 5, ease: 'sine.inOut' }, TE + 1.8);
 
 window.renderAt = t => { tl.seek(t, false); return true; };
