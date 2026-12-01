@@ -30,7 +30,7 @@ def get(url, tries=12):
     raise RuntimeError('gave up ' + url)
 
 
-def search(q, n=8):
+def search(q, n=5):
     html = get('https://commons.wikimedia.org/w/index.php?' + urllib.parse.urlencode(
         dict(search=q, title='Special:MediaSearch', type='image'))).decode('utf8', 'ignore')
     urls = []
@@ -79,7 +79,7 @@ if __name__ == '__main__':
                     if u not in urls:
                         urls.append(u)
                 time.sleep(3)
-            res[uid] = urls[:10]
+            res[uid] = urls[:5]
             json.dump(res, open(path, 'w'), indent=1)
         tiles = []
         for k, u in enumerate(res[uid]):
