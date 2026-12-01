@@ -1,0 +1,280 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OrbisNexa "Your English is not your IELTS score" - motion-graphics version (no people, no footage).
+     Clean warm-white background, navy typography, gold accent, minimal blue. Everything is timed to the
+     ElevenLabs voiceover via script.json (clips + word cues + Urdu subtitles). -->
+<style>
+  @font-face { font-family: P; font-weight: 400; src: url(assets/poppins-latin-400-normal.woff2); }
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  @font-face { font-family: P; font-weight: 800; src: url(assets/poppins-latin-800-normal.woff2); }
+  @font-face { font-family: B; font-weight: 500; src: url(assets/bodoni-moda-latin-500-normal.woff2); }
+  @font-face { font-family: N; font-weight: 500; src: url(assets/noto-nastaliq-urdu-arabic-500-normal.woff2); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2026; }
+  :root { --navy: #0e1a38; --ink: #24304d; --soft: #6b7590; --gold: #c4922f; --gold2: #e2b45a; --blue: #2459c8; --line: #e4e0d6; }
+  html, body { margin: 0; background: #f7f4ee; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: P, sans-serif; color: var(--navy);
+           background: radial-gradient(1200px 1100px at 50% 38%, #fffdf9 0%, #f7f4ee 62%, #efe9de 100%); }
+  .abs { position: absolute; }
+  .full { left: 0; top: 0; width: 1080px; height: 1920px; }
+  #dots { opacity: .55; }
+  .orb { border-radius: 50%; filter: blur(60px); }
+  #logo { left: 56px; top: 52px; width: 170px; }
+  #prog { left: 290px; top: 118px; width: 734px; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  #prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold2), var(--gold)); }
+  .grp { left: 0; top: 0; width: 1080px; height: 1920px; visibility: hidden; }
+  .mask { display: block; overflow: hidden; padding-bottom: 8px; }
+  .mask > span { display: inline-block; }
+  .c { left: 0; width: 1080px; text-align: center; }
+  .eyebrow { font-size: 34px; font-weight: 600; letter-spacing: 10px; color: var(--gold); text-indent: 10px; }
+  .serif { font-family: B; font-weight: 500; font-size: 84px; line-height: 1.1; color: var(--navy); white-space: nowrap; }
+  .bold { font-size: 76px; font-weight: 800; line-height: 1.14; color: var(--navy); white-space: nowrap; letter-spacing: -.5px; }
+  .g { color: var(--gold); }
+  .pill { display: inline-block; padding: 12px 34px; border-radius: 40px; background: var(--navy); color: #fff; font-size: 32px; font-weight: 700; letter-spacing: 5px; }
+  .chip { display: inline-flex; align-items: center; gap: 16px; padding: 18px 36px; border-radius: 22px; background: #fff;
+          box-shadow: 0 10px 30px rgba(14,26,56,.08), 0 0 0 1.5px rgba(14,26,56,.06); font-size: 36px; font-weight: 700; letter-spacing: 3px; color: var(--navy); white-space: nowrap; }
+  .chip svg { width: 44px; height: 44px; }
+  .card { background: #fff; border-radius: 30px; box-shadow: 0 18px 44px rgba(14,26,56,.10), 0 0 0 1.5px rgba(14,26,56,.05); }
+  /* skills grid */
+  .sk { width: 430px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .sk svg { width: 110px; height: 110px; }
+  .sk b { font-size: 36px; font-weight: 700; letter-spacing: 6px; color: var(--navy); }
+  .sk span { font-size: 22px; font-weight: 600; letter-spacing: 4px; color: var(--gold); }
+  /* score rings */
+  .ring { width: 420px; height: 470px; display: flex; flex-direction: column; align-items: center; }
+  .ring .ex { margin-top: 34px; font-size: 30px; font-weight: 700; letter-spacing: 8px; color: var(--soft); }
+  .ring svg { width: 280px; height: 280px; margin-top: 14px; }
+  .ring .v { position: absolute; left: 0; width: 420px; top: 168px; text-align: center; font-family: B; font-size: 104px; color: var(--navy); }
+  .ring .bd { margin-top: 18px; font-size: 26px; font-weight: 700; letter-spacing: 6px; color: var(--gold); }
+  /* metric bars */
+  .met { left: 140px; width: 800px; }
+  .met .lb { display: flex; justify-content: space-between; font-size: 32px; font-weight: 700; letter-spacing: 4px; color: var(--navy); }
+  .met .tr { margin-top: 16px; height: 14px; border-radius: 7px; background: #ebe6db; overflow: hidden; }
+  .met .tr i { display: block; height: 100%; width: 0; border-radius: 7px; background: linear-gradient(90deg, var(--gold2), var(--gold)); }
+  /* subtitles */
+  #sub { left: 80px; width: 920px; top: 1580px; text-align: center; direction: rtl; font-family: N, P, sans-serif; font-weight: 500; font-size: 48px; line-height: 2.1; color: var(--navy); }
+  #sub .box { display: inline; padding: 6px 24px; border-radius: 18px; background: rgba(255,255,255,.92); box-shadow: 0 8px 24px rgba(14,26,56,.08);
+              -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  #sub .kw { font-family: P, sans-serif; font-weight: 700; font-size: 40px; color: var(--gold); unicode-bidi: isolate; direction: ltr; }
+  /* end */
+  #elogo { left: 270px; top: 430px; width: 540px; visibility: hidden; }
+  #erule { left: 390px; top: 1000px; width: 300px; height: 3px; background: linear-gradient(90deg, rgba(196,146,47,0), var(--gold), rgba(196,146,47,0)); transform: scaleX(0); }
+  #etag { left: 60px; width: 960px; top: 1040px; text-align: center; font-family: B; font-size: 52px; line-height: 1.25; color: var(--navy); opacity: 0; }
+  #enum { left: 0; width: 1080px; top: 1230px; display: flex; justify-content: center; gap: 40px; opacity: 0; }
+  #enum span { display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 700; color: var(--navy); }
+  .ic { width: 58px; height: 58px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; }
+  .ic svg { width: 28px; height: 28px; fill: #fff; }
+  .draw { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .drawg { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+</style></head>
+<body><div id="stage">
+  <div id="o1" class="abs orb" style="left:-160px;top:180px;width:520px;height:520px;background:rgba(226,180,90,.20)"></div>
+  <div id="o2" class="abs orb" style="left:760px;top:1060px;width:480px;height:480px;background:rgba(36,89,200,.10)"></div>
+  <svg id="dots" class="abs full"></svg>
+  <img id="logo" class="abs" src="assets/logo.png">
+  <div id="prog" class="abs"><i></i></div>
+
+  <!-- 1 hook -->
+  <div id="g1" class="abs grp">
+    <span class="abs c eyebrow mask" style="top:420px"><span>YOUR ENGLISH IS GOOD.</span></span>
+    <span class="abs c serif mask" style="top:500px"><span>BUT WHAT ABOUT</span></span>
+    <span class="abs c serif mask" style="top:600px"><span>YOUR <span class="g">IELTS</span> SCORE?</span></span>
+    <svg id="q" class="abs" style="left:390px;top:840px" width="300" height="300" viewBox="0 0 300 300">
+      <circle cx="150" cy="150" r="120" fill="none" stroke="#e8e2d5" stroke-width="16"/>
+      <circle id="qarc" cx="150" cy="150" r="120" fill="none" stroke="#c4922f" stroke-width="16" stroke-linecap="round" transform="rotate(-90 150 150)"/>
+      <text x="150" y="185" text-anchor="middle" font-family="B" font-size="110" fill="#0e1a38">?</text>
+    </svg>
+  </div>
+  <!-- 2 myth -->
+  <div id="g2" class="abs grp">
+    <span class="abs c bold mask" style="top:520px"><span>IELTS IS JUST A</span></span>
+    <span class="abs c bold mask" style="top:612px"><span><span id="basic">BASIC</span> <span class="g">ENGLISH TEST?</span></span></span>
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="strike" class="drawg" style="stroke-width:7" d="M265 668 L 505 650"/></svg>
+    <div id="think" class="abs c" style="top:820px"><span class="pill">THINK AGAIN.</span></div>
+  </div>
+  <!-- 3 reality -->
+  <div id="g3" class="abs grp">
+    <span class="abs c eyebrow mask" style="top:300px"><span>THE REALITY</span></span>
+    <span class="abs c serif mask" style="top:360px"><span><span class="g">4</span> SKILLS.</span></span>
+    <span class="abs c serif mask" style="top:458px"><span>ONE PERFORMANCE.</span></span>
+    <div id="sk1" class="abs card sk" style="left:90px;top:660px"><svg viewBox="0 0 64 64"><path class="draw" d="M14 38v-6a18 18 0 0 1 36 0v6"/><rect class="draw" x="10" y="36" width="10" height="16" rx="4"/><rect class="draw" x="44" y="36" width="10" height="16" rx="4"/></svg><b>LISTENING</b><span>01</span></div>
+    <div id="sk2" class="abs card sk" style="left:560px;top:660px"><svg viewBox="0 0 64 64"><path class="draw" d="M32 18c-6-4-14-5-22-4v32c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4z"/><path class="draw" d="M32 18v32"/></svg><b>READING</b><span>02</span></div>
+    <div id="sk3" class="abs card sk" style="left:90px;top:990px"><svg viewBox="0 0 64 64"><path class="draw" d="M44 10l10 10-28 28-12 2 2-12z"/><path class="draw" d="M38 16l10 10"/></svg><b>WRITING</b><span>03</span></div>
+    <div id="sk4" class="abs card sk" style="left:560px;top:990px"><svg viewBox="0 0 64 64"><rect class="draw" x="24" y="8" width="16" height="28" rx="8"/><path class="draw" d="M16 30a16 16 0 0 0 32 0M32 46v10M24 56h16"/></svg><b>SPEAKING</b><span>04</span></div>
+    <div id="chT" class="abs c" style="top:1340px"><span class="chip"><svg viewBox="0 0 64 64"><rect class="draw" x="12" y="10" width="40" height="46" rx="6"/><path class="drawg" d="M22 24h20M22 34h20M22 44h12"/></svg>TASK FORMAT</span></div>
+    <div id="chM" class="abs c" style="top:1340px"><span class="chip"><svg viewBox="0 0 64 64"><circle class="draw" cx="32" cy="34" r="20"/><path class="drawg" d="M32 22v12l8 6"/><path class="draw" d="M26 8h12"/></svg>TIME MANAGEMENT</span></div>
+  </div>
+  <!-- 4 achievements -->
+  <div id="g4" class="abs grp">
+    <div class="abs c mask" style="top:420px"><span class="pill">REAL STUDENT ACHIEVEMENTS</span></div>
+    <span class="abs c eyebrow mask" style="top:520px"><span>PREPARATION · PRACTICE · STRATEGY</span></span>
+    <div id="rA" class="abs card ring" style="left:90px;top:640px"><div class="ex">IELTS</div>
+      <svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="112" fill="none" stroke="#ece6da" stroke-width="18"/><circle id="aA" cx="140" cy="140" r="112" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round" transform="rotate(-90 140 140)"/>
+        <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#e2b45a"/><stop offset="1" stop-color="#c4922f"/></linearGradient></defs></svg>
+      <div class="v" id="vA">0.0</div><div class="bd">OVERALL BAND</div></div>
+    <div id="rB" class="abs card ring" style="left:570px;top:640px"><div class="ex">IELTS</div>
+      <svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="112" fill="none" stroke="#ece6da" stroke-width="18"/><circle id="aB" cx="140" cy="140" r="112" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round" transform="rotate(-90 140 140)"/></svg>
+      <div class="v" id="vB">0.0</div><div class="bd">OVERALL BAND</div></div>
+  </div>
+  <!-- 5 PTE -->
+  <div id="g5" class="abs grp">
+    <span class="abs c bold mask" style="top:330px"><span><span class="g">PTE</span> IS MORE THAN</span></span>
+    <span class="abs c bold mask" style="top:420px"><span>JUST ENGLISH.</span></span>
+    <svg id="pc" class="abs" style="left:340px;top:560px" width="400" height="300" viewBox="0 0 400 300">
+      <rect class="draw" x="30" y="10" width="340" height="210" rx="16"/><path class="draw" d="M160 220l-14 50h108l-14-50M120 270h160"/>
+      <path id="wave" class="drawg" d="M70 115 h40 l12 -36 l16 72 l16 -54 l14 36 l12 -18 h40 l12 -30 l14 60 l12 -30 h52"/>
+      <text x="200" y="196" text-anchor="middle" font-family="P" font-weight="700" font-size="22" letter-spacing="6" fill="#6b7590">COMPUTER-BASED</text>
+    </svg>
+    <div id="mS" class="abs met" style="top:960px"><div class="lb"><span>SPEED</span></div><div class="tr"><i></i></div></div>
+    <div id="mA" class="abs met" style="top:1100px"><div class="lb"><span>ACCURACY</span></div><div class="tr"><i></i></div></div>
+    <div id="mU" class="abs met" style="top:1240px"><div class="lb"><span>TASK UNDERSTANDING</span></div><div class="tr"><i></i></div></div>
+  </div>
+  <!-- 6 mindset -->
+  <div id="g6" class="abs grp">
+    <span class="abs c eyebrow mask" style="top:420px"><span>CHANGE YOUR MINDSET</span></span>
+    <span class="abs c bold mask" style="top:560px"><span>ENGLISH</span></span>
+    <span class="abs c bold mask" style="top:700px"><span><span class="g">+</span> STRATEGY</span></span>
+    <span class="abs c bold mask" style="top:840px"><span><span class="g">+</span> PRACTICE</span></span>
+    <div id="eqline" class="abs" style="left:300px;top:1000px;width:480px;height:4px;border-radius:2px;background:var(--navy);transform:scaleX(0)"></div>
+    <span class="abs c serif mask" style="top:1030px;font-size:78px"><span>The Right <span class="g">Preparation</span></span></span>
+  </div>
+  <!-- 7 future -->
+  <div id="g7" class="abs grp">
+    <span class="abs c serif mask" style="top:380px;font-size:84px"><span>A SCORE IS</span></span>
+    <span class="abs c serif mask" style="top:478px;font-size:84px"><span>NOT JUST A <span class="g">NUMBER.</span></span></span>
+    <svg class="abs" style="left:0;top:640px" width="1080" height="560" viewBox="0 0 1080 560">
+      <circle cx="540" cy="300" r="210" fill="none" stroke="#e4dfd3" stroke-width="2"/>
+      <ellipse cx="540" cy="300" rx="90" ry="210" fill="none" stroke="#e4dfd3" stroke-width="2"/>
+      <ellipse cx="540" cy="300" rx="170" ry="210" fill="none" stroke="#e4dfd3" stroke-width="2"/>
+      <path d="M330 300h420M352 200h376M352 400h376" stroke="#e4dfd3" stroke-width="2"/>
+      <path id="route" d="M150 460 C 330 120, 760 80, 930 300" fill="none" stroke="#c4922f" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+      <circle cx="150" cy="460" r="12" fill="#0e1a38"/><text x="150" y="512" text-anchor="middle" font-family="P" font-weight="700" font-size="26" letter-spacing="4" fill="#0e1a38">LAHORE</text>
+      <circle id="dest" cx="930" cy="300" r="12" fill="#c4922f"/><text x="930" y="352" text-anchor="middle" font-family="P" font-weight="700" font-size="26" letter-spacing="4" fill="#c4922f">THE WORLD</text>
+      <g id="plane"><path d="M-22 0 L18 -4 L26 0 L18 4 Z M-4 -2 L-14 -18 L-8 -18 L8 -2 Z M-4 2 L-14 18 L-8 18 L8 2 Z M-20 -1 L-26 -9 L-22 -9 L-14 -1 Z M-20 1 L-26 9 L-22 9 L-14 1 Z" fill="#0e1a38"/></g>
+    </svg>
+    <span class="abs c bold mask" style="top:1260px;font-size:64px"><span>PREPARE SMART.</span></span>
+    <span class="abs c bold mask" style="top:1346px;font-size:64px"><span class="g">AIM HIGHER.</span></span>
+  </div>
+  <!-- brand -->
+  <img id="elogo" class="abs" src="assets/logo.png">
+  <div id="erule" class="abs"></div>
+  <div id="etag" class="abs">Your Journey Starts With<br>The Right Guidance.</div>
+  <div id="enum" class="abs"><span><i class="ic"></i>+92 370 0035896</span><span><i class="ic"></i>+92 312 4222204</span></div>
+
+  <div id="sub" class="abs"></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const SCRIPT = {{SCRIPT}};
+const C = SCRIPT.cues, K = SCRIPT.clips.map(c => [c.t0, c.t1]), DUR = C.duration;
+const PHONE = '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+$$('#enum .ic').forEach(e => e.innerHTML = PHONE);
+// faint dot grid
+let d = ''; for (let y = 40; y < 1920; y += 48) for (let x = 24; x < 1080; x += 48) d += `<circle cx="${x}" cy="${y}" r="1.6" fill="#0e1a38" fill-opacity=".07"/>`;
+$('#dots').innerHTML = d;
+
+const tl = gsap.timeline({ paused: true });
+tl.set({}, {}, DUR);
+const rise = (sel, at, st = .14, du = .8) => tl.fromTo(sel, { yPercent: 115 }, { yPercent: 0, duration: du, stagger: st, ease: 'power4.out' }, at);
+const grp = (id, a, b) => { tl.set(id, { visibility: 'visible', opacity: 1 }, a);
+  tl.to(id, { opacity: 0, y: -30, filter: 'blur(10px)', duration: .45, ease: 'power2.in' }, b - .45); tl.set(id, { visibility: 'hidden', y: 0, filter: 'blur(0px)' }, b); };
+const pop = (sel, t, out) => { tl.fromTo(sel, { opacity: 0, y: 40, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .55, ease: 'back.out(1.5)' }, t);
+  if (out) tl.to(sel, { opacity: 0, y: -16, duration: .3 }, out - .3); };
+const drawIn = (sel, t, du = .9) => $$(sel).forEach(p => { const L = p.getTotalLength(); gsap.set(p, { strokeDasharray: L, strokeDashoffset: L });
+  tl.to(p, { strokeDashoffset: 0, duration: du, ease: 'power2.inOut' }, t); });
+
+// ambient: logo, progress line, drifting orbs
+tl.fromTo('#logo', { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: .6 }, .1);
+tl.to('#logo', { opacity: 0, duration: .4 }, C.brand - .5);
+tl.to('#prog', { opacity: 0, duration: .4 }, C.brand - .5);
+tl.fromTo('#prog i', { width: '0%' }, { width: '100%', duration: C.brand, ease: 'none' }, 0);
+tl.fromTo('#o1', { x: 0, y: 0 }, { x: 180, y: 260, duration: DUR, ease: 'sine.inOut' }, 0);
+tl.fromTo('#o2', { x: 0, y: 0 }, { x: -220, y: -180, duration: DUR, ease: 'sine.inOut' }, 0);
+
+// 1 hook
+grp('#g1', 0, K[0][1]); rise('#g1 .mask > span', .2, .5);
+const qL = 2 * Math.PI * 120; gsap.set('#qarc', { strokeDasharray: qL, strokeDashoffset: qL });
+tl.fromTo('#q', { opacity: 0, scale: .85, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.6)' }, 1.6);
+tl.to('#qarc', { strokeDashoffset: qL * .35, duration: 2.2, ease: 'power2.inOut' }, 1.8);
+// 2 myth
+grp('#g2', K[1][0], K[1][1]); rise('#g2 .mask > span', K[1][0] + .15, .25);
+drawIn('#strike', K[1][0] + 4.0, .5);
+tl.to('#basic', { opacity: .35, duration: .4 }, K[1][0] + 4.1);
+pop('#think', K[1][0] + 9.1);
+// 3 reality
+grp('#g3', K[2][0], K[2][1]); rise('#g3 .mask > span', K[2][0] + .1, .16);
+[['#sk1', C.listening], ['#sk2', C.reading], ['#sk3', C.writing], ['#sk4', C.speaking]].forEach(([id, t]) => {
+  pop(id, t - .1); drawIn(`${id} .draw`, t, .8);
+  tl.fromTo(id, { boxShadow: '0 18px 44px rgba(14,26,56,.10)' }, { boxShadow: '0 18px 54px rgba(196,146,47,.35)', duration: .4, yoyo: true, repeat: 1 }, t + .2);
+});
+pop('#chT', 27.74, 30.35); drawIn('#chT .draw, #chT .drawg', 27.8, .7);
+pop('#chM', 30.4); drawIn('#chM .draw, #chM .drawg', 30.45, .7);
+// 4 achievements
+grp('#g4', K[3][0], K[3][1]);
+tl.fromTo('#g4 .mask:first-child .pill', { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.8)' }, K[3][0] + .2);
+rise('#g4 .eyebrow > span', K[3][0] + .6);
+const rL = 2 * Math.PI * 112; gsap.set(['#aA', '#aB'], { strokeDasharray: rL, strokeDashoffset: rL });
+const SC = { a: 0, b: 0 };
+pop('#rA', C.band75 - 1.3); pop('#rB', C.band75 - 1.0);
+tl.to(SC, { a: 7.5, duration: 1.2, ease: 'power2.out' }, C.band75 - .2);
+tl.to('#aA', { strokeDashoffset: rL * (1 - 7.5 / 9), duration: 1.2, ease: 'power2.out' }, C.band75 - .2);
+tl.to(SC, { b: 8.0, duration: 1.2, ease: 'power2.out' }, C.band80 - .2);
+tl.to('#aB', { strokeDashoffset: rL * (1 - 8 / 9), duration: 1.2, ease: 'power2.out' }, C.band80 - .2);
+tl.fromTo(['#rA', '#rB'], { boxShadow: '0 18px 44px rgba(14,26,56,.10)' }, { boxShadow: '0 18px 60px rgba(196,146,47,.4)', duration: .45, yoyo: true, repeat: 1 }, C.band80 + 1.0);
+// 5 PTE
+grp('#g5', K[4][0], K[4][1]); rise('#g5 .mask > span', K[4][0] + .15, .2);
+tl.fromTo('#pc', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, K[4][0] + 3.6);
+drawIn('#pc .draw', K[4][0] + 3.6, 1.0); drawIn('#wave', K[4][0] + 4.4, 1.2);
+[['#mS', C.speed, 88], ['#mA', C.accuracy, 92], ['#mU', C.task, 85]].forEach(([id, t, w]) => {
+  pop(id, t - .1); tl.fromTo(`${id} .tr i`, { width: '0%' }, { width: w + '%', duration: 1.2, ease: 'power2.out' }, t + .1);
+});
+// 6 mindset
+grp('#g6', K[5][0], K[5][1]); rise('#g6 .eyebrow > span', K[5][0] + .15);
+[C.english, C.strategy, C.practice].forEach((t, i) => rise(`#g6 .bold:nth-of-type(${i + 2}) > span`, t - .25, 0, .8));
+tl.to('#eqline', { scaleX: 1, duration: .6, ease: 'power3.inOut' }, C.practice + .6);
+rise('#g6 .serif > span', C.practice + .9, 0, .9);
+// 7 future
+grp('#g7', K[6][0], C.brand); rise('#g7 .serif > span', K[6][0] + .15, .22);
+const route = $('#route'), RL = route.getTotalLength(), PL = { p: 0 };
+tl.fromTo(PL, { p: 0 }, { p: 1, duration: 3.6, ease: 'power1.inOut' }, K[6][0] + 1.2);
+tl.fromTo('#dest', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: .5, ease: 'back.out(2.5)' }, K[6][0] + 4.6);
+rise('#g7 .bold > span', C.future, .4, .9);
+// brand reveal
+tl.set('#elogo', { visibility: 'visible' }, C.brand);
+tl.fromTo('#elogo', { opacity: 0, scale: .85, y: -60, rotation: -8 }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 1.2, ease: 'power3.out' }, C.brand);
+tl.to('#erule', { scaleX: 1, duration: .7, ease: 'power3.out' }, C.brand + 1.1);
+tl.fromTo('#etag', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, C.brand + 1.4);
+tl.fromTo('#enum', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, C.brand + 2.1);
+tl.fromTo('#elogo', { y: 0 }, { y: -10, duration: 6, ease: 'sine.inOut' }, C.brand + 1.4);
+
+// subtitles
+const subEl = $('#sub');
+const fmt = s => s.replace(/\{k\}(.*?)\{\/k\}/g, '<span class="kw">$1</span>');
+function sub(t) {
+  const cur = SCRIPT.subs.find(([a, b]) => t >= a && t < b);
+  subEl.style.top = t >= C.brand ? '1400px' : '1580px';
+  if (!cur) { subEl.innerHTML = ''; return; }
+  const [a, b, txt] = cur, k = Math.min((t - a) / .25, 1, (b - t) / .2);
+  subEl.innerHTML = `<span class="box">${fmt(txt)}</span>`;
+  subEl.style.opacity = Math.max(k, 0);
+  subEl.style.transform = `translateY(${(1 - Math.min((t - a) / .25, 1)) * 14}px)`;
+}
+function plane() {
+  const p = route.getPointAtLength(PL.p * RL), q = route.getPointAtLength(Math.max(PL.p * RL - 3, 0));
+  const ang = Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI;
+  $('#plane').setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${ang})`);
+  $('#plane').style.opacity = PL.p > .005 ? 1 : 0;
+  route.style.strokeDashoffset = 0;
+  route.setAttribute('stroke-dasharray', `2 14`);
+  route.style.clipPath = `inset(0 ${100 - Math.max(PL.p, 0) * 100}% 0 0)`;
+}
+window.renderAt = t => { tl.seek(t, false); sub(t); plane(); $('#vA').textContent = SC.a.toFixed(1); $('#vB').textContent = SC.b.toFixed(1); return true; };
+window.ready = (async () => { await document.fonts.ready; await document.fonts.load('500 48px N', 'اردو');
+  tl.seek(K[1][0] + 3.5, false);                       // measure "BASIC" in its final position for the strike line
+  { const st = $('#stage').getBoundingClientRect(), r = $('#basic').getBoundingClientRect(), y = r.top - st.top + r.height * .55, p = $('#strike');
+    p.setAttribute('d', `M${r.left - st.left - 8} ${y + 4} L ${r.right - st.left + 8} ${y - 6}`);
+    const L = p.getTotalLength(); p.style.strokeDasharray = L; }
+  tl.seek(0, false);
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))); return true; })();
+</script></body></html>

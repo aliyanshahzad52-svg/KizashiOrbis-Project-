@@ -3,6 +3,9 @@ IELTS & PTE campaign kit · 1080×1920 (9:16) · ~74 s · Instagram / Facebook R
 
 ---
 
+
+> **Final version: motion graphics.** Following your feedback, the final video uses no people, photos or stock clips. It is clean motion graphics on the OrbisNexa warm-white theme: navy typography, gold accents, line icons, score rings, metric bars and a route-map animation. Every element appears on the voiceover's own word timings. The scene prompts in section 4 are kept only for reference, if you ever want filmed or AI footage.
+
 ## 1. Urdu voiceover script for ElevenLabs (copy-paste)
 
 Paste each block as it is. Timings are where each line sits in the edit. Leave a short pause (about half a second) at every new block.
