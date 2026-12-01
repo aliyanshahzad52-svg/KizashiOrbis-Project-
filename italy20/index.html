@@ -32,6 +32,9 @@
   .ph img { position: absolute; height: 100%; left: 50%; top: 0; transform-origin: 50% 50%; }
   .ph::after { content: ''; position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(11,26,51,.55) 0%, rgba(11,26,51,0) 16%, rgba(11,26,51,0) 58%, rgba(11,26,51,.85) 88%, #0b1a33 100%); }
+  /* no-photo fallback: the university's own crest as a soft, large watermark on the brand gradient */
+  .ph .crest { position: absolute; inset: -60px; background: no-repeat 50% 44% / 96% auto; filter: grayscale(1) brightness(3); opacity: .09; }
+  .ph:has(.crest) { background: radial-gradient(900px 900px at 50% 40%, #1a4b8f 0%, #0f2f60 55%, #0b1a33 100%); }
   .rank { right: 54px; top: 46px; text-align: right; font-family: BC; line-height: .85; }
   .rank b { display: block; font-weight: 900; font-size: 150px; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.35); }
   .rank i { display: block; font-style: normal; font-weight: 800; font-size: 34px; letter-spacing: 6px; color: var(--sky); margin-top: 6px; }
@@ -113,7 +116,7 @@ window.DUR = DUR;
 
 $('#scenes').innerHTML = UNIS.map((u, i) => `
   <div class="scene" id="sc${i}">
-    <div class="ph"><img src="photos/${u.id}.jpg"></div>
+    <div class="ph">${u.photo ? `<img src="photos/${u.id}.jpg">` : `<div class="crest" style="background-image:url(logos/${u.id}.png)"></div>`}</div>
     <div class="abs rank"><b>${String(i + 1).padStart(2, '0')}</b><i>OF 20</i></div>
     <div class="abs lcard"><img src="logos/${u.id}.png"></div>
     <div class="abs c name">${u.name.split(' ').map(w => `<span class="w"><span>${w}</span></span>`).join(' ')}</div>
@@ -145,7 +148,8 @@ UNIS.forEach((u, i) => {
   const s = T0 + i * SCN, sc = `#sc${i}`;
   wipe(s - .45, t => { tl.set(i ? `#sc${i - 1}` : '#title', { visibility: 'hidden' }, t); tl.set(sc, { visibility: 'visible' }, t); if (!i) tl.set('#grid', { visibility: 'hidden' }, t); });
   const img = $(`${sc} .ph img`), pan = u.pan || 0;
-  tl.fromTo(img, { xPercent: -50 + pan, scale: 1.12 }, { xPercent: -50 - pan, scale: 1.0, duration: SCN + .5, ease: 'none' }, s - .45);
+  if (img) tl.fromTo(img, { xPercent: -50 + pan, scale: 1.12 }, { xPercent: -50 - pan, scale: 1.0, duration: SCN + .5, ease: 'none' }, s - .45);
+  else tl.fromTo(`${sc} .crest`, { scale: 1.1, rotation: -3 }, { scale: 1.0, rotation: 0, duration: SCN + .5, ease: 'none' }, s - .45);
   tl.fromTo(`${sc} .rank`, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out' }, s + .1);
   tl.fromTo(`${sc} .lcard`, { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(1.6)' }, s + .25);
   S('pop', s + .3, .6);
