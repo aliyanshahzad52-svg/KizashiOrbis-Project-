@@ -1,0 +1,183 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: BC; font-weight: 300; src: url(assets/barlow-condensed-latin-300-normal.woff2); }
+  @font-face { font-family: BC; font-weight: 800; src: url(assets/barlow-condensed-latin-800-normal.woff2); }
+  @font-face { font-family: BC; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  /* OrbisNexa palette (sampled from the logo) */
+  :root { --navy: #0b1a33; --navy2: #0c2347; --royal: #0a4f9e; --azure: #1b86d6; --sky: #5cbcff; --ink: #22304a; }
+  html, body { margin: 0; background: var(--navy); }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff; font-family: P, sans-serif;
+    background: radial-gradient(1200px 1500px at 50% 40%, #12305e 0%, #0c2347 55%, #0b1a33 100%); }
+  .abs { position: absolute; } .full { position: absolute; inset: 0; }
+  .c { left: 0; width: 1080px; text-align: center; }
+  .mask { overflow: hidden; }
+  #grid { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 60px 60px; }
+  /* opening title */
+  #title { opacity: 1; }
+  #tflag { left: 480px; top: 470px; width: 120px; height: 80px; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  #tflag img { width: 100%; height: 100%; object-fit: cover; }
+  .t1 { top: 600px; height: 330px; } .t1 span { display: block; font: 900 330px/1 BC; letter-spacing: 4px;
+    background: linear-gradient(180deg, #8fd3ff, #1b86d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .t2 { top: 935px; height: 170px; } .t2 span { display: block; font: 900 168px/1 BC; letter-spacing: 6px; }
+  .t3 { top: 1110px; height: 150px; } .t3 span { display: block; font: 300 140px/1 BC; letter-spacing: 30px; padding-left: 30px; }
+  #tsub { top: 1310px; font: 500 34px/1.3 P; letter-spacing: 3px; color: rgba(200,226,255,.85); opacity: 0; }
+  /* university scenes */
+  .scene { position: absolute; inset: 0; visibility: hidden; background: var(--navy); }
+  .ph { position: absolute; left: 0; top: 0; width: 1080px; height: 1330px; overflow: hidden; }
+  .ph img { position: absolute; height: 100%; left: 50%; top: 0; transform-origin: 50% 50%; }
+  .ph::after { content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,26,51,.55) 0%, rgba(11,26,51,0) 16%, rgba(11,26,51,0) 58%, rgba(11,26,51,.85) 88%, #0b1a33 100%); }
+  .rank { right: 54px; top: 46px; text-align: right; font-family: BC; line-height: .85; }
+  .rank b { display: block; font-weight: 900; font-size: 150px; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.35); }
+  .rank i { display: block; font-style: normal; font-weight: 800; font-size: 34px; letter-spacing: 6px; color: var(--sky); margin-top: 6px; }
+  .lcard { left: 140px; width: 800px; top: 1150px; height: 230px; border-radius: 26px; background: #fff;
+    box-shadow: 0 24px 60px rgba(0,0,0,.4); display: grid; place-items: center; }
+  .lcard img { max-width: 690px; max-height: 170px; object-fit: contain; }
+  .name { top: 1440px; padding: 0 70px; box-sizing: border-box; font: 700 62px/1.18 P; }
+  .name .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 6px; }
+  .name .w span { display: inline-block; }
+  .city { top: 1660px; font: 800 40px/1 BC; letter-spacing: 8px; color: var(--sky); display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .city svg { width: 30px; height: 30px; fill: var(--sky); }
+  /* brand wipe between scenes */
+  .wipe { position: absolute; top: -200px; height: 2320px; width: 1500px; left: 0; transform: translateX(1300px) skewX(-12deg); }
+  #wA { background: linear-gradient(90deg, #1b86d6, #5cbcff); z-index: 40; }
+  #wB { background: linear-gradient(90deg, #0a4f9e, #0c2347); z-index: 41; }
+  /* small brand badge */
+  #badge { left: 40px; top: 40px; width: 230px; height: 112px; border-radius: 18px; background: rgba(255,255,255,.96); z-index: 30;
+    display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.25); opacity: 0; }
+  #badge img { width: 120px; }
+  /* announcement */
+  #ann { visibility: hidden; }
+  #aEy { top: 560px; font: 800 50px/1 BC; letter-spacing: 14px; color: var(--sky); padding-left: 14px; }
+  #aH { top: 640px; height: 360px; } #aH span { display: block; font: 900 190px/.95 BC; }
+  #aY { left: 300px; width: 480px; top: 1030px; height: 150px; border-radius: 22px; background: linear-gradient(90deg, #1b86d6, #0a4f9e);
+    display: grid; place-items: center; font: 900 130px/1 BC; letter-spacing: 4px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  #aQ { top: 1250px; font: 700 54px/1.25 P; }
+  #aT { top: 1420px; padding: 0 120px; box-sizing: border-box; font: 500 34px/1.5 P; color: rgba(214,232,255,.88); }
+  /* ending */
+  #white { background: radial-gradient(1100px 1300px at 50% 40%, #ffffff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); z-index: 50; }
+  #elogo { left: 260px; top: 500px; width: 560px; z-index: 51; opacity: 0; }
+  #enum { left: 0; width: 1080px; top: 1090px; display: flex; flex-direction: column; align-items: center; gap: 26px; z-index: 51; }
+  #enum span, #eaddr { display: flex; align-items: center; justify-content: center; gap: 18px; font-family: P; opacity: 0; }
+  #enum span { font-size: 56px; font-weight: 700; color: var(--navy); }
+  #eaddr { left: 0; width: 1080px; top: 1330px; font-size: 32px; font-weight: 500; color: var(--ink); z-index: 51; }
+  .ic { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(145deg, #1b86d6, #0a4f9e); display: grid; place-items: center;
+    box-shadow: 0 8px 20px rgba(10,79,158,.3); flex: none; }
+  #eaddr .ic { width: 54px; height: 54px; }
+  .ic svg { width: 30px; height: 30px; fill: #fff; }
+</style></head>
+<body><div id="stage">
+  <div id="grid" class="full"></div>
+  <div id="title" class="full">
+    <div id="tflag" class="abs"><img src="assets/flag_it.svg"></div>
+    <div class="abs c mask t1"><span>TOP 20</span></div>
+    <div class="abs c mask t2"><span>UNIVERSITIES</span></div>
+    <div class="abs c mask t3"><span>IN ITALY</span></div>
+    <div id="tsub" class="abs c">STUDY IN ITALY · WITH ORBISNEXA</div>
+  </div>
+  <div id="scenes"></div>
+  <div id="ann" class="full">
+    <div id="aEy" class="abs c">PLANNING TO STUDY IN ITALY?</div>
+    <div id="aH" class="abs c mask"><span>ADMISSIONS</span><span>OPEN</span></div>
+    <div id="aY" class="abs">2027</div>
+    <div id="aQ" class="abs c">Admissions for 2027 are Open.</div>
+    <div id="aT" class="abs c">Contact OrbisNexa Consultancy for professional admission guidance and application assistance.</div>
+  </div>
+  <div id="badge" class="abs"><img src="assets/logo.png"></div>
+  <div id="wA" class="wipe"></div><div id="wB" class="wipe"></div>
+  <div id="white" class="full"></div>
+  <img id="elogo" class="abs" src="assets/logo.png">
+  <div id="enum" class="abs"><span><i class="ic"></i>+92 370 0035896</span><span><i class="ic"></i>+92 312 4222204</span></div>
+  <div id="eaddr" class="abs"><i class="ic"></i><span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</span></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="data.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+window.SFX = []; const S = (k, t, g = 1) => window.SFX.push([k, +t.toFixed(3), g]);
+const PHONE = '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+const PIN = '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+$$('#enum .ic').forEach(e => e.innerHTML = PHONE); $('#eaddr .ic').innerHTML = PIN;
+
+// timing
+const T0 = 5.2, SCN = 3.6, NU = UNIS.length;            // 20 scenes
+const TA = T0 + NU * SCN;                                 // announcement
+const TE = TA + 7.6;                                      // ending
+const DUR = TE + 8.4;
+window.DUR = DUR;
+
+$('#scenes').innerHTML = UNIS.map((u, i) => `
+  <div class="scene" id="sc${i}">
+    <div class="ph"><img src="photos/${u.id}.jpg"></div>
+    <div class="abs rank"><b>${String(i + 1).padStart(2, '0')}</b><i>OF 20</i></div>
+    <div class="abs lcard"><img src="logos/${u.id}.png"></div>
+    <div class="abs c name">${u.name.split(' ').map(w => `<span class="w"><span>${w}</span></span>`).join(' ')}</div>
+    <div class="abs c city">${PIN}<span>${u.city.toUpperCase()}, ITALY</span></div>
+  </div>`).join('');
+
+const tl = gsap.timeline({ paused: true });
+tl.set({}, {}, DUR);
+tl.fromTo('#grid', { backgroundPosition: '0px 0px' }, { backgroundPosition: '0px -240px', duration: DUR, ease: 'none' }, 0);
+
+// brand wipe: azure then navy panel sweep across, scene swaps under full cover
+const wipe = (t, swap) => {
+  tl.fromTo('#wA', { x: 1300 }, { x: -1800, duration: .9, ease: 'power3.inOut' }, t);
+  tl.fromTo('#wB', { x: 1300 }, { x: -1800, duration: .9, ease: 'power3.inOut' }, t + .07);
+  swap(t + .45);
+  S('whoosh', t + .05, .5);
+};
+
+// 1  opening title
+tl.fromTo('#tflag', { opacity: 0, y: 30, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(2)' }, .2); S('pop', .25, .55);
+tl.fromTo('.t1 span', { yPercent: 105 }, { yPercent: 0, duration: .85, ease: 'power4.out' }, .5); S('whoosh', .5, .55); S('impact_soft', .8, .7);
+tl.fromTo('.t2 span', { yPercent: 105 }, { yPercent: 0, duration: .75, ease: 'power4.out' }, 1.0); S('swoosh_up', 1.0, .45);
+tl.fromTo('.t3 span', { yPercent: 105, letterSpacing: '60px' }, { yPercent: 0, letterSpacing: '30px', duration: 1.0, ease: 'power4.out' }, 1.35); S('swoosh_up', 1.35, .4);
+tl.fromTo('#tsub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, 2.1); S('shimmer', 2.1, .4);
+tl.fromTo('#title', { scale: 1 }, { scale: 1.04, duration: 4.6, ease: 'none' }, .2);
+
+// 2  twenty university scenes
+UNIS.forEach((u, i) => {
+  const s = T0 + i * SCN, sc = `#sc${i}`;
+  wipe(s - .45, t => { tl.set(i ? `#sc${i - 1}` : '#title', { visibility: 'hidden' }, t); tl.set(sc, { visibility: 'visible' }, t); if (!i) tl.set('#grid', { visibility: 'hidden' }, t); });
+  const img = $(`${sc} .ph img`), pan = u.pan || 0;
+  tl.fromTo(img, { xPercent: -50 + pan, scale: 1.12 }, { xPercent: -50 - pan, scale: 1.0, duration: SCN + .5, ease: 'none' }, s - .45);
+  tl.fromTo(`${sc} .rank`, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out' }, s + .1);
+  tl.fromTo(`${sc} .lcard`, { opacity: 0, y: 60, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(1.6)' }, s + .25);
+  S('pop', s + .3, .6);
+  tl.fromTo(`${sc} .name .w > span`, { yPercent: 110 }, { yPercent: 0, duration: .6, stagger: .06, ease: 'power4.out' }, s + .55);
+  S('swoosh_up', s + .55, .35);
+  tl.fromTo(`${sc} .city`, { opacity: 0, y: 20, letterSpacing: '16px' }, { opacity: 1, y: 0, letterSpacing: '8px', duration: .6, ease: 'power3.out' }, s + .95);
+  S('tick', s + 1.0, .35);
+});
+tl.set('#badge', { opacity: 1 }, T0 - .1);
+
+// 3  admissions announcement
+wipe(TA - .45, t => { tl.set(`#sc${NU - 1}`, { visibility: 'hidden' }, t); tl.set(['#ann', '#grid'], { visibility: 'visible' }, t); });
+tl.fromTo('#aEy', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, TA + .15); S('swoosh_up', TA + .15, .4);
+tl.fromTo('#aH span', { yPercent: 105 }, { yPercent: 0, duration: .75, stagger: .16, ease: 'power4.out' }, TA + .5); S('whoosh', TA + .5, .5); S('impact_soft', TA + .9, .65);
+tl.fromTo('#aY', { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .6, ease: 'back.out(2)' }, TA + 1.3); S('pop', TA + 1.35, .65);
+tl.fromTo('#aQ', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, TA + 2.0); S('swoosh_up', TA + 2.0, .35);
+tl.fromTo('#aT', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, TA + 2.6); S('shimmer', TA + 2.6, .35);
+
+// 4  ending: white panel, logo rotates down from the top into the centre, contacts
+tl.to('#white', { y: 0, duration: .6, ease: 'power3.inOut' }, TE); S('whoosh', TE, .5);
+tl.set(['#ann', '#badge', '#grid'], { visibility: 'hidden' }, TE + .6);
+tl.fromTo('#elogo', { y: -1000, rotation: -360, scale: .55, opacity: 1 }, { y: 0, rotation: 0, scale: 1, duration: 1.4, ease: 'power3.out' }, TE + .3);
+S('swoosh_up', TE + .3, .45); S('impact_soft', TE + 1.25, .7); S('shimmer', TE + 1.3, .5);
+$$('#enum span').forEach((el, i) => { const t = TE + 1.9 + i * .3;
+  tl.fromTo(el, { opacity: 0, y: 30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, t);
+  tl.fromTo(el.querySelector('.ic'), { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, t); S('pop', t + .05, .6); });
+tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, TE + 2.6);
+tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, TE + 2.6); S('pop', TE + 2.65, .55);
+tl.to('#elogo', { y: -10, duration: 5, ease: 'sine.inOut' }, TE + 1.8);
+
+window.renderAt = t => { tl.seek(t, false); return true; };
+window.ready = (async () => { await document.fonts.ready;
+  await Promise.all(['900 100px BC', '300 100px BC', '800 100px BC', '700 60px P', '500 30px P'].map(f => document.fonts.load(f, 'Aà')));
+  await Promise.all($$('img').map(i => i.decode().catch(() => console.error('img fail ' + i.src)))); tl.seek(0); return true; })();
+</script></body></html>

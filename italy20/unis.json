@@ -1,0 +1,22 @@
+[
+ {"id": "01_polimi", "name": "Politecnico di Milano", "q": ["Politecnico di Milano Piazza Leonardo da Vinci", "Politecnico di Milano edificio"]},
+ {"id": "02_sapienza", "name": "Sapienza Università di Roma", "q": ["Sapienza Rettorato Città universitaria", "Città universitaria Sapienza Roma"]},
+ {"id": "03_bologna", "name": "Alma Mater Studiorum – Università di Bologna", "q": ["Palazzo Poggi Bologna", "Università di Bologna Rettorato Via Zamboni 33"]},
+ {"id": "04_padova", "name": "Università degli Studi di Padova", "q": ["Palazzo del Bo Padova", "Palazzo Bo università Padova cortile"]},
+ {"id": "05_polito", "name": "Politecnico di Torino", "q": ["Politecnico di Torino Corso Duca degli Abruzzi", "Castello del Valentino Politecnico"]},
+ {"id": "06_unimi", "name": "Università degli Studi di Milano", "q": ["Ca' Granda Università degli Studi di Milano cortile", "Ospedale Maggiore Ca' Granda università statale"]},
+ {"id": "07_pisa", "name": "Università di Pisa", "q": ["Palazzo della Sapienza Pisa", "Università di Pisa Palazzo La Sapienza"]},
+ {"id": "08_torvergata", "name": "Università degli Studi di Roma Tor Vergata", "q": ["Università Tor Vergata", "Tor Vergata university rettorato"]},
+ {"id": "09_federico2", "name": "Università degli Studi di Napoli Federico II", "q": ["Università Federico II Corso Umberto sede centrale", "Federico II università Napoli palazzo"]},
+ {"id": "10_firenze", "name": "Università degli Studi di Firenze", "q": ["Università di Firenze rettorato Piazza San Marco", "Università degli Studi di Firenze edificio"]},
+ {"id": "11_unito", "name": "Università di Torino", "q": ["Palazzo del Rettorato Università di Torino via Po", "Campus Luigi Einaudi Torino"]},
+ {"id": "12_pavia", "name": "Università di Pavia", "q": ["Università di Pavia Palazzo Centrale cortile", "Università di Pavia Strada Nuova"]},
+ {"id": "13_trento", "name": "Università di Trento", "q": ["Università di Trento palazzo", "Università degli Studi di Trento facoltà"]},
+ {"id": "14_genova", "name": "Università di Genova", "q": ["Palazzo dell'Università Genova via Balbi", "Università di Genova via Balbi 5"]},
+ {"id": "15_siena", "name": "Università di Siena", "q": ["Università di Siena rettorato Banchi di Sotto", "Università degli Studi di Siena palazzo"]},
+ {"id": "16_unibz", "name": "Free University of Bozen-Bolzano", "q": ["Libera Università di Bolzano", "Freie Universität Bozen"]},
+ {"id": "17_brescia", "name": "University of Brescia", "q": ["Università degli Studi di Brescia", "Università di Brescia rettorato"]},
+ {"id": "18_cafoscari", "name": "Ca' Foscari University of Venice", "q": ["Ca' Foscari Venezia palazzo Canal Grande", "Ca' Foscari università"]},
+ {"id": "19_messina", "name": "Università degli Studi di Messina", "q": ["Università di Messina palazzo rettorato", "Università degli Studi di Messina"]},
+ {"id": "20_bicocca", "name": "Università degli Studi di Milano-Bicocca", "q": ["Università Milano-Bicocca edificio U6", "Milano Bicocca università campus"]}
+]

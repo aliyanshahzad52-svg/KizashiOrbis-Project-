@@ -1,0 +1,23 @@
+// The 20 universities, in the order of the reference poster. pan = horizontal drift (in % of image width) for the photo.
+window.UNIS = [
+  { id: '01_polimi', name: 'Politecnico di Milano', city: 'Milan' },
+  { id: '02_sapienza', name: 'Sapienza Università di Roma', city: 'Rome' },
+  { id: '03_bologna', name: 'Alma Mater Studiorum – Università di Bologna', city: 'Bologna' },
+  { id: '04_padova', name: 'Università degli Studi di Padova', city: 'Padua' },
+  { id: '05_polito', name: 'Politecnico di Torino', city: 'Turin' },
+  { id: '06_unimi', name: 'Università degli Studi di Milano', city: 'Milan' },
+  { id: '07_pisa', name: 'Università di Pisa', city: 'Pisa' },
+  { id: '08_torvergata', name: 'Università degli Studi di Roma Tor Vergata', city: 'Rome' },
+  { id: '09_federico2', name: 'Università degli Studi di Napoli Federico II', city: 'Naples' },
+  { id: '10_firenze', name: 'Università degli Studi di Firenze', city: 'Florence' },
+  { id: '11_unito', name: 'Università di Torino', city: 'Turin' },
+  { id: '12_pavia', name: 'Università di Pavia', city: 'Pavia' },
+  { id: '13_trento', name: 'Università di Trento', city: 'Trento' },
+  { id: '14_genova', name: 'Università di Genova', city: 'Genoa' },
+  { id: '15_siena', name: 'Università di Siena', city: 'Siena' },
+  { id: '16_unibz', name: 'Free University of Bozen-Bolzano', city: 'Bolzano' },
+  { id: '17_brescia', name: 'University of Brescia', city: 'Brescia' },
+  { id: '18_cafoscari', name: "Ca' Foscari University of Venice", city: 'Venice' },
+  { id: '19_messina', name: 'Università degli Studi di Messina', city: 'Messina' },
+  { id: '20_bicocca', name: 'Università degli Studi di Milano-Bicocca', city: 'Milan' },
+];
