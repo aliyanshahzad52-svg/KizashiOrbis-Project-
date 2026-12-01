@@ -3,62 +3,76 @@
   "Politecnico di Milano Piazza Leonardo da Vinci"
  ],
  "02_sapienza": [
-  "Sapienza university Rome",
-  "Rettorato Sapienza"
+  "Sapienza Università di Roma città universitaria",
+  "Sapienza Rettorato Minerva"
  ],
  "03_bologna": [
-  "Palazzo Poggi Bologna"
+  "Palazzo Poggi Bologna",
+  "Università di Bologna via Zamboni"
  ],
  "04_padova": [
   "Palazzo del Bo Padova"
  ],
  "05_polito": [
-  "Politecnico di Torino Corso Duca degli Abruzzi",
-  "Castello del Valentino"
+  "Politecnico di Torino",
+  "Castello del Valentino Torino"
  ],
  "06_unimi": [
-  "Universit\u00e0 degli Studi di Milano Ca' Granda cortile"
+  "Università degli Studi di Milano Ca' Granda",
+  "Università Statale Milano cortile"
  ],
  "07_pisa": [
   "Palazzo della Sapienza Pisa"
  ],
  "08_torvergata": [
-  "Universit\u00e0 di Roma Tor Vergata"
+  "Università Tor Vergata Roma"
  ],
  "09_federico2": [
-  "Universit\u00e0 Federico II Napoli sede centrale Corso Umberto"
+  "Università Federico II Napoli Corso Umberto",
+  "Federico II università Napoli"
  ],
  "10_firenze": [
-  "Universit\u00e0 degli Studi di Firenze rettorato piazza San Marco"
+  "Università di Firenze piazza San Marco rettorato",
+  "Università degli Studi di Firenze"
  ],
  "11_unito": [
-  "Palazzo del Rettorato Universit\u00e0 di Torino via Po"
+  "Università di Torino rettorato via Po",
+  "Campus Luigi Einaudi Torino"
  ],
  "12_pavia": [
-  "Universit\u00e0 di Pavia Palazzo Centrale"
+  "Università di Pavia cortile",
+  "Università di Pavia"
  ],
  "13_trento": [
-  "Universit\u00e0 di Trento"
+  "Università di Trento",
+  "Università degli Studi di Trento"
  ],
  "14_genova": [
-  "Palazzo dell'Universit\u00e0 Genova via Balbi"
+  "Università di Genova via Balbi",
+  "Palazzo dell'Università Genova"
  ],
  "15_siena": [
-  "Universit\u00e0 di Siena rettorato"
+  "Università di Siena",
+  "Università degli Studi di Siena rettorato"
  ],
  "16_unibz": [
-  "Libera Universit\u00e0 di Bolzano"
+  "Libera Università di Bolzano",
+  "unibz Bolzano university"
  ],
  "17_brescia": [
-  "Universit\u00e0 degli Studi di Brescia"
+  "Università degli Studi di Brescia",
+  "Università di Brescia"
  ],
  "18_cafoscari": [
-  "Ca' Foscari Venezia"
+  "Ca' Foscari Venezia",
+  "Ca' Foscari university Venice"
  ],
  "19_messina": [
-  "Universit\u00e0 degli Studi di Messina"
+  "Università di Messina",
+  "Università degli Studi di Messina rettorato"
  ],
  "20_bicocca": [
-  "Universit\u00e0 Milano-Bicocca"
+  "Università Milano-Bicocca",
+  "Bicocca university Milan"
  ]
 }
