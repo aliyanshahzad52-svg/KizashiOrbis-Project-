@@ -21,7 +21,9 @@ def get(url, tries=8):
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code in (429, 503, 502):
-                time.sleep(20 + 10 * i)
+                import re as _re
+                m = _re.search(rb'available in (\d+) seconds', e.read() or b'')
+                time.sleep((int(m.group(1)) + 3) if m else 30)
                 continue
             raise
         except Exception:
@@ -29,8 +31,11 @@ def get(url, tries=8):
     raise RuntimeError('gave up ' + url)
 
 
-def search(q, n=8):
-    d = json.loads(get(API + '?' + urllib.parse.urlencode(dict(q=q, page_size=n, license_type='commercial', mature='false'))))
+def search(q, n=8, source=None):
+    p = dict(q=q, page_size=n, license_type='commercial', mature='false')
+    if source:
+        p['source'] = source
+    d = json.loads(get(API + '?' + urllib.parse.urlencode(p)))
     return [dict(id=r['id'], title=r['title'], url=r['url'], w=r.get('width') or 0, h=r.get('height') or 0, source=r['source'],
                  license=f"{r['license'].upper()} {r.get('license_version') or ''}".strip(), creator=r.get('creator') or '',
                  landing=r.get('foreign_landing_url') or '') for r in d.get('results', [])]
