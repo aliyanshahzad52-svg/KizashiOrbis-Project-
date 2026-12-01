@@ -64,14 +64,14 @@
   .card em { margin-left: auto; font-style: normal; font-family: P; font-weight: 500; font-size: 26px; letter-spacing: 3px; color: rgba(190,222,255,.75); }
   /* ending */
   #white { background: radial-gradient(1100px 1300px at 50% 40%, #ffffff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); }
-  #logo { left: 260px; top: 300px; width: 560px; z-index: 5; opacity: 0; }
+  #logo { left: 260px; top: 460px; width: 560px; z-index: 5; opacity: 0; }
   #pulse { border-radius: 50%; border: 3px solid rgba(27,134,214,.45); opacity: 0; z-index: 4; }
   #erule { left: 390px; top: 860px; width: 300px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--azure), var(--royal)); transform: scaleX(0); z-index: 5; }
-  #etag { top: 892px; font-size: 52px; font-weight: 800; letter-spacing: 5px; color: var(--royal); opacity: 0; z-index: 5; }
-  #enum { left: 0; width: 1080px; top: 1010px; display: flex; flex-direction: column; align-items: center; gap: 26px; z-index: 5; }
+  #etag { top: 1020px; font-size: 76px; font-weight: 800; letter-spacing: 5px; color: var(--royal); opacity: 0; z-index: 5; }
+  #enum { left: 0; width: 1080px; top: 1170px; display: flex; flex-direction: column; align-items: center; gap: 26px; z-index: 5; }
   #enum span, #eaddr { display: flex; align-items: center; justify-content: center; gap: 18px; font-family: P; opacity: 0; }
   #enum span { font-size: 56px; font-weight: 700; color: var(--navy); }
-  #eaddr { left: 0; width: 1080px; top: 1240px; font-size: 32px; font-weight: 500; color: var(--ink); z-index: 5; }
+  #eaddr { left: 0; width: 1080px; top: 1400px; font-size: 32px; font-weight: 500; color: var(--ink); z-index: 5; }
   .ic { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(145deg, #1b86d6, #0a4f9e); display: grid; place-items: center;
     box-shadow: 0 8px 20px rgba(10,79,158,.3); flex: none; }
   #eaddr .ic { width: 54px; height: 54px; }
@@ -103,25 +103,18 @@
   <div id="eyeb" class="abs c">STUDY DESTINATIONS</div>
   <div id="cards"></div>
 
-  <div id="ann" class="full">
-    <div id="a2" class="abs c h9">Admissions</div>
-    <div id="o2" class="abs c h9 mask"><span>Open</span></div>
-    <div id="y2" class="abs"><span>2027–28</span></div>
-  </div>
   <div id="dim" class="full"></div>
 
   <div id="white" class="full"></div>
-  <div id="pulse" class="abs"></div>
   <img id="logo" class="abs" src="assets/logo.png">
-  <div id="erule" class="abs"></div>
-  <div id="etag" class="abs c">ADMISSIONS OPEN · 2027–28</div>
+  <div id="etag" class="abs c">ADMISSIONS OPEN 2027</div>
   <div id="enum" class="abs"><span><i class="ic"></i>+92 370 0035896</span><span><i class="ic"></i>+92 312 4222204</span></div>
   <div id="eaddr" class="abs"><i class="ic pin"></i><span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</span></div>
 </div>
 <script src="assets/gsap.min.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const DUR = 26.5;
+const DUR = 23.5;
 window.SFX = [];
 const S = (k, t, g = 1) => window.SFX.push([k, +t.toFixed(3), g]);
 const PHONE = '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
@@ -151,98 +144,88 @@ $('#cards').innerHTML = C.map(([c, n, s], i) => `<div class="abs card" style="to
 
 const tl = gsap.timeline({ paused: true });
 tl.set({}, {}, DUR);
-const pulse = (x, y, t, size) => { tl.set('#pulse', { left: x - size / 2, top: y - size / 2, width: size, height: size }, t);
-  tl.fromTo('#pulse', { opacity: .9, scale: .45 }, { opacity: 0, scale: 1.7, duration: .9, ease: 'power2.out' }, t); };
 const pump = (sel, t, s = 1.06) => tl.fromTo(sel, { scale: s }, { scale: 1, duration: .3, ease: 'power3.out' }, t);
-
-// ---- the beat: hit times taken from the reference track (808 = K, snap = S); the score is built from this list
-const K = t => S('K', t, 1), SN = t => S('S', t, 1);
-S('boom', .56, 1); S('sub', 1.7, 1); S('boomK', 2.6, 1);
-[2.98, 3.08, 3.94, 4.54, 5.02, 5.52, 5.88, 6.50, 6.98, 7.46, 7.84, 8.44, 8.92, 9.42, 9.78, 10.40, 10.60, 10.98, 11.58, 12.06, 12.56, 12.92].forEach(K);
-[6.24, 8.20, 10.14, 11.34, 13.28].forEach(SN);
-for (let b = 0; b < 3; b++) { const s0 = 13.28 + b * 1.94; [.24, .72, 1.22, 1.58].forEach(d => K(s0 + d)); SN(s0 + 1.94); }   // ...to 19.10
-S('boom', 19.9, 1);
 
 // ambient background drift
 tl.fromTo('#dg', { x: 0, y: 0 }, { x: -60, y: -140, duration: DUR, ease: 'none' }, 0);
 tl.fromTo('#grid', { backgroundPosition: '0px 0px' }, { backgroundPosition: '0px -108px', duration: DUR, ease: 'none' }, 0);
 
-// 1  ADMISSIONS slams in (boom .56), echoes open on the sub hit (1.7) and snap shut on the big hit (2.6)
+// every sound below is registered at the exact moment its animation hits
+
+// 1  ADMISSIONS slams in, echoes ripple out and snap shut
 tl.fromTo('#adm', { scale: 7, filter: 'blur(6px)' }, { scale: 1, filter: 'blur(0px)', duration: .75, ease: 'expo.out' }, .05);
+S('whoosh', .02, .55); S('impact_soft', .3, .75);
 $$('#echo div').forEach(el => { const k = +el.dataset.k;
   tl.fromTo(el, { opacity: 0, scale: .96 }, { opacity: .9 - k * .12, scale: 1, duration: .22, ease: 'power2.out' }, 1.7 + k * .06);
   tl.to(el, { opacity: 0, duration: .08 }, 2.6); });
-pump('#adm', 2.6, 1.08);
+S('shimmer', 1.7, .45);
+pump('#adm', 2.6, 1.08); S('impact_soft', 2.6, .55);
 
 // 2  OPEN
 tl.to('#adm', { y: -40, scale: .88, duration: .4, ease: 'power3.out' }, 2.9);
 tl.fromTo('#open span', { yPercent: 110 }, { yPercent: 0, duration: .3, ease: 'power4.out' }, 2.95);
-pump('#open', 3.08, 1.05);
+S('swoosh_up', 2.93, .45); pump('#open', 3.08, 1.05); S('impact_soft', 3.08, .5);
 
 // 3  NOW (white) -> FOR (navy)
 tl.set('#flashW', { visibility: 'visible' }, 3.94); tl.set(['#adm', '#open'], { visibility: 'hidden' }, 3.94);
-tl.fromTo('#now', { scale: 1.35 }, { scale: 1, duration: .35, ease: 'expo.out' }, 3.94);
+tl.fromTo('#now', { scale: 1.35 }, { scale: 1, duration: .35, ease: 'expo.out' }, 3.94); S('punch', 3.94, .65);
 tl.set('#flashW', { visibility: 'hidden' }, 4.2); tl.set('#flashN', { visibility: 'visible' }, 4.2);
-tl.fromTo('#for span', { yPercent: 100 }, { yPercent: 0, duration: .2, ease: 'power3.out' }, 4.2);
+tl.fromTo('#for span', { yPercent: 100 }, { yPercent: 0, duration: .2, ease: 'power3.out' }, 4.2); S('pop', 4.22, .6);
 tl.to('#for span', { yPercent: -100, duration: .16, ease: 'power3.in' }, 4.34);
 tl.fromTo('#flashN', { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(50% 0% 50% 0%)', duration: .2, ease: 'power3.inOut' }, 4.36);
+S('swoosh_up', 4.36, .4);
 
 // 4  Session flips styles, 2027-28 slides in
 const st = ['#s1', '#s2', '#s3', '#s4'];
-[4.54, 4.7, 4.86, 5.02].forEach((t, i) => { tl.set(st, { visibility: 'hidden' }, t); tl.set(st[i], { visibility: 'visible' }, t); });
+[4.54, 4.7, 4.86, 5.02].forEach((t, i) => { tl.set(st, { visibility: 'hidden' }, t); tl.set(st[i], { visibility: 'visible' }, t); S('tick', t, .55); });
 tl.fromTo('#s1', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .16, ease: 'power3.out' }, 4.54);
 tl.fromTo('#s4', { scale: .92 }, { scale: 1.06, duration: 1, ease: 'power2.out' }, 5.02);
 tl.to(['#sess', '#year'], { y: -120, duration: .4, ease: 'power3.inOut' }, 5.5);
 tl.fromTo('#year', { x: -900, filter: 'blur(18px)', opacity: 0 }, { x: 0, filter: 'blur(0px)', opacity: 1, duration: .38, ease: 'expo.out' }, 5.52);
+S('whoosh', 5.48, .55); S('impact_soft', 5.86, .55);
 pump('#year', 5.88, 1.07); pump('#year', 6.24, 1.05);
-tl.to(['#sess', '#year'], { opacity: 0, scale: .9, filter: 'blur(10px)', duration: .22, ease: 'power2.in' }, 6.72);
+tl.to(['#sess', '#year'], { opacity: 0, scale: .9, filter: 'blur(10px)', duration: .22, ease: 'power2.in' }, 6.72); S('swoosh_up', 6.7, .35);
 
-// 5  HURRY letter by letter on the hits, collapses, UP
-[6.98, 7.22, 7.46, 7.84, 8.2].forEach((t, i) => tl.fromTo($$('#hurry span')[i], { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: .16, ease: 'power3.out' }, t));
-tl.to('#hurry', { scale: .08, duration: .14, ease: 'power4.in' }, 8.3);
+// 5  HURRY letter by letter, collapses, UP
+[6.98, 7.22, 7.46, 7.84, 8.2].forEach((t, i) => { tl.fromTo($$('#hurry span')[i], { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: .16, ease: 'power3.out' }, t); S('tick', t, .65); });
+tl.to('#hurry', { scale: .08, duration: .14, ease: 'power4.in' }, 8.3); S('swoosh_up', 8.28, .45);
 tl.set('#hurry', { visibility: 'hidden' }, 8.44);
-tl.fromTo('#up', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, ease: 'back.out(2.2)' }, 8.44);
+tl.fromTo('#up', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, ease: 'back.out(2.2)' }, 8.44); S('punch', 8.46, .6);
 pump('#up', 8.92, 1.08);
-tl.to('#up', { scale: 1.5, opacity: 0, filter: 'blur(10px)', duration: .2, ease: 'power2.in' }, 9.2);
+tl.to('#up', { scale: 1.5, opacity: 0, filter: 'blur(10px)', duration: .2, ease: 'power2.in' }, 9.2); S('whoosh', 9.18, .35);
 
 // 6  SECURE YOUR SEATS, then dim
-[9.42, 9.6, 9.78].forEach((t, i) => tl.fromTo($$('#secure span')[i], { yPercent: 105, skewX: -8 }, { yPercent: 0, skewX: 0, duration: .35, ease: 'power4.out' }, t));
+[9.42, 9.6, 9.78].forEach((t, i) => { tl.fromTo($$('#secure span')[i], { yPercent: 105, skewX: -8 }, { yPercent: 0, skewX: 0, duration: .35, ease: 'power4.out' }, t); S('whoosh', t, .4); });
+S('impact_soft', 9.95, .5);
 pump('#secure', 10.14, 1.05);
-tl.to('#dim', { opacity: .9, duration: .4, ease: 'power2.in' }, 10.98);
+tl.to('#dim', { opacity: .9, duration: .4, ease: 'power2.in' }, 10.98); S('rise', 10.9, .4);
 tl.set('#secure', { visibility: 'hidden' }, 11.38);
 tl.to('#dim', { opacity: 0, duration: .3, ease: 'power2.out' }, 11.38);
 
-// 7  destination countries, one per hit
-tl.fromTo('#eyeb', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out' }, 11.4);
+// 7  destination countries, one by one
+tl.fromTo('#eyeb', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out' }, 11.4); S('swoosh_up', 11.4, .4);
 [11.58, 12.06, 12.56, 12.92, 13.52, 14.0, 14.5, 14.86].forEach((t, i) => { const el = $$('.card')[i];
   tl.fromTo(el, { clipPath: 'inset(0% 100% 0% 0% round 16px)', x: -40 }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', x: 0, duration: .4, ease: 'power3.out' }, t - .04);
   tl.fromTo(el.querySelector('img'), { scale: .3, rotation: -8 }, { scale: 1, rotation: 0, duration: .4, ease: 'back.out(2)' }, t + .04);
-  tl.fromTo(el.querySelector('b'), { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: 'power3.out' }, t + .06); });
-tl.to(['#eyeb', '.card'], { opacity: 0, y: -40, duration: .22, stagger: .025, ease: 'power2.in' }, 15.22);
-tl.set(['#cards', '#eyeb'], { visibility: 'hidden' }, 15.46);
+  tl.fromTo(el.querySelector('b'), { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: 'power3.out' }, t + .06);
+  S('whoosh', t - .04, .28); S('pop', t + .08, .6); });
+tl.to('.card', { boxShadow: '0 14px 44px rgba(92,188,255,.35)', duration: .25, stagger: .04, yoyo: true, repeat: 1 }, 15.2);
+S('shimmer', 15.2, .4);
 
-// 8  ADMISSIONS OPEN 2027-28 announcement
-tl.fromTo('#a2', { scale: 4, opacity: 0, filter: 'blur(6px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: .45, ease: 'expo.out' }, 15.46);
-tl.fromTo('#o2 span', { yPercent: 110 }, { yPercent: 0, duration: .3, ease: 'power4.out' }, 15.9);
-tl.fromTo('#y2', { clipPath: 'inset(0% 50% 0% 50% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: .4, ease: 'power3.out' }, 16.42);
-tl.fromTo('#y2 span', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: 'power3.out' }, 16.5);
-pump('#y2', 16.8, 1.06); pump('#ann', 17.16, 1.04); pump('#y2', 17.88, 1.04); pump('#ann', 19.1, 1.04);
-tl.fromTo('#y2', { boxShadow: '0 0 0 rgba(92,188,255,0)' }, { boxShadow: '0 0 70px rgba(92,188,255,.55)', duration: .4, yoyo: true, repeat: 1 }, 17.16);
-
-// 9  ending: white panel, logo rotates down from the top into the centre (lands on the closing boom), contacts
-const E = 18.74;
-tl.to('#white', { y: 0, duration: .5, ease: 'power3.inOut' }, E);
-tl.set(['#ann', '#grid', '#dust'], { visibility: 'hidden' }, E + .5);
-tl.fromTo('#logo', { y: -900, rotation: -360, scale: .55, opacity: 1 }, { y: 0, rotation: 0, scale: 1, duration: 1.16, ease: 'power3.out' }, E + .2);
-pulse(540, 555, 19.9, 640); pump('#logo', 19.9, 1.04);
-tl.to('#erule', { scaleX: 1, duration: .6, ease: 'power3.out' }, 20.3);
-tl.fromTo('#etag', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .55, ease: 'power3.out' }, 20.5);
-$$('#enum span').forEach((el, i) => { const t = 21.0 + i * .3;
+// 8  ending: white panel, logo rotates down into the centre, then ADMISSIONS OPEN 2027, numbers, address
+const E = 15.9;
+tl.to('#white', { y: 0, duration: .55, ease: 'power3.inOut' }, E); S('whoosh', E, .5);
+tl.set(['#cards', '#eyeb', '#grid', '#dust'], { visibility: 'hidden' }, E + .55);
+tl.fromTo('#logo', { y: -900, rotation: -360, scale: .55, opacity: 1 }, { y: 0, rotation: 0, scale: 1, duration: 1.3, ease: 'power3.out' }, E + .3);
+S('swoosh_up', E + .3, .45); S('impact_soft', E + 1.15, .65); S('shimmer', E + 1.2, .5);
+tl.fromTo('#etag', { opacity: 0, y: 26, letterSpacing: '18px' }, { opacity: 1, y: 0, letterSpacing: '6px', duration: .7, ease: 'power3.out' }, E + 1.7);
+S('swoosh_up', E + 1.7, .35);
+$$('#enum span').forEach((el, i) => { const t = E + 2.3 + i * .3;
   tl.fromTo(el, { opacity: 0, y: 30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, t);
-  tl.fromTo(el.querySelector('.ic'), { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, t); });
-tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, 21.7);
-tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, 21.7);
-tl.to('#logo', { y: -10, duration: 4, ease: 'sine.inOut' }, 20.4);
+  tl.fromTo(el.querySelector('.ic'), { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, t); S('pop', t + .05, .6); });
+tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, E + 3.0);
+tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, E + 3.0); S('pop', E + 3.05, .55);
+tl.to('#logo', { y: -10, duration: 4, ease: 'sine.inOut' }, E + 1.8);
 
 window.renderAt = t => { tl.seek(t, false); return true; };
 window.ready = (async () => { await document.fonts.ready; await Promise.all(['300', '900', 'italic 900', '800'].map(w => document.fonts.load(`${w} 100px BC`, 'A')));

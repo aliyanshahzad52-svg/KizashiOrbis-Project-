@@ -2,9 +2,9 @@
 
 120 BPM, 1 bar = 2.0 s, D major, I-V-vi-IV. Arrangement locked to admissions/index.html:
   0.0-11.0   kinetic type   : full groove from the ADMISSIONS slam
-  11.0-12.0  dim / break    : drums drop, riser
-  12.0-17.4  countries      : groove returns, one whoosh per card (from the page's SFX track)
-  17.4-24.5  brand ending   : impact on the logo landing, soft pads + plucks, ring-out
+  10.95-11.6 dim / break    : drums drop, riser
+  11.6-15.9  countries      : groove returns, one whoosh per card (from the page's SFX track)
+  15.9-23.5  brand ending   : impact on the logo landing, soft pads + plucks, ring-out
 Usage: python3 music.py out.wav [duration_seconds]
 """
 import sys
@@ -177,8 +177,8 @@ def add_mono(buf, sig, t0, gain=1.0):
 
 
 kick_times = []
-BREAK = (11.0, 12.0)
-OUTRO = 17.4
+BREAK = (10.95, 11.58)
+OUTRO = 15.9
 
 
 def in_groove(t):
@@ -219,10 +219,10 @@ L += pads * 0.95 + drums_l
 R += pads * 1.0 + drums_r
 
 add(impact(False), 0.3, 0.6)          # ADMISSIONS lands
-add(riser(1.0), 10.95, 0.5)           # into the countries
-add(impact(False), 12.0, 0.45)
-add(riser(1.2), 17.2, 0.4)            # into the logo
-add(impact(True), 18.6, 0.85)         # logo lands in the centre
+add(riser(0.65), 10.93, 0.5)          # into the countries
+add(impact(False), 11.58, 0.45)
+add(riser(1.2), 15.9, 0.4)            # into the logo
+add(impact(True), 17.05, 0.85)        # logo lands in the centre
 # simple stereo reverb (exponential noise IR)
 ir_n = int(SR * 1.8)
 tt = np.arange(ir_n) / SR
