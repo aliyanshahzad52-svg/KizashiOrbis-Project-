@@ -39,7 +39,7 @@ def to_upload(u):
     return u.replace('://thumb.wikimedia.org/', '://upload.wikimedia.org/')
 
 
-def search(q, n=5, width=500):
+def search(q, n=8, width=500):
     d = api(action='query', generator='search', gsrsearch=q + ' filetype:bitmap', gsrnamespace=6, gsrlimit=n,
             prop='imageinfo', iiprop='url|size|mime|extmetadata', iiurlwidth=width,
             iiextmetadatafilter='Artist|LicenseShortName')
@@ -102,3 +102,26 @@ if __name__ == '__main__':
                 f.write(f"{uid}\t{title}\t{md.get('LicenseShortName', {}).get('value', '')}\t{md.get('Artist', {}).get('value', '')}\n")
             print(uid, flush=True)
             time.sleep(3)
+
+
+def fetch_from_cands(cand_path, picks_path, od, width=1800):
+    """Download picked candidates via their thumbnail URL rescaled to `width` (one request per photo)."""
+    import os
+    import re
+    cands = json.load(open(cand_path)); picks = json.load(open(picks_path))
+    os.makedirs(od, exist_ok=True)
+    for uid, title in picks.items():
+        fn = f'{od}/{uid}.jpg'
+        if os.path.exists(fn):
+            continue
+        c = next(x for x in cands[uid] if x['title'] == title)
+        u = c['url'] if c['w'] <= width else re.sub(r'/\d+px-', f'/{width}px-', c['thumb'])
+        open(fn, 'wb').write(get(u))
+        with open(f'{od}/credits.txt', 'a') as f:
+            f.write(f"{uid}\t{title}\t{c['license']}\t{re.sub('<[^>]+>', '', c['artist'])}\n")
+        print(uid, flush=True)
+        time.sleep(5)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'fetch2':
+    fetch_from_cands(sys.argv[2], sys.argv[3], sys.argv[4])

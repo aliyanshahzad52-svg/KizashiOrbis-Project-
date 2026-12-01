@@ -1,0 +1,22 @@
+{
+ "01_polimi": ["Politecnico di Milano Piazza Leonardo da Vinci"],
+ "02_sapienza": ["Sapienza Università di Roma rettorato", "Città universitaria Roma Minerva"],
+ "03_bologna": ["Palazzo Poggi Bologna"],
+ "04_padova": ["Palazzo del Bo Padova"],
+ "05_polito": ["Politecnico di Torino Corso Duca degli Abruzzi", "Castello del Valentino"],
+ "06_unimi": ["Università degli Studi di Milano Ca' Granda cortile"],
+ "07_pisa": ["Palazzo della Sapienza Pisa"],
+ "08_torvergata": ["Università di Roma Tor Vergata"],
+ "09_federico2": ["Università Federico II Napoli sede centrale Corso Umberto"],
+ "10_firenze": ["Università degli Studi di Firenze rettorato piazza San Marco"],
+ "11_unito": ["Palazzo del Rettorato Università di Torino via Po"],
+ "12_pavia": ["Università di Pavia Palazzo Centrale"],
+ "13_trento": ["Università di Trento"],
+ "14_genova": ["Palazzo dell'Università Genova via Balbi"],
+ "15_siena": ["Università di Siena rettorato"],
+ "16_unibz": ["Libera Università di Bolzano"],
+ "17_brescia": ["Università degli Studi di Brescia"],
+ "18_cafoscari": ["Ca' Foscari Venezia"],
+ "19_messina": ["Università degli Studi di Messina"],
+ "20_bicocca": ["Università Milano-Bicocca"]
+}
