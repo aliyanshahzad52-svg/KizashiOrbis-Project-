@@ -179,8 +179,13 @@ def add_mono(buf, sig, t0, gain=1.0):
 
 
 kick_times = []
-T0, TA, TE = 14.0, 112.0, 118.5
-BREAK = (86.0, 94.0)
+# Section times come from the voice-over cue sheet when one is given (cues.json, written by sync.py)
+import json, os
+CUE = json.load(open(os.environ['CUES'])) if os.environ.get('CUES') else {}
+T0, TA, TE = CUE.get('T0', 14.0), CUE.get('TA', 112.0), CUE.get('TE', 118.5)
+BREAKS = [tuple(b) for b in CUE.get('BREAKS', [(86.0, 94.0)])]
+HITS = CUE.get('HITS', [[0.55, 0], [10.8, 0], [30.0, 0]])     # [time, big?] accents on key lines
+VO = bool(CUE)                                                  # a narration sits on top: thinner groove
 # minor-key colour for a more driving, cinematic feel: Bm - G - D - A (vi-IV-I-V)
 CHORDS = [[59, 62, 66, 71], [59, 62, 67, 71], [62, 66, 69, 74], [61, 64, 69, 73]]
 ROOTS = [35, 43, 38, 45]
@@ -209,7 +214,7 @@ def stab(notes, d=0.22):
 
 
 def groove(t):
-    return T0 <= t < TA and not (BREAK[0] <= t < BREAK[1])
+    return T0 <= t < TA and not any(a <= t < b for a, b in BREAKS)
 
 
 for b in range(NBARS):
@@ -223,7 +228,7 @@ for b in range(NBARS):
     for k in range(int(BAR / step)):
         tt = t0 + k * step
         note = ARP[b % 4][k % 4] + (12 if k % 8 == 6 else 0)
-        add(pluck(note, 0.4), tt, 0.10 if in_groove else 0.16, pan=(-0.4 if k % 2 else 0.4))
+        add(pluck(note, 0.4), tt, (0.08 if VO else 0.10) if in_groove else 0.14, pan=(-0.4 if k % 2 else 0.4))
     for beat in range(4):
         tb = t0 + beat * BEAT
         if in_groove:
@@ -239,7 +244,7 @@ for b in range(NBARS):
                 hh = hat(); add_mono(drums_l, hh, tb + q, 0.12); add_mono(drums_r, hh, tb + q, 0.16)
             # off-beat chord stabs (the 'sophisticated' house colour)
             if beat in (0, 2):
-                add(stab(ch[1:]), tb + 0.375, 0.32, pan=-.2)
+                add(stab(ch[1:]), tb + 0.375, 0.2 if VO else 0.32, pan=-.2)
             # 8-bar phrase: a snare fill on the last beat, crash on the downbeat
             if bar_in_sec % 8 == 7 and beat == 3:
                 for q in (0, .0625, .125, .1875, .25, .3125, .375, .4375):
@@ -266,15 +271,15 @@ R *= duck ** 0.7
 L += pads * 0.95 + drums_l
 R += pads * 1.0 + drums_r
 
-add(impact(False), 0.55, 0.6)          # EUROPEAN STUDENT VISA REJECTIONS
-add(impact(False), 10.8, 0.4)          # SUCCESSFUL
+for th, big in HITS:                    # accents on the key lines
+    add(impact(bool(big)), th, 0.6 if big else 0.45)
 add(riser(2.5), T0 - 2.5, 0.5)         # build into the success stories
 add(impact(True), T0, 0.65)            # drop
-add(impact(False), 30.0, 0.45)         # core message
-add(riser(1.6), BREAK[0] - 1.6, 0.4)   # into the reality check
-add(impact(True), BREAK[0] + .4, 0.6)
-add(riser(1.6), BREAK[1] - 1.6, 0.4)
-add(impact(False), BREAK[1] + .3, 0.5)
+for a, b in BREAKS:                    # breakdowns (no drums) and the way back in
+    add(riser(1.6), a - 1.6, 0.4)
+    add(impact(True), a + .4, 0.6)
+    add(riser(1.6), b - 1.6, 0.4)
+    add(impact(False), b + .3, 0.5)
 add(riser(1.2), TE, 0.4)               # into the logo
 add(impact(True), TE + 1.25, 0.85)     # logo lands in the centre
 # simple stereo reverb (exponential noise IR)
