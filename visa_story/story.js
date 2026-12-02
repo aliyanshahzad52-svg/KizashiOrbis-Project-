@@ -54,9 +54,9 @@ $('#scenes').innerHTML = `
   <div class="abs c pad b2" id="t3" style="top:1230px">${W('application?')}</div>
 </div>
 <div class="scn" id="s2">
-  <div class="abs c pad h2" id="g1" style="top:250px">${W('Yes, European study visas are _still_ _being_ _granted._')}</div>
-  <div class="abs c pad b3" id="g2" style="top:660px">${W('Our successful students are the proof.')}</div>
-  <div class="abs c pad b3 sky" id="g2b" style="top:660px">${W('Congratulations to all our students!')}</div>
+  <div class="abs c pad h2" id="g1" style="top:230px">${W('Yes, European study visas are _still_ _being_ _granted._')}</div>
+  <div class="abs c pad b3" id="g2" style="top:578px">${W('Our successful students are the proof.')}</div>
+  <div class="abs c pad b3 sky" id="g2b" style="top:578px">${W('Congratulations to all our students!')}</div>
   ${VISAS.map(([f], i) => `<div class="visa" id="v${i}"><img src="assets/visas/${f}.jpg"></div>`).join('')}
   ${VISAS.map((_, i) => `<div class="vtag" id="vt${i}"><span class="pill c2">${svg('check')}STUDENT VISA APPROVED</span></div>`).join('')}
   <div class="abs c" id="privacy">Personal details hidden to protect our students' privacy</div>
@@ -106,24 +106,24 @@ ${[1, 2, 3].map(n => `<div class="scn" id="p${n}">
 <div class="scn" id="s5b">
   <div class="abs c pad h2" id="r2" style="top:300px">${W('Your financial documents are _not_ _just_ _paperwork._')}</div>
   <div class="abs c pad b2" id="r3" style="top:640px">${W('They help demonstrate your *financial* *capacity* and the *credibility* of your application.')}</div>
-  <div class="abs c pad h3" id="r4" style="top:1010px">${W('Visa decisions consider _many_ _factors_')}</div>
-  <div class="abs c" id="r5" style="top:1210px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:0 70px">
+  <div class="abs c pad h3" id="r4" style="top:960px">${W('Visa decisions consider _many_ _factors_')}</div>
+  <div class="abs c" id="r5" style="top:1150px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:0 70px">
     ${['Admission', 'Academic background', 'Accommodation', 'Insurance', 'And more'].map((t, i) => `<span class="pill ${i === 4 ? 'c1' : 'c2'}" id="r5${i}" style="font-size:42px;opacity:0">${t}</span>`).join('')}
   </div>
-  <div class="abs c pad b2" id="r6" style="top:1570px;color:var(--mute)">${W('Requirements differ from country to country.')}</div>
+  <div class="abs c pad b2" id="r6" style="top:1430px;color:var(--mute)">${W('Requirements differ from country to country.')}</div>
 </div>
 <div class="scn" id="s6">
   <div class="abs c eyebrow" id="o0" style="top:330px">AT ORBISNEXA CONSULTANCY</div>
   <div class="abs c pad h2" id="o1" style="top:410px">${W('Our goal goes _beyond_ _university_ _admission._')}</div>
   <div class="abs c pad b3" id="o2" style="top:760px">${W("Our focus isn't limited to admissions or scholarships. We also guide students through visa preparation, including the review and organisation of their supporting documentation.")}</div>
-  <div class="jn" style="top:1160px" id="jn">
+  <div class="jn" style="top:1080px" id="jn">
     <div class="st" id="j0"><div class="ico">${svg('cap')}</div><b>University<br>Selection</b></div>
     <div class="arrow ar" id="ja0"></div>
     <div class="st" id="j1"><div class="ico">${svg('doc')}</div><b>Financial<br>Documentation</b></div>
     <div class="arrow ar" id="ja1"></div>
     <div class="st" id="j2"><div class="ico">${svg('pass')}</div><b>Visa<br>Preparation</b></div>
   </div>
-  <div class="abs c pad h3 sky" id="o3" style="top:1560px">${W('We focus on your complete journey.')}</div>
+  <div class="abs c pad h3 sky" id="o3" style="top:1345px">${W('We focus on your complete journey.')}</div>
 </div>
 <div class="scn" id="s7">
   <div class="abs c pad h1" id="k1" style="top:420px">${W('Planning to study in _Europe?_')}</div>
@@ -134,9 +134,9 @@ ${[1, 2, 3].map(n => `<div class="scn" id="p${n}">
 // pillar contents
 const P = [
   { t: 'Source of Income', x: 'Who is financing your education — and is that income <span class="sky">genuine, documented and verifiable?</span>',
-    g: `${card('brief', 'Salary & employment evidence', 110, 1000)}${card('store', 'Business income documents', 570, 1000)}
-        ${card('user', "Sponsor's income evidence", 110, 1290)}${card('tax', 'Income tax records', 570, 1290)}
-        <div class="abs c" id="p1k" style="top:1610px;opacity:0"><span class="pill c2" style="font-size:36px;padding:16px 28px">${svg('check')}DECLARED INCOME MATCHES THE DOCUMENTS</span></div>` },
+    g: `${card('brief', 'Salary & employment evidence', 110, 920)}${card('store', 'Business income documents', 570, 920)}
+        ${card('user', "Sponsor's income evidence", 110, 1195)}${card('tax', 'Income tax records', 570, 1195)}
+        <div class="abs c" id="p1k" style="top:1470px;opacity:0"><span class="pill c2" style="font-size:36px;padding:16px 28px">${svg('check')}DECLARED INCOME MATCHES THE DOCUMENTS</span></div>` },
   { t: 'Proof of Funds', x: 'Show <span class="sky">sufficient financial resources</span> for your tuition and living expenses.',
     g: `<div class="mlab" style="left:120px;top:900px" id="ml0">AVAILABLE FUNDS</div><div class="mlab" style="right:120px;top:900px" id="ml1">TUITION + LIVING COSTS</div>
         <div class="meter" style="top:950px" id="mt"><i></i></div>
@@ -146,11 +146,11 @@ const P = [
           <div class="node" id="n1">${svg('coins')}SAVINGS</div><div class="arrow" id="a1"></div>
           <div class="node" id="n2">${svg('bank')}ACCOUNT</div></div>
         <div class="abs full" id="p2r">
-          <div class="abs c pad h3" id="p2r0" style="top:930px">${W('Requirements _differ_ _by_ _country_')}</div>
-          <div class="abs" style="top:1100px;left:0;width:1080px">
+          <div class="abs c pad h3" id="p2r0" style="top:905px">${W('Requirements _differ_ _by_ _country_')}</div>
+          <div class="abs" style="top:1070px;left:0;width:1080px">
             ${['A blocked account', 'Minimum annual means', 'A monthly minimum'].map((t, i) => `<div class="flag" id="p2c${i}"><i>${i + 1}</i><span>${t}</span></div>`).join('')}
           </div>
-          <div class="abs c pad b2" id="p2r1" style="top:1440px">${W('Always follow the _official_ _checklist_ of your destination.')}</div>
+          <div class="abs c pad b2" id="p2r1" style="top:1365px">${W('Always follow the _official_ _checklist_ of your destination.')}</div>
         </div>` },
   { t: 'Bank Statements & Tax Records', x: 'They must present a <span class="sky">clear and consistent</span> financial picture.',
     g: `<div class="doc" id="bs" style="left:90px;top:900px;width:560px;height:560px"><div class="dh">BANK STATEMENT<small>ILLUSTRATION</small></div>
@@ -166,8 +166,8 @@ const P = [
 P.forEach((p, i) => { const n = i + 1; $(`#p${n}t`).innerHTML = W(p.t); $(`#p${n}x`).innerHTML = p.x; $(`#p${n}g`).innerHTML = p.g; });
 // pillar 3: two-line title, so the strapline and graphics move down
 $('#p3b').style.top = '735px'; $('#p3x').style.top = '780px';
-$('#bs').style.top = '960px'; $('#tx').style.top = '1060px'; $('#vf').style.top = '1380px';
-$('#q0').parentElement.style.top = '1545px';
+$('#bs').style.top = '915px'; $('#bs').style.height = '420px'; $('#tx').style.top = '985px'; $('#tx').style.height = '340px'; $('#vf').style.top = '1220px';
+$('#q0').parentElement.style.top = '1335px'; Object.assign($('#q1').style, { marginTop: '0', position: 'absolute', top: '34px', left: '80px' });
 
 // ---------------------------------------------------------------- timeline
 const DUR = 304.5, TE = 294.4;   // locked to the Urdu voice-over (assets/vo.wav)
@@ -237,7 +237,7 @@ wipe(65.4);
 scene('#s3', 65.85, 79.8);
 [['#c1', 66.0], ['#c2', 68.7], ['#c3', 70.5]].forEach(([id, t]) => {
   tl.fromTo(id, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out' }, t);
-  tl.fromTo(`${id} i`, { scale: .2 }, { scale: 1, duration: .45, ease: 'back.out(2.6)' }, t); S('pop', t + .05, .6); });
+  tl.fromTo(`${id} i`, { scale: .2 }, { scale: 1, duration: .45, ease: 'back.out(2.6)' }, t); S('pop', t + .05, .4); });
 tl.fromTo('#mag', { opacity: 0, scale: .4, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: .6, ease: 'back.out(2)' }, 72.3); S('ping', 72.35, .45);
 tl.to('#mag', { x: 30, y: -10, duration: 1.6, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 73.0);
 rise('#c4', 73.4, .05); S('swoosh_up', 73.4, .35);
@@ -269,7 +269,7 @@ pillar(1, 94.1, 132.4, 96.0);
 [107.3, 112.0, 116.0, 120.6].forEach((t, i) => { const c = $$('#p1 .card')[i];
   tl.fromTo(c, { opacity: 0, y: 70, rotation: i % 2 ? 4 : -4 }, { opacity: 1, y: 0, rotation: 0, duration: .55, ease: 'back.out(1.5)' }, t); S('page', t, .5); });
 tl.to('#p1 .card', { boxShadow: '0 26px 70px rgba(92,188,255,.55)', duration: .35, yoyo: true, repeat: 1, stagger: .12 }, 124.8); S('shimmer', 124.8, .35);
-tl.fromTo('#p1k', { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)' }, 129.2); S('ding', 129.3, .5);
+tl.fromTo('#p1k', { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)' }, 129.2); S('ding', 129.3, .22);
 // pillar 2 — proof of funds
 pillar(2, 132.55, 168.4, 135.2);
 fadeUp('#ml0', 137.4, .4); fadeUp('#ml1', 137.4, .4);
@@ -293,6 +293,7 @@ tl.fromTo('#tx', { opacity: 0, y: 80, rotation: 4 }, { opacity: 1, y: 0, rotatio
 tl.fromTo('#scan', { top: 150 }, { top: 470, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 174.0); S('scan', 174.0, .45);
 tl.fromTo('#vf', { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: .3, ease: 'power4.in' }, 176.4); S('stamp', 176.7, .65);
 [['#q0', 178.7], ['#q1', 184.0]].forEach(([id, t]) => { tl.fromTo(id, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: .55, ease: 'power3.out' }, t); S('swoosh_up', t, .35); });
+tl.to('#q0', { opacity: 0, x: 50, duration: .35, ease: 'power2.in' }, 183.6);
 
 // SCENE 5 — reality check
 wipe(191.0);
@@ -301,13 +302,13 @@ tl.fromTo('#r0', { opacity: 0, letterSpacing: '30px' }, { opacity: 1, letterSpac
 rise('#r1', 193.7, .05, .6); S('impact_soft', 193.9, .65);
 [199.7, 202.7, 205.0, 207.6, 210.0].forEach((t, i) => { const f = $$('#s5 .flag')[i];
   tl.fromTo(f, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: .45, ease: 'power3.out' }, t);
-  tl.fromTo(f.querySelector('i'), { scale: .2 }, { scale: 1, duration: .4, ease: 'back.out(2.6)' }, t); S('tick', t + .05, .5); });
+  tl.fromTo(f.querySelector('i'), { scale: .2 }, { scale: 1, duration: .4, ease: 'back.out(2.6)' }, t); S('tick', t + .05, .3); });
 rise('#r1b', 212.5, .05); S('impact_soft', 212.6, .5);
 scene('#s5b', 216.5, 242.9);
 rise('#r2', 216.6, .06, .6); S('impact_soft', 216.8, .6);
 rise('#r3', 220.2, .04); S('swoosh_up', 220.2, .35);
 [[221.0, 0], [221.3, 1], [223.6, 2]].forEach(([t, k]) => tl.fromTo($$('#r3 .hl')[k], { '--k': 0 }, { '--k': 1, duration: .45, ease: 'power2.out' }, t));
-rise('#r4', 226.3, .05); S('whoosh', 226.3, .4);
+rise('#r4', 226.3, .05); S('whoosh', 226.3, .2);
 [232.4, 233.3, 234.8, 235.8, 237.6].forEach((t, i) => {
   tl.fromTo(`#r5${i}`, { opacity: 0, y: 30, scale: .85 }, { opacity: 1, y: 0, scale: 1, duration: .45, ease: 'back.out(2)' }, t); S('pop', t + .03, .5); });
 rise('#r6', 239.9, .04); S('shimmer', 239.9, .3);
@@ -344,7 +345,31 @@ tl.to('#elogo', { y: -10, duration: 5, ease: 'sine.inOut' }, TE + 1.8);
 // "contact us now": the numbers pulse on the last line of the narration
 tl.to('#enum span', { scale: 1.07, duration: .3, yoyo: true, repeat: 1, stagger: .12, ease: 'power2.out' }, 299.4); S('ping', 299.45, .5);
 
+// runs of Latin words (OrbisNexa Consultancy, Source of Income …) are isolated as one left-to-right group
+const LAT = w => !/[\u0600-\u06FF]/.test(w.replace(/[۔،؟…]/g, ''));
+const capHTML = ws => { let out = [], run = [];
+  const flush = () => { if (run.length) { out.push(`<bdi dir="ltr">${run.join(' ')}</bdi>`); run = []; } };
+  ws.forEach(([w]) => {
+    if (!LAT(w)) { flush(); out.push(`<span>${w}</span>`); return; }
+    const m = w.match(/^(.*?)([۔،؟…]*)$/); run.push(`<span>${m[1]}</span>`);
+    if (m[2]) { flush(); out[out.length - 1] += `<i style="font-style:normal">${m[2]}</i>`; }   // Urdu stop stays on the RTL side
+  });
+  flush(); return out.join(' '); };
+// CAPTIONS — the exact script, word-synced to the recording (captions.js, built by tools/captions.py)
+$('#caps').innerHTML = window.CAPS.map((c, i) => `<div class="cap" id="cap${i}"${/[\u0600-\u06FF]/.test(c.w.map(x => x[0]).join('')) ? '' : ' style="direction:ltr"'}>${capHTML(c.w)}</div>`).join('');
+window.CAPS.forEach((c, i) => {
+  const el = $(`#cap${i}`), sp = $$('span', el);
+  tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .16, ease: 'power2.out' }, c.t0);
+  tl.to(el, { opacity: 0, duration: .12, ease: 'power1.in' }, c.t1 - .12);
+  let prev = c.t0 - .01;
+  c.w.forEach(([, wt], k) => {
+    const t = Math.max(wt, prev + .02); prev = t;          // word times strictly increasing
+    if (k > 0) tl.set(sp[k - 1], { color: '#ffffff' }, t);
+    tl.set(sp[k], { color: '#5cbcff' }, t);
+  });
+});
+
 window.renderAt = t => { tl.seek(t, false); return true; };
 window.ready = (async () => { await document.fonts.ready;
-  await Promise.all(['900 100px BC', '800 100px BC', '700 60px P', '600 40px P', '500 30px P'].map(f => document.fonts.load(f, 'A')));
+  await Promise.all(['700 52px NU', '900 100px BC', '800 100px BC', '700 60px P', '600 40px P', '500 30px P'].map(f => document.fonts.load(f, f.includes('NU') ? 'اردو' : 'A')));
   await Promise.all($$('img').map(i => i.decode().catch(() => console.error('img fail ' + i.src)))); tl.seek(0); return true; })();
