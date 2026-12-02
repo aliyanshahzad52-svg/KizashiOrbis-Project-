@@ -187,8 +187,8 @@ const wipe = t => { tl.fromTo('#wA', { x: 1300 }, { x: -1800, duration: .9, ease
 
 // SCENE 1 — hook  (narration: "European student visa rejections! …")
 scene('#s1', 0, 6.3);
-rise('#h1a', 1.05, .08, .7); S('whoosh', 1.05, .5); S('impact_soft', 1.35, .8);
-tl.fromTo('#h1b .w > span', { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: 'expo.out' }, 2.7); S('punch', 2.75, .7);
+rise('#h1a', 1.05, .08, .7); S('whoosh', 0.75, .3); S('impact_soft', 1.1, .3);
+tl.fromTo('#h1b .w > span', { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: 'expo.out' }, 2.7); S('punch', 2.75, .22);
 tl.fromTo('#h1b', { x: 0 }, { x: 8, duration: .05, yoyo: true, repeat: 5 }, 2.8);
 rise('#h1c', 3.6, .05); S('swoosh_up', 3.6, .35);
 scene('#s1b', 6.35, 14.5);
