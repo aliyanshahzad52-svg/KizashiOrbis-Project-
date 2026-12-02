@@ -185,7 +185,7 @@ CUE = json.load(open(os.environ['CUES'])) if os.environ.get('CUES') else {}
 T0, TA, TE = CUE.get('T0', 14.0), CUE.get('TA', 112.0), CUE.get('TE', 118.5)
 BREAKS = [tuple(b) for b in CUE.get('BREAKS', [(86.0, 94.0)])]
 HITS = CUE.get('HITS', [[0.55, 0], [10.8, 0], [30.0, 0]])     # [time, big?] accents on key lines
-VO = bool(CUE)                                                  # a narration sits on top: thinner groove
+VO = CUE.get('VO', bool(CUE))                                  # a narration sits on top: thinner groove
 # minor-key colour for a more driving, cinematic feel: Bm - G - D - A (vi-IV-I-V)
 CHORDS = [[59, 62, 66, 71], [59, 62, 67, 71], [62, 66, 69, 74], [61, 64, 69, 73]]
 ROOTS = [35, 43, 38, 45]
