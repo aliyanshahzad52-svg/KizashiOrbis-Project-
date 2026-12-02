@@ -30,7 +30,7 @@ const W = t => t.split(' ').map(w => {
 $$('#enum .ic').forEach(e => e.innerHTML = svg('phone')); $('#eaddr .ic').innerHTML = svg('pin');
 
 // ---------------------------------------------------------------- scenes
-const VISAS = [['visa1', 'MALTA'], ['visa2', 'IRELAND'], ['visa3', 'ROMANIA'], ['visa4', 'MALTA'], ['visa5', 'MALTA'], ['visa6', 'MALTA']];
+const VISAS = [['visa1'], ['visa2'], ['visa3'], ['visa4'], ['visa5'], ['visa6']];   // no country names on screen
 const card = (k, t, x, y) => `<div class="card" style="left:${x}px;top:${y}px"><div class="ci">${svg(k)}</div><b>${t}</b><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div></div>`;
 const rows = n => Array.from({ length: n }, (_, i) => `<div class="row3"><div class="bk" style="width:${70 + (i * 37) % 30}%"></div><div class="${i % 3 === 1 ? 'in' : 'bk'}" style="width:${50 + (i * 23) % 40}%"></div><div class="bk" style="width:${45 + (i * 31) % 45}%"></div></div>`).join('');
 
@@ -54,7 +54,7 @@ $('#scenes').innerHTML = `
   <div class="abs c pad h2" id="g1" style="top:250px">${W('Yes, European study visas are _still_ _being_ _granted._')}</div>
   <div class="abs c pad b2" id="g2" style="top:640px;color:var(--mute)">${W('Congratulations to our successful students.')}</div>
   ${VISAS.map(([f], i) => `<div class="visa" id="v${i}"><img src="assets/visas/${f}.jpg"></div>`).join('')}
-  ${VISAS.map(([, c], i) => `<div class="vtag" id="vt${i}"><span class="pill c1">${c}</span><span class="pill c2">${svg('check')}STUDENT VISA APPROVED</span></div>`).join('')}
+  ${VISAS.map((_, i) => `<div class="vtag" id="vt${i}"><span class="pill c2">${svg('check')}STUDENT VISA APPROVED</span></div>`).join('')}
   <div class="abs c" id="privacy">Personal details hidden to protect our students' privacy</div>
 </div>
 <div class="scn" id="s2b">
@@ -126,7 +126,7 @@ const P = [
           <div class="node" id="n0">${svg('brief')}INCOME</div><div class="arrow" id="a0"></div>
           <div class="node" id="n1">${svg('coins')}SAVINGS</div><div class="arrow" id="a1"></div>
           <div class="node" id="n2">${svg('bank')}ACCOUNT</div></div>
-        <div class="abs c pad note" id="p2n" style="top:1560px;opacity:0">Amounts and formats differ by country — e.g. a blocked account (Germany), minimum annual means (Italy), a monthly minimum (Malta). Always follow the official checklist of your destination.</div>` },
+        <div class="abs c pad note" id="p2n" style="top:1560px;opacity:0">Requirements differ by country — for example a blocked account, minimum annual means or a monthly minimum. Always follow the official checklist of your destination.</div>` },
   { t: 'Bank Statements & Tax Records', x: 'They must present a <span class="sky">clear and consistent</span> financial picture.',
     g: `<div class="doc" id="bs" style="left:90px;top:900px;width:560px;height:560px"><div class="dh">BANK STATEMENT<small>ILLUSTRATION</small></div>
           <div class="row3 hd"><span>DESCRIPTION</span><span>CREDIT</span><span>BALANCE</span></div>${rows(7)}<div class="scanline" id="scan" style="top:150px"></div></div>
