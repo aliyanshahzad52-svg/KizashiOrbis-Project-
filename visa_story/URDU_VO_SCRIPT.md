@@ -24,9 +24,8 @@ Recording notes
 
 ### SCENE 2 — REAL VISA SUCCESS STORIES
 
-جی ہاں… یورپ کے اسٹڈی ویزے آج بھی لگ رہے ہیں۔
+جی ہاں… یورپ کے اسٹڈی ویزے آج بھی لگ رہے ہیں… جیسا کہ آپ ان ویزا اپروولز میں دیکھ سکتے ہیں۔
 
-مالٹا… آئرلینڈ… رومانیہ…
 OrbisNexa Consultancy کے یہ کامیاب طلبہ اس بات کا ثبوت ہیں۔
 ہمارے تمام طلبہ کو دل کی گہرائیوں سے مبارکباد!
 
@@ -133,4 +132,4 @@ Accuracy notes (already reflected in the narration)
 - No visa approval is promised, and no rejection statistics or fixed amounts are stated.
 - Financial documentation is presented as an important factor, not the only one; other requirements are acknowledged in Scene 5.
 - Country examples in Pillar 2 match official guidance: Germany (blocked account), Italy (minimum annual means), Malta (monthly minimum).
-- The approved visas shown are genuine European study visas from Malta, Ireland and Romania, with all personal details hidden.
+- The approved visas shown are genuine European study visas, with all personal details hidden. No specific countries are named in the narration.
