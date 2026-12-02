@@ -23,19 +23,34 @@ const stars = () => `<svg viewBox="0 0 24 24">${Array.from({ length: 12 }, (_, i
 $$('#enum .ic').forEach(e => e.innerHTML = svg('phone')); $('#eaddr .ic').innerHTML = svg('pin');
 
 // ---------------------------------------------------------------- Eiffel Tower (line art, left half mirrored)
-const HALF = [
-  ['M200 0 V72', 0], ['M196 72 L187 188', 0], ['M168 190 H200', 0], ['M171 203 H200', 0],
-  ['M185 203 C179 300 166 400 148 478', 0],
-  ['M186 222 L200 262 M180 262 L200 302 M176 302 L200 344 M170 344 L200 388 M164 388 L200 432 M157 432 L200 476', 1],
-  ['M128 478 H200', 0], ['M133 497 H200', 0],
-  ['M148 497 L109 650', 0], ['M178 497 L160 650', 0],
-  ['M148 497 L169 573 L128 573 L160 650 M178 497 L128 573', 1],
-  ['M66 650 H200', 0], ['M71 682 H200', 0], ['M76 694 H200', 0],
-  ['M86 694 C70 800 45 900 8 1000', 0], ['M150 694 C150 740 140 860 112 1000', 0],
-  ['M116 975 C138 872 168 822 200 812', 0],
-  ['M86 694 L146 790 M150 694 L70 812 M70 812 L132 892 M146 790 L46 912 M46 912 L118 960', 1],
-];
-$('#tower').innerHTML = ['', 'translate(400,0) scale(-1,1)'].map(tr => `<g transform="${tr}">${HALF.map(([d, th]) => `<path class="${th ? 'thin' : ''}" pathLength="1" d="${d}"/>`).join('')}</g>`).join('');
+const L = (pts, cls = '') => `<path class="${cls}" pathLength="1" d="M${pts.map(p => p.join(' ')).join(' L')}"/>`;
+const mir = p => [400 - p[0], p[1]];
+const both = (pts, cls) => L(pts, cls) + L(pts.map(mir), cls);
+const box = (x0, x1, y0, y1) => `<path pathLength="1" d="M${x0} ${y0} H${x1} V${y1} H${x0} Z"/>`;
+// left-edge silhouette (x for each y), right side mirrored about x = 200
+const lerp = (a, b, k) => a + (b - a) * k;
+const curve = (x0, y0, x1, y1, n, bow) => Array.from({ length: n + 1 }, (_, i) => { const k = i / n; return [lerp(x0, x1, k) - bow * Math.sin(Math.PI * k), lerp(y0, y1, k)]; });
+let T = '';
+T += L([[200, 0], [200, 64]]);                                     // antenna
+T += both([[195, 64], [188, 176]]);                                // spire into the top box
+T += box(180, 220, 176, 192);                                      // top platform
+const up = curve(186, 192, 150, 470, 8, 6);                        // upper section (single shaft)
+T += both(up);
+for (let i = 0; i < 4; i++) { const y0 = 192 + i * 69.5, y1 = y0 + 69.5;
+  const xa = 186 - (186 - 150) * (y0 - 192) / 278, xb = 186 - (186 - 150) * (y1 - 192) / 278;
+  T += L([[xa, y0], [400 - xb, y1]], 'thin') + L([[400 - xa, y0], [xb, y1]], 'thin'); }
+T += box(140, 260, 470, 494);                                      // second platform
+T += both([[150, 494], [112, 650]]) + both([[180, 494], [166, 650]]);   // middle section: two columns per side
+for (const [y0, y1] of [[494, 572], [572, 650]]) { const o = y => 150 - 38 * (y - 494) / 156, n = y => 180 - 14 * (y - 494) / 156;
+  T += both([[o(y0), y0], [n(y1), y1]], 'thin') + both([[n(y0), y0], [o(y1), y1]], 'thin'); }
+T += box(96, 304, 650, 694);                                       // first platform
+T += `<path class="thin" pathLength="1" d="M96 672 H304"/>`;
+const legO = curve(104, 694, 22, 1000, 8, -10), legI = curve(162, 694, 128, 1000, 8, 6);
+T += both(legO) + both(legI);
+const at = (pts, y) => { for (let i = 1; i < pts.length; i++) if (pts[i][1] >= y) { const [a1, b1] = pts[i - 1], [a2, b2] = pts[i]; return lerp(a1, a2, (y - b1) / (b2 - b1)); } return pts.at(-1)[0]; };
+for (const [y0, y1] of [[694, 796], [796, 898], [898, 1000]]) T += both([[at(legO, y0), y0], [at(legI, y1), y1]], 'thin') + both([[at(legI, y0), y0], [at(legO, y1), y1]], 'thin');
+T += `<path pathLength="1" d="M${at(legI, 940)} 940 C${at(legI, 940) + 20} 850 170 812 200 808 C230 812 ${400 - at(legI, 940) - 20} 850 ${400 - at(legI, 940)} 940"/>`;   // the great arch
+$('#tower').innerHTML = T;
 // Paris rooftops along the bottom
 {
   let d = 'M0 360 V210', x = 0, k = 0;
@@ -54,16 +69,16 @@ $('#tower').innerHTML = ['', 'translate(400,0) scale(-1,1)'].map(tr => `<g trans
 const W = t => t.split(' ').map(w => { let cls = ''; if (/^_.*_[.,?!]*$/.test(w)) { cls = 'sky'; w = w.replace(/_/g, ''); }
   return `<span class="w"><span class="${cls}">${w}</span></span>`; }).join(' ');
 const CARDS = [
-  [stars(), 'Schengen Country', 'Explore 29 Schengen countries'],
-  [svg('heart'), 'Student Friendly', 'Welcoming, diverse student cities'],
-  [svg('cert'), 'Pakistani Degrees', 'Recognised for admission'],
-  [svg('up'), 'High Earning Potential', 'Strong economy, global employers'],
-  [svg('cam'), 'Top Tourist Destination', "World's most visited country"],
-  [svg('brief'), 'Part-Time Work', 'Up to 964 hrs/year (~20 hrs/week)'],
+  [stars(), 'Schengen<br>Country', 'Explore 29<br>Schengen countries'],
+  [svg('heart'), 'Student<br>Friendly', 'Welcoming, diverse<br>student cities'],
+  [svg('cert'), 'Pakistani<br>Degrees', 'Recognised<br>for admission'],
+  [svg('up'), 'High Earning<br>Potential', 'Strong economy,<br>global employers'],
+  [svg('cam'), 'Top Tourist<br>Destination', "World's most<br>visited country"],
+  [svg('brief'), 'Part-Time<br>Work', 'Up to 964 hrs/year<br>(about 20 hrs/week)'],
 ];
 $('#scenes').innerHTML = `
 <div class="scn" id="s1">
-  <div class="abs stack" style="top:620px">
+  <div class="abs stack" style="top:400px">
     <div><span>Is France</span></div><div><span>a Good</span></div><div><span class="sky">Study Abroad</span></div><div><span>Destination?</span></div>
   </div>
 </div>
@@ -81,7 +96,7 @@ $('#scenes').innerHTML = `
 <div class="scn" id="s4">
   <div class="abs c eyebrow" style="top:250px" id="wy0">STUDY IN FRANCE</div>
   <div class="abs c h2" style="top:315px" id="wy1">${W('Why _France?_')}</div>
-  ${CARDS.map(([ic, t, s], i) => `<div class="card" id="cd${i}" style="left:${i % 2 ? 570 : 60}px;top:${490 + Math.floor(i / 2) * 350}px"><div class="ico">${ic}</div><b>${t}</b><small>${s}</small></div>`).join('')}
+  ${CARDS.map(([ic, t, s], i) => `<div class="card" id="cd${i}" style="left:${i % 2 ? 570 : 60}px;top:${470 + Math.floor(i / 2) * 372}px"><div class="ico">${ic}</div><b>${t}</b><small>${s}</small></div>`).join('')}
 </div>
 <div class="scn" id="s5">
   <div class="abs c eyebrow" style="top:250px" id="lg0">ENGLISH REQUIREMENT</div>
@@ -130,29 +145,29 @@ const scene = (id, a, b) => { tl.set(id, { visibility: 'visible', opacity: 1, sc
   tl.to(id, { opacity: 0, scale: .97, filter: 'blur(10px)', duration: .35, ease: 'power2.in' }, b - .35); tl.set(id, { visibility: 'hidden' }, b); };
 const rise = (sel, t, st = .06, du = .55) => tl.fromTo(`${sel} .w > span`, { yPercent: 110 }, { yPercent: 0, duration: du, stagger: st, ease: 'power4.out' }, t);
 const head = (e, h, t) => { tl.fromTo(e, { opacity: 0, letterSpacing: '34px' }, { opacity: 1, letterSpacing: '14px', duration: .55, ease: 'power3.out' }, t);
-  rise(h, t + .15, .08, .6); S('whoosh', t, .45); S('impact_soft', t + .3, .55); };
+  rise(h, t + .15, .08, .6); S('whoosh', t, .45); S('click', t + .05, .3); S('impact_soft', t + .3, .55); };
 const wipe = t => { tl.fromTo('#wA', { x: 1300 }, { x: -1800, duration: .85, ease: 'power3.inOut' }, t);
   tl.fromTo('#wB', { x: 1300 }, { x: -1800, duration: .85, ease: 'power3.inOut' }, t + .07); S('whoosh', t + .05, .55); };
 
 // tower draws in, then breathes; dims behind the information scenes
 tl.fromTo('#tower path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.6, stagger: .035, ease: 'power2.inOut' }, .15);
-S('rise', .2, .35); S('shimmer', 2.6, .4);
+S('rise', .2, .35); S('sub_drop', .15, .3); S('shimmer', 2.6, .4);
 tl.fromTo('#tower', { opacity: 0, y: 40 }, { opacity: .95, y: 0, duration: 1.2, ease: 'power2.out' }, .1);
 tl.fromTo('#roofs', { y: 360 }, { y: 0, duration: 1.1, ease: 'power3.out' }, .3);
 tl.to('#tower', { y: -30, duration: 7, ease: 'sine.inOut' }, 1.3);
-tl.to('#tower', { opacity: .18, x: 120, scale: 1.05, duration: .8, ease: 'power2.inOut' }, 11.9);
-tl.to('#tower', { y: -80, duration: 34, ease: 'none' }, 12.7);
+tl.to('#tower', { opacity: .28, x: 260, duration: .7, ease: 'power2.inOut' }, 4.6);       // steps aside for YES!
+tl.to('#tower', { opacity: 0, duration: .4 }, 6.75);                                     // gone before the first boxes
 tl.to('#roofs', { opacity: .35, duration: .8 }, 11.9);
 
 // 1 — the question
 scene('#s1', 0, 4.75);
 $$('#s1 .stack div span').forEach((e, i) => { const t = .55 + i * .55;
-  tl.fromTo(e, { yPercent: 105 }, { yPercent: 0, duration: .5, ease: 'power4.out' }, t); S('swoosh_up', t, .4); });
+  tl.fromTo(e, { yPercent: 105 }, { yPercent: 0, duration: .5, ease: 'power4.out' }, t); S('swoosh_up', t, .4); S('click', t + .05, .3); });
 tl.to('#s1 .stack', { x: 10, duration: 2.4, ease: 'none' }, 2.4);
 // 2 — YES!
 scene('#s2', 4.8, 7.15);
 tl.fromTo('#yes', { scale: 2.2, opacity: 0, filter: 'blur(18px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: .45, ease: 'expo.out' }, 4.82);
-S('punch', 4.85, .8); S('impact_soft', 4.9, .8);
+S('reverse_swell', 3.65, .45); S('punch', 4.85, .8); S('sub_drop', 4.85, .7); S('impact_soft', 4.9, .6);
 tl.fromTo('#yes', { backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0', duration: 1.4, ease: 'power2.inOut' }, 5.3); S('sparkle', 5.4, .5);
 tl.to('#yesline', { scaleX: 1, duration: .5, ease: 'power3.out' }, 5.4);
 tl.to('#yes', { scale: 1.06, duration: 1.6, ease: 'sine.out' }, 5.3);
@@ -162,10 +177,10 @@ scene('#s3', 7.2, 11.95);
 tl.set('#badge', { opacity: 1 }, 7.2);
 tl.fromTo('#ttl1', { opacity: 0, letterSpacing: '40px' }, { opacity: 1, letterSpacing: '14px', duration: .6, ease: 'power3.out' }, 7.3); S('swoosh_up', 7.3, .4);
 tl.fromTo('#fr span', { yPercent: 120, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .55, stagger: .07, ease: 'back.out(1.6)' }, 7.55);
-for (let i = 0; i < 6; i++) S('tick', 7.6 + i * .07, .35); S('impact_soft', 8.0, .75);
+for (let i = 0; i < 6; i++) S('tick', 7.6 + i * .07, .35); S('impact_soft', 8.0, .7); S('sub_drop', 8.0, .4);
 tl.fromTo('#tflag', { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(2.2)' }, 8.4); S('pop', 8.45, .6);
 tl.fromTo('#intake', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .55, ease: 'power3.out' }, 8.9); S('stamp', 9.15, .6);
-tl.fromTo('#levels', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, 9.7); S('ding', 9.75, .4);
+tl.fromTo('#levels', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, 9.7); S('chime', 9.75, .3);
 tl.to('#intake', { scale: 1.04, duration: .35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 10.6);
 // 4 — why France
 wipe(11.55);
@@ -175,7 +190,7 @@ CARDS.forEach((_, i) => { const t = 13.2 + i * 1.85;
   tl.fromTo(`#cd${i}`, { opacity: 0, y: 70, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .55, ease: 'back.out(1.6)' }, t);
   tl.fromTo(`#cd${i} .ico`, { scale: .3, rotation: -25 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(2.4)' }, t + .1);
   tl.to(`#cd${i}`, { boxShadow: '0 24px 70px rgba(92,188,255,.45)', borderColor: 'rgba(92,188,255,.9)', duration: .3, yoyo: true, repeat: 1 }, t + .45);
-  S('whoosh', t, .3); S('pop', t + .12, .55); });
+  S('whoosh', t, .3); S('pop', t + .12, .5); S('click', t + .14, .3); });
 tl.to('#s4 .card', { y: -8, duration: .6, yoyo: true, repeat: 1, stagger: .08, ease: 'sine.inOut' }, 24.4);
 // 5 — language requirement
 wipe(25.55);
@@ -205,23 +220,21 @@ scene('#s7', 38.95, 44.85);
 head('#el0', '#el1', 39.05);
 ['#e0', '#e1', '#e2', '#e3'].forEach((id, i) => { const t = 40.2 + i * .85;
   tl.fromTo(id, { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out' }, t);
-  tl.fromTo(`${id} i`, { scale: .2 }, { scale: 1, duration: .45, ease: 'back.out(2.6)' }, t); S('pop', t + .05, .6); });
+  tl.fromTo(`${id} i`, { scale: .2 }, { scale: 1, duration: .45, ease: 'back.out(2.6)' }, t); S('pop', t + .05, .55); S('click', t + .07, .3); });
 tl.to('#s7 .chk i', { boxShadow: '0 0 0 14px rgba(92,188,255,.18)', duration: .35, yoyo: true, repeat: 1, stagger: .1 }, 43.7); S('ding', 43.75, .4);
 // 8 — call to action
 scene('#s8', 44.9, 47.85);
 $$('#cta span').forEach((e, i) => { const t = 44.95 + [0, .3, .55, 1.0][i];
   tl.fromTo(e, { yPercent: 110 }, { yPercent: 0, duration: .5, ease: 'power4.out' }, t); });
-S('swoosh_up', 44.95, .4); S('punch', 45.3, .55); S('impact_soft', 45.55, .75);
+S('reverse_swell', 44.1, .45); S('swoosh_up', 44.95, .4); S('punch', 45.3, .55); S('sub_drop', 45.3, .65); S('impact_soft', 45.55, .6);
 tl.fromTo('#cta', { scale: 1 }, { scale: 1.05, duration: 2.6, ease: 'sine.out' }, 45.2);
-tl.to('#tower', { opacity: .45, duration: .6 }, 44.9);
 
 // ENDING — logo rotates down into the centre; intake once; contacts
 tl.to('#white', { y: 0, duration: .6, ease: 'power3.inOut' }, TE); S('whoosh', TE, .5);
 tl.set(['#badge', '#grid', '#glow', '#scenes', '#tower', '#roofs'], { visibility: 'hidden' }, TE + .6);
 tl.fromTo('#elogo', { y: -1000, rotation: -360, scale: .55, opacity: 1 }, { y: 0, rotation: 0, scale: 1, duration: 1.4, ease: 'power3.out' }, TE + .3);
-S('swoosh_up', TE + .3, .45); S('impact_soft', TE + 1.25, .8); S('shimmer', TE + 1.3, .5);
-tl.to('#erule', { scaleX: 1, duration: .5, ease: 'power3.out' }, TE + 1.6);
-tl.fromTo('#etag', { opacity: 0, y: 30, letterSpacing: '16px' }, { opacity: 1, y: 0, letterSpacing: '5px', duration: .6, ease: 'power3.out' }, TE + 1.75); S('ding', TE + 1.85, .5);
+S('reverse_swell', TE + .05, .4); S('swoosh_up', TE + .3, .4); S('impact_soft', TE + 1.25, .7); S('sub_drop', TE + 1.25, .55); S('shimmer', TE + 1.3, .45);
+tl.fromTo('#etag', { opacity: 0, y: 30, letterSpacing: '16px' }, { opacity: 1, y: 0, letterSpacing: '5px', duration: .6, ease: 'power3.out' }, TE + 1.75); S('chime', TE + 1.85, .45);
 $$('#enum span').forEach((el, i) => { const t = TE + 2.4 + i * .3;
   tl.fromTo(el, { opacity: 0, y: 30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, t);
   tl.fromTo(el.querySelector('.ic'), { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, t); S('pop', t + .05, .6); });

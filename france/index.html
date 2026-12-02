@@ -22,8 +22,8 @@
     background-size: 60px 60px; }
   #glow { left: 380px; top: 300px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(27,134,214,.30), rgba(27,134,214,0) 65%); }
   /* line-art Eiffel Tower + Paris rooftops */
-  #tower { left: 555px; top: 250px; width: 520px; height: 1300px; overflow: visible; }
-  #tower path { fill: none; stroke: #8fd0ff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  #tower { left: 672px; top: 800px; width: 400px; height: 1000px; overflow: visible; }
+  #tower path, #tower rect { fill: none; stroke: #8fd0ff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   #tower .thin { stroke-width: 1.6; opacity: .7; }
   #roofs { left: 0; top: 1560px; width: 1080px; height: 360px; }
   .scn { position: absolute; inset: 0; visibility: hidden; }
@@ -31,7 +31,7 @@
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
   .w > span { display: inline-block; }
   .stack { left: 80px; }
-  .stack div { font: 900 150px/.98 BC; text-transform: uppercase; letter-spacing: 1px; overflow: hidden; }
+  .stack div { font: 900 132px/.98 BC; text-transform: uppercase; letter-spacing: 1px; overflow: hidden; }
   .stack div span { display: inline-block; }
   .sky { color: var(--sky); }
   .eyebrow { font: 800 42px/1 BC; letter-spacing: 14px; color: var(--sky); padding-left: 14px; }
@@ -54,13 +54,13 @@
     display: grid; place-items: center; font: 900 74px/1 BC; letter-spacing: 3px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
   #levels { top: 1360px; font: 600 44px/1 P; color: var(--mute); letter-spacing: 1px; }
   /* why france cards */
-  .card { position: absolute; width: 450px; height: 318px; border-radius: 28px; box-sizing: border-box; padding: 34px 34px 0;
-    background: linear-gradient(160deg, rgba(27,134,214,.30), rgba(10,79,158,.16)); border: 2px solid rgba(92,188,255,.35);
+  .card { position: absolute; width: 450px; height: 346px; border-radius: 28px; box-sizing: border-box; padding: 34px 36px 0;
+    background: linear-gradient(160deg, #164f97, #0e3368); border: 2px solid rgba(92,188,255,.38);
     box-shadow: 0 24px 60px rgba(0,0,0,.35); opacity: 0; }
   .card .ico { width: 92px; height: 92px; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(145deg, #5cbcff, #1b86d6); }
   .card .ico svg { width: 52px; height: 52px; fill: #fff; }
-  .card b { display: block; margin-top: 24px; font: 800 52px/1 BC; text-transform: uppercase; letter-spacing: 1px; }
-  .card small { display: block; margin-top: 14px; font: 500 28px/1.3 P; color: var(--mute); }
+  .card b { display: block; margin-top: 22px; height: 100px; font: 800 50px/1 BC; text-transform: uppercase; letter-spacing: 1px; }
+  .card small { display: block; margin-top: 12px; height: 74px; font: 500 28px/1.32 P; color: var(--mute); white-space: nowrap; }
   /* language */
   .tile { position: absolute; top: 560px; width: 440px; height: 520px; border-radius: 34px; background: #fff; color: var(--navy); text-align: center;
     box-shadow: 0 30px 70px rgba(0,0,0,.45); opacity: 0; overflow: hidden; }
@@ -100,7 +100,6 @@
   #badge img { width: 120px; }
   #white { background: radial-gradient(1100px 1300px at 50% 40%, #ffffff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); z-index: 50; }
   #elogo { left: 260px; top: 460px; width: 560px; z-index: 51; opacity: 0; }
-  #erule { left: 390px; top: 870px; width: 300px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--azure), var(--royal)); transform: scaleX(0); z-index: 51; }
   #etag { top: 1010px; font: 800 72px/1 BC; letter-spacing: 5px; color: var(--royal); opacity: 0; z-index: 51; }
   #enum { left: 0; width: 1080px; top: 1170px; display: flex; flex-direction: column; align-items: center; gap: 26px; z-index: 51; }
   #enum span, #eaddr { display: flex; align-items: center; justify-content: center; gap: 18px; font-family: P; opacity: 0; }
@@ -121,7 +120,6 @@
   <div id="wA" class="wipe"></div><div id="wB" class="wipe"></div>
   <div id="white" class="full"></div>
   <img id="elogo" class="abs" src="assets/logo.png">
-  <div id="erule" class="abs"></div>
   <div id="etag" class="abs c">SEPTEMBER INTAKE 2027</div>
   <div id="enum" class="abs"><span><i class="ic"></i>+92 370 0035896</span><span><i class="ic"></i>+92 312 4222204</span></div>
   <div id="eaddr" class="abs"><i class="ic"></i><span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</span></div>

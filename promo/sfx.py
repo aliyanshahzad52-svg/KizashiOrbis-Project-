@@ -161,6 +161,41 @@ def punch():
     return air + thump
 
 
+def sub_drop():
+    """Deep cinematic sub boom (808-style pitch fall) for big reveals."""
+    t = _t(1.6)
+    f = 34 + 90 * np.exp(-t / 0.07)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.55)
+    click = _band(rng.uniform(-1, 1, len(t)), 2000, 9000) * np.exp(-t / 0.006) * 0.25
+    return np.tanh(1.8 * body) * 0.95 + click
+
+
+def reverse_swell():
+    """Reverse-cymbal swell (1.2 s) that peaks at its end: place it 1.2 s before the hit."""
+    d = 1.2
+    t = _t(d)
+    noise = _band(rng.uniform(-1, 1, len(t)), 3000, 14000)
+    tone = _bell([880, 1320, 1760], [0.5, 0.4, 0.3], [0.4, 0.25, 0.15], d=d)
+    s = (noise * np.exp(-t / 0.45) + tone * 0.6)[::-1]
+    return s * np.minimum((d - t)[::-1] / 0.02, 1)
+
+
+def click():
+    """Crisp UI click for cards and list items."""
+    t = _t(0.06)
+    return _band(rng.uniform(-1, 1, len(t)), 2500, 12000) * np.exp(-t / 0.008) + np.sin(2 * np.pi * 2200 * t) * np.exp(-t / 0.01) * 0.5
+
+
+def chime():
+    """Bright three-note brand chime (B major triad, rolled)."""
+    out = np.zeros(int(SR * 2.0))
+    for k, f in enumerate([987.8, 1244.5, 1480.0]):
+        b = _bell([f, 2 * f, 3.01 * f], [0.9, 0.4, 0.2], [1, 0.25, 0.08], d=1.6)
+        i = int(k * 0.07 * SR)
+        out[i:i + len(b)] += b * (1 - .15 * k)
+    return out
+
+
 KINDS = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_")}
 
 
