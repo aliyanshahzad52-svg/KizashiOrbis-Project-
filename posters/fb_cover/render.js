@@ -7,5 +7,5 @@ const ROOT = __dirname, T = { '.html': 'text/html', '.js': 'text/javascript', '.
     res.writeHead(200, { 'Content-Type': T[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res); }).listen(0, '127.0.0.1', () => r(s)); });
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1640, height: 720 }, deviceScaleFactor: +(scale || 1) });
   pg.on('pageerror', e => console.error('PAGE ERROR', e.message));
-  await pg.goto(`http://127.0.0.1:${srv.address().port}/${process.env.PAGE || 'index.html'}`); await pg.evaluate(() => window.ready);
+  await pg.goto(`http://127.0.0.1:${srv.address().port}/${process.env.PAGE || 'index.html'}`, { timeout: 120000 }); await pg.evaluate(() => window.ready);
   await pg.screenshot({ path: out, clip: { x: 0, y: 0, width: 1640, height: 720 } }); await b.close(); srv.close(); })();

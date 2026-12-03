@@ -1,83 +1,68 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <!-- OrbisNexa Facebook Page cover, 1640 x 720 (2x of 820 x 360).
-     Desktop shows the full width but trims ~48 px top and bottom; mobile shows the full height but trims ~180 px
-     each side. Everything essential sits inside x 190-1450, y 70-650.
-     Composition: an ivory brand side (original logo, untouched) meets a deep navy side through a slanted edge;
-     the navy side carries the headline, services, destinations, contacts and a monochrome skyline of the
-     destinations (landmarks taken from the previous OrbisNexa cover, recoloured to brand blue). -->
+     Concept: a student at the centre of a "destination dial" — six country segments fanning around him like a
+     compass of choices — with bold condensed type on either side.
+     Safe area: desktop trims ~48 px top/bottom, mobile trims ~180 px each side -> essentials in x 190-1450, y 60-660;
+     the bottom-left corner (profile photo) carries nothing essential.
+     The student is an AI-generated illustrative model (not a real client). -->
 <style>
-  @font-face { font-family: B; font-weight: 500; src: url(assets/bodoni-moda-latin-500-normal.woff2); }
-  @font-face { font-family: P; font-weight: 400; src: url(assets/poppins-latin-400-normal.woff2); }
+  @font-face { font-family: C; font-weight: 800; src: url(assets/barlow-condensed-latin-800-normal.woff2); }
+  @font-face { font-family: C; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
   @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
   @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
   @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
-  :root { --navy: #081a3a; --royal: #0a4f9e; --azure: #1b86d6; --sky: #6cc4ff; --gold: #d8b46a; --mute: rgba(210,228,252,.78); }
+  :root { --navy: #0b1f45; --royal: #0a4f9e; --azure: #1b86d6; --sky: #4fb0f5; --ink: #1d2d4c; --mute: #5d6b84; }
   html, body { margin: 0; background: #fff; }
-  #c { position: relative; width: 1640px; height: 720px; overflow: hidden; font-family: P, sans-serif; color: #fff; background: #f7f9fc; }
+  #c { position: relative; width: 1640px; height: 720px; overflow: hidden; font-family: P, sans-serif; color: var(--ink);
+    background: radial-gradient(900px 620px at 50% 62%, #ffffff 0%, #f3f6fb 48%, #e4ebf5 100%); }
   .abs { position: absolute; }
-  /* ivory brand side */
-  #ivory { left: 0; top: 0; width: 1640px; height: 720px; background: radial-gradient(900px 700px at 26% 45%, #ffffff 0%, #f6f9fd 55%, #e9f0f9 100%); }
-  #orbit { left: 0; top: 0; }
-  /* navy side */
-  #navy { left: 0; top: 0; width: 1640px; height: 720px;
-    background: radial-gradient(900px 620px at 78% 30%, #134a96 0%, #0c2f66 45%, #081d42 100%);
-    clip-path: polygon(800px 0, 1640px 0, 1640px 720px, 640px 720px); }
-  #edge { left: 0; top: 0; }
-  #sky { right: 0; bottom: 0; width: 1000px; height: 458px; opacity: .62; object-fit: cover; object-position: right bottom;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%); mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
-    clip-path: polygon(130px 0, 100% 0, 100% 100%, 0 100%); }
-  #shade { left: 0; top: 0; width: 1640px; height: 720px; clip-path: polygon(800px 0, 1640px 0, 1640px 720px, 640px 720px);
-    background: linear-gradient(180deg, rgba(8,26,58,.15) 0%, rgba(8,26,58,0) 40%, rgba(6,20,46,.55) 100%); }
-  /* logo, original, on the light side */
-  #logo { left: 238px; top: 84px; width: 384px; }
-  #tag { left: 214px; width: 420px; top: 532px; text-align: center; font-size: 16px; font-weight: 600; letter-spacing: 5px; color: #0a4f9e; }
-  /* headline block */
-  #eb { left: 830px; top: 104px; display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 600; letter-spacing: 6px; color: var(--sky); }
-  #eb i { width: 46px; height: 2px; background: var(--gold); }
-  #h { left: 828px; top: 136px; font-family: B; font-weight: 500; font-size: 60px; line-height: 1.06; letter-spacing: .5px; white-space: nowrap; }
-  #h em { font-style: italic; color: var(--sky); }
-  #srv { left: 832px; top: 296px; font-size: 20px; font-weight: 500; color: var(--mute); letter-spacing: .4px; white-space: nowrap; }
-  #srv b { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); margin: 0 14px; vertical-align: middle; }
-  #dest { left: 830px; top: 356px; display: flex; gap: 9px; }
-  .d { display: flex; align-items: center; gap: 8px; padding: 5px 13px 5px 5px; border-radius: 26px; background: rgba(255,255,255,.08);
-    border: 1px solid rgba(160,210,255,.32); font-size: 14.5px; font-weight: 600; letter-spacing: 1.4px; color: #fff; backdrop-filter: blur(2px); }
-  .d img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px rgba(255,255,255,.75); }
-  /* contacts */
-  #ct { left: 828px; top: 552px; width: 612px; height: 92px; border-radius: 18px; box-sizing: border-box; padding: 0 26px;
-    background: rgba(6,20,46,.62); border: 1px solid rgba(160,210,255,.28); backdrop-filter: blur(4px);
-    display: flex; flex-direction: column; justify-content: center; gap: 6px; }
-  #ct .r1 { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 600; letter-spacing: .6px; white-space: nowrap; }
-  #ct .r2 { display: flex; align-items: center; gap: 10px; font-size: 16.5px; font-weight: 500; color: var(--mute); white-space: nowrap; }
-  #ct .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); margin: 0 8px; }
-  .ic { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(145deg, #2b95ec, #0a4f9e); display: inline-grid; place-items: center; flex: none; }
-  .ic svg { width: 17px; height: 17px; fill: #fff; }
-  .ic.sm { width: 24px; height: 24px; background: none; border: 1px solid rgba(160,210,255,.5); } .ic.sm svg { width: 13px; height: 13px; }
+  #tex { left: 0; top: 0; }
+  #dial { left: 0; top: 0; overflow: visible; }
+  #student { left: 655px; top: 232px; height: 488px; filter: drop-shadow(0 18px 26px rgba(11,31,69,.28)); }
+  #floor { left: 560px; top: 692px; width: 520px; width: 600px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(11,31,69,.22), rgba(11,31,69,0)); }
+  /* left: logo + headline */
+  #logo { left: 196px; top: 54px; width: 176px; }
+  #study { left: 196px; top: 232px; font-family: C; font-weight: 900; text-transform: uppercase; line-height: .86; letter-spacing: .5px; }
+  #study .a { display: flex; align-items: center; gap: 12px; font-size: 104px; color: var(--navy); }
+  #study .b { font-size: 104px; color: var(--royal);
+    background: linear-gradient(90deg, #0a4f9e, #1b86d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #study svg { width: 46px; height: 46px; }
+  #sub { left: 200px; top: 428px; width: 300px; font-size: 19px; font-weight: 500; line-height: 1.45; color: var(--mute); }
+  #sub b { color: var(--navy); font-weight: 700; }
+  /* right: contact + services */
+  #phones { left: 1152px; top: 70px; display: flex; flex-direction: column; gap: 8px; }
+  .ph { display: flex; align-items: center; gap: 12px; font-size: 27px; font-weight: 700; color: var(--navy); letter-spacing: .4px; white-space: nowrap; }
+  .ic { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg, #2b95ec, #0a4f9e); display: inline-grid; place-items: center; flex: none;
+    box-shadow: 0 6px 14px rgba(10,79,158,.28); }
+  .ic svg { width: 20px; height: 20px; fill: #fff; }
+  #svcT { left: 1152px; top: 196px; font-size: 17px; font-weight: 700; letter-spacing: 5px; color: var(--azure); }
+  #svc { left: 1152px; top: 226px; font-family: C; font-weight: 900; text-transform: uppercase; }
+  #svc div { font-size: 50px; line-height: 1.0; color: var(--navy); }
+  #svc div:nth-child(2) { color: var(--royal); } #svc div:nth-child(4) { color: var(--azure); }
+  #svc .tk { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-family: P; font-size: 19px; font-weight: 600; text-transform: none; color: var(--ink); line-height: 1.2; }
+  #svc .tk i { width: 26px; height: 26px; border-radius: 50%; background: #18a957; display: grid; place-items: center; flex: none; }
+  #svc .tk i svg { width: 16px; height: 16px; fill: #fff; }
+  #cta { left: 1152px; top: 470px; padding: 13px 22px; border-radius: 30px; background: linear-gradient(90deg, #1b86d6, #0a4f9e); color: #fff;
+    font-size: 15px; font-weight: 700; letter-spacing: 1.2px; box-shadow: 0 10px 22px rgba(10,79,158,.3); white-space: nowrap; }
+  #addr { left: 1152px; top: 586px; width: 270px; display: flex; gap: 10px; align-items: flex-start; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+  #addr .ic { width: 32px; height: 32px; } #addr .ic svg { width: 17px; height: 17px; }
 </style></head>
 <body><div id="c">
-  <div id="ivory" class="abs"></div>
-  <svg id="orbit" class="abs" width="1640" height="720"></svg>
-  <div id="navy" class="abs"></div>
-  <img id="sky" class="abs" src="assets/skyline.png">
-  <div id="shade" class="abs"></div>
-  <svg id="edge" class="abs" width="1640" height="720">
-    <defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dca0"/><stop offset=".5" stop-color="#d8b46a"/><stop offset="1" stop-color="#a7843f"/></linearGradient></defs>
-    <path d="M800 0 L640 720" stroke="url(#gl)" stroke-width="3"/>
-    <path d="M818 0 L658 720" stroke="rgba(108,196,255,.35)" stroke-width="1.2"/>
-  </svg>
+  <svg id="tex" class="abs" width="1640" height="720"></svg>
+  <svg id="dial" class="abs" width="1640" height="720"></svg>
+  <div id="floor" class="abs"></div>
+  <img id="student" class="abs" src="assets/student.png" alt="">
   <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
-  <div id="eb" class="abs"><i></i>STUDY ABROAD CONSULTANTS</div>
-  <div id="h" class="abs">Your Trusted Partner<br>for a <em>Global Future</em></div>
-  <div id="srv" class="abs">University Admissions<b></b>Scholarships<b></b>Visa Guidance</div>
-  <div id="dest" class="abs">
-    <span class="d"><img src="assets/flag_eu.svg">EUROPE</span><span class="d"><img src="assets/flag_gb.svg">UK</span>
-    <span class="d"><img src="assets/flag_us.svg">USA</span><span class="d"><img src="assets/flag_ca.svg">CANADA</span>
-    <span class="d"><img src="assets/flag_au.svg">AUSTRALIA</span>
+  <div id="study" class="abs"><div class="a">Study<svg viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M12 5l7 7-7 7" fill="none" stroke="#1b86d6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="b">Abroad</div></div>
+  <div id="sub" class="abs">Your trusted partner<br>for a <b>global future</b>.</div>
+  <div id="phones" class="abs"><div class="ph"><span class="ic p"></span>0370 0035896</div><div class="ph"><span class="ic p"></span>0312 4222204</div></div>
+  <div id="svcT" class="abs">WE OFFER</div>
+  <div id="svc" class="abs">
+    <div>Admissions</div><div>Scholarships</div><div>Visa Guidance</div><div>IELTS &amp; PTE</div>
   </div>
-  <div id="ct" class="abs">
-    <div class="r1"><span class="ic ph"></span>0370 0035896<span class="dot"></span><span class="ic ph"></span>0312 4222204</div>
-    <div class="r2"><span class="ic sm pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, 54000</div>
-  </div>
+  <div id="cta" class="abs">BOOK A FREE CONSULTATION</div>
+  <div id="addr" class="abs"><span class="ic pin"></span><span>Iqbal, 8 Allama, Raza Block Town, Lahore, 54000</span></div>
 </div>
 <script src="assets/d3-array.min.js"></script>
 <script src="assets/d3-geo.min.js"></script>
@@ -86,19 +71,53 @@
 const $ = s => document.querySelector(s);
 const PH = '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
 const PIN = '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
-document.querySelectorAll('.ph').forEach(e => e.innerHTML = PH); document.querySelectorAll('.pin').forEach(e => e.innerHTML = PIN);
+document.querySelectorAll('.ic.p').forEach(e => e.innerHTML = PH); document.querySelectorAll('.ic.pin').forEach(e => e.innerHTML = PIN);
+
+// ---- the destination dial: six segments fanned around the student
+const CX = 820, CY = 378, R0 = 192, R1 = 290, A0 = 16, A1 = 164, GAP = 1.2;
+const C = [['UK', 'gb', '#0b1f45', '#16386f'], ['ITALY', 'it', '#0c3a7a', '#15539f'], ['GERMANY', 'de', '#0a4f9e', '#1b6fc4'],
+           ['CANADA', 'ca', '#1567b8', '#2b8be0'], ['USA', 'us', '#1b86d6', '#4fb0f5'], ['AUSTRALIA', 'au', '#2a9ae8', '#7cc8ff']];
+const pt = (a, r) => [CX + r * Math.cos(a * Math.PI / 180), CY - r * Math.sin(a * Math.PI / 180)];
+let g = `<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0b1f45" flood-opacity=".25"/></filter>`;
+C.forEach(([, , c0, c1], i) => { g += `<linearGradient id="sg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c0}"/></linearGradient>`; });
+g += `</defs>`;
+// soft halo and thin orbit rings behind the dial
+g += `<circle cx="${CX}" cy="${CY}" r="${R1 + 70}" fill="none" stroke="#1b86d6" stroke-opacity=".10" stroke-width="1.5"/>
+      <circle cx="${CX}" cy="${CY}" r="${R1 + 40}" fill="none" stroke="#1b86d6" stroke-opacity=".16" stroke-width="1.2" stroke-dasharray="3 8"/>`;
+g += `<g filter="url(#sh)">`;
+const step = (A1 - A0) / C.length;
+C.forEach(([name, flag], i) => {
+  // segments run anticlockwise from the left: index 0 sits at the left end
+  const a1 = A1 - i * step - GAP / 2, a0 = A1 - (i + 1) * step + GAP / 2;
+  const [x0, y0] = pt(a0, R0), [x1, y1] = pt(a0, R1), [x2, y2] = pt(a1, R1), [x3, y3] = pt(a1, R0);
+  g += `<path d="M${x0} ${y0} L${x1} ${y1} A${R1} ${R1} 0 0 0 ${x2} ${y2} L${x3} ${y3} A${R0} ${R0} 0 0 1 ${x0} ${y0} Z" fill="url(#sg${i})"/>`;
+});
+g += `</g>`;
+// inner gold-ish rim and outer white rim
+g += `<circle cx="${CX}" cy="${CY}" r="${R0 - 6}" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="3"/>`;
+C.forEach(([name, flag], i) => {
+  const am = A1 - (i + .5) * step, [tx, ty] = pt(am, (R0 + R1) / 2 - 10), [fx, fy] = pt(am, R1 + 2);
+  const rot = 90 - am;                       // text runs along the radius, always upright
+  const flip = 0;
+
+  g += `<text x="${tx}" y="${ty}" transform="rotate(${rot + flip} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle"
+          font-family="C" font-weight="800" font-size="${Math.min(28, 84 / (name.length * .5 + .4)).toFixed(1)}" letter-spacing="1" fill="#fff">${name}</text>`;
+  g += `<g><circle cx="${fx}" cy="${fy}" r="25" fill="#fff" filter="url(#sh)"/>
+        <clipPath id="fc${i}"><circle cx="${fx}" cy="${fy}" r="20"/></clipPath>
+        <image href="assets/flag_${flag}.svg" x="${fx - 27}" y="${fy - 20}" width="54" height="40" preserveAspectRatio="xMidYMid slice" clip-path="url(#fc${i})"/></g>`;
+});
+$('#dial').innerHTML = g;
+
 window.ready = (async () => {
-  // light side: fine orbit rings behind the logo + a faint dotted globe texture
+  // faint dotted world behind everything
   const topo = await (await fetch('assets/countries-50m.json')).json();
   const land = topojson.feature(topo, topo.objects.countries); land.features = land.features.filter(f => f.id !== '010');
-  const proj = d3.geoNaturalEarth1().rotate([-30, 0]).fitExtent([[-40, 60], [900, 700]], land);
+  const proj = d3.geoNaturalEarth1().rotate([-20, 0]).fitExtent([[40, 10], [1600, 760]], land);
   let s = '';
-  for (let y = 30; y < 720; y += 12) for (let x = 0; x < 820; x += 12) {
-    const ll = proj.invert([x, y]); if (ll && d3.geoContains(land, ll)) s += `<circle cx="${x}" cy="${y}" r="2" fill="#1b86d6" fill-opacity="${(.10 * (1 - Math.min(1, Math.hypot(x - 430, y - 262) / 520)) + .03).toFixed(3)}"/>`; }
-  s += `<g fill="none" stroke="#1b86d6"><ellipse cx="430" cy="262" rx="300" ry="300" stroke-opacity=".10" stroke-width="1.5"/>
-        <ellipse cx="430" cy="262" rx="360" ry="360" stroke-opacity=".07" stroke-width="1.2" stroke-dasharray="3 9"/></g>`;
-  $('#orbit').innerHTML = s;
-  await document.fonts.ready; await Promise.all(['500 60px B', 'italic 500 60px B', '700 25px P', '600 17px P', '500 20px P'].map(f => document.fonts.load(f, 'A')));
+  for (let y = 10; y < 720; y += 13) for (let x = 0; x < 1640; x += 13) { const ll = proj.invert([x, y]);
+    if (ll && d3.geoContains(land, ll)) s += `<circle cx="${x}" cy="${y}" r="2.1" fill="#1b86d6" fill-opacity=".09"/>`; }
+  $('#tex').innerHTML = s;
+  await document.fonts.ready; await Promise.all(['900 100px C', '800 30px C', '700 27px P', '600 19px P', '500 19px P'].map(f => document.fonts.load(f, 'A')));
   await Promise.all([...document.images].map(i => i.decode()));
   return true;
 })();
