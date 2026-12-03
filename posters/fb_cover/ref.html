@@ -42,11 +42,12 @@
   #svc .tx { font-family: C; font-weight: 900; font-size: 40px; line-height: 1; text-transform: uppercase; color: var(--navy); white-space: nowrap; }
   #svc .it:nth-child(even) .tx { color: var(--royal); }
   #svc .hi .tx { color: var(--azure) !important; }
-  #tests { left: 1146px; top: 392px; width: 300px; padding: 14px 18px 16px; box-sizing: border-box; border-radius: 16px; background: #fff;
-    border: 1.5px solid rgba(10,79,158,.18); box-shadow: 0 12px 28px rgba(11,31,69,.12); }
-  #tests .h { font: 800 22px/1.1 C; text-transform: uppercase; letter-spacing: .5px; color: var(--navy); }
-  #tests .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-  #tests .tags span { font: 700 14px/1 P; letter-spacing: .5px; padding: 7px 11px; border-radius: 14px; background: #e8f2fd; color: var(--royal); }
+  #tests { left: 1146px; top: 372px; width: 300px; }
+  #tests .h { display: flex; align-items: center; gap: 12px; font: 600 19px/1.3 P; color: var(--ink); }
+  #tests .h i { width: 34px; height: 34px; border-radius: 50%; background: #1fb25a; display: grid; place-items: center; flex: none; }
+  #tests .h i svg { width: 19px; height: 19px; fill: #fff; }
+  #book { left: 1146px; top: 466px; width: 300px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; white-space: nowrap; text-align: center;
+    background: linear-gradient(90deg, #1b86d6, #0a4f9e); color: #fff; font: 700 17px/1 P; letter-spacing: 1px; box-shadow: 0 12px 26px rgba(10,79,158,.32); }
 </style></head>
 <body><div id="c">
   <svg id="wheel" class="abs" width="1640" height="720"></svg>
@@ -60,14 +61,14 @@
     <div class="r2"><span class="ic pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore</div>
   </div>
   <div id="svc" class="abs">
-    <div class="eb">OUR SERVICES</div>
+    <div class="eb">WE OFFER</div>
     <div class="it"><span class="ck"></span><span class="tx">Admissions</span></div>
     <div class="it"><span class="ck"></span><span class="tx">Scholarships</span></div>
     <div class="it"><span class="ck"></span><span class="tx">Visa Guidance</span></div>
     <div class="it hi"><span class="ck"></span><span class="tx">IELTS &amp; PTE</span></div>
   </div>
-  <div id="tests" class="abs"><div class="h">English Language Test Preparation</div>
-    <div class="tags"><span>IELTS</span><span>PTE</span><span>TOEFL</span><span>Duolingo</span><span>OET</span></div></div>
+  <div id="tests" class="abs"><div class="h"><i></i><span>Plus preparation for all<br><b>English language tests</b></span></div></div>
+  <div id="book" class="abs">BOOK A FREE CONSULTATION</div>
 </div>
 <script>
 const $ = s => document.querySelector(s);
@@ -76,7 +77,7 @@ const PIN = '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 
 const WA = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>';
 const CK = '<svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
 document.querySelectorAll('.ic.p').forEach(e => e.innerHTML = PH); document.querySelectorAll('.ic.pin').forEach(e => e.innerHTML = PIN);
-document.querySelectorAll('.ic.wa').forEach(e => e.innerHTML = WA); document.querySelectorAll('#svc .ck').forEach(e => e.innerHTML = CK);
+document.querySelectorAll('.ic.wa').forEach(e => e.innerHTML = WA); document.querySelectorAll('#svc .ck, #tests .h i').forEach(e => e.innerHTML = CK);
 
 // destination wheel — order from bottom-left, over the top, to the right (as in the reference)
 const CX = 826, CY = 372, R0 = 122, R1 = 246, A0 = -6, A1 = 186, GAP = 1.2;
