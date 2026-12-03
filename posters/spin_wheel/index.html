@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OrbisNexa "Spin your way to your future" — Instagram portrait post, 1080 x 1350.
+     Wheel artwork lifted from the original poster (hand / stick removed: extract_wheel.py); everything else rebuilt. -->
+<style>
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  @font-face { font-family: P; font-weight: 800; src: url(assets/poppins-latin-800-normal.woff2); }
+  :root { --navy: #0b1a33; --royal: #0a4f9e; --azure: #1b86d6; --sky: #7cc6ff; --mute: rgba(214,232,255,.76); }
+  html, body { margin: 0; background: #071f48; }
+  #p { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: P, sans-serif; color: #fff;
+    background: linear-gradient(165deg, #0d3f86 0%, #0a3170 42%, #072352 78%, #061b40 100%); }
+  .abs { position: absolute; }
+  /* quiet background: soft light behind the wheel, fine concentric rings (the 'spin'), faint dot grid */
+  #glow { left: 380px; top: 80px; width: 820px; height: 820px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(60,150,240,.42) 0%, rgba(40,120,220,.16) 40%, rgba(20,80,180,0) 68%); }
+  #rings { left: 0; top: 0; }
+  #dots { inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1.4px, transparent 1.6px); background-size: 30px 30px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.0) 0%, rgba(0,0,0,.9) 55%, rgba(0,0,0,.9) 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 55%); }
+  /* logo: the original mark on a white card, top-left */
+  #logo { left: 64px; top: 60px; width: 184px; height: 174px; border-radius: 26px; background: #fff;
+    box-shadow: 0 18px 40px rgba(0,10,40,.35); display: grid; place-items: center; }
+  #logo img { width: 148px; height: auto; display: block; }
+  /* wheel */
+  #wheel { left: 486px; top: 0; width: 540px; filter: drop-shadow(0 34px 46px rgba(0,8,30,.55)); }
+  /* headline */
+  #hl { left: 64px; top: 330px; width: 420px; }
+  #hl .a { display: block; font-weight: 800; font-size: 138px; line-height: .9; letter-spacing: -1px; }
+  #hl .b { display: block; font-weight: 700; font-size: 58px; line-height: 1.1; letter-spacing: .5px; margin-top: 12px; }
+  #hl .c { display: block; font-weight: 800; font-size: 88px; line-height: 1; letter-spacing: -.5px; color: var(--sky); }
+  #bar { left: 66px; top: 690px; width: 84px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #7cc6ff, #1b86d6); }
+  #sub { left: 64px; top: 718px; width: 400px; font-size: 25px; font-weight: 500; line-height: 1.5; color: var(--mute); }
+  #sub b { color: #fff; font-weight: 600; }
+  /* question */
+  #q { left: 0; width: 1080px; top: 872px; text-align: center; }
+  #q .s { display: block; font-size: 40px; font-weight: 500; color: var(--mute); letter-spacing: .5px; }
+  #q .l { display: block; font-size: 96px; font-weight: 800; line-height: 1.05; letter-spacing: -.5px;
+    background: linear-gradient(90deg, #ffffff 0%, #bfe3ff 55%, #7cc6ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* calls to action */
+  #cta { left: 0; width: 1080px; top: 1082px; display: flex; justify-content: center; gap: 22px; }
+  .btn { height: 92px; border-radius: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 0 44px; font-size: 32px; font-weight: 700; box-sizing: border-box; white-space: nowrap; }
+  .btn.w { background: #fff; color: var(--royal); box-shadow: 0 14px 34px rgba(0,10,40,.35); }
+  .btn.b { background: linear-gradient(90deg, #2c95ec, #1366c6); color: #fff; box-shadow: 0 14px 34px rgba(0,10,40,.35), inset 0 0 0 2px rgba(255,255,255,.25); }
+  /* contact line */
+  #contact { left: 0; width: 1080px; top: 1222px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  #contact .r { display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 600; letter-spacing: .3px; white-space: nowrap; }
+  #contact .r2 { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 500; color: var(--mute); white-space: nowrap; }
+  #contact .sep { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); margin: 0 8px; }
+  .ic { width: 38px; height: 38px; border-radius: 50%; background: rgba(124,198,255,.18); border: 1.5px solid rgba(124,198,255,.6); display: inline-grid; place-items: center; }
+  .ic svg { width: 20px; height: 20px; fill: #fff; }
+  .ic.sm { width: 28px; height: 28px; } .ic.sm svg { width: 15px; height: 15px; }
+  #rule { left: 140px; top: 1196px; width: 800px; height: 1px; background: linear-gradient(90deg, rgba(124,198,255,0), rgba(124,198,255,.5), rgba(124,198,255,0)); }
+</style></head>
+<body><div id="p">
+  <div id="dots" class="abs"></div>
+  <div id="glow" class="abs"></div>
+  <svg id="rings" class="abs" width="1080" height="1350">
+    <g fill="none" stroke="rgba(160,210,255,.10)" stroke-width="1.5">
+      <circle cx="756" cy="420" r="380"/><circle cx="756" cy="420" r="450" stroke-dasharray="4 10"/><circle cx="756" cy="420" r="530" stroke="rgba(160,210,255,.06)"/>
+    </g>
+  </svg>
+  <img id="wheel" class="abs" src="assets/wheel.png">
+  <div id="logo" class="abs"><img src="assets/logo.png" alt="OrbisNexa Consultancy"></div>
+  <div id="hl" class="abs"><span class="a">SPIN</span><span class="b">YOUR WAY<br>TO YOUR</span><span class="c">FUTURE.</span></div>
+  <div id="bar" class="abs"></div>
+  <div id="sub" class="abs">Study in the <b>UK</b>, <b>Italy</b>, <b>Germany</b>, <b>France</b>, <b>Finland</b> &amp; <b>Sweden</b>.</div>
+  <div id="q" class="abs"><span class="s">Where will you</span><span class="l">LAND NEXT?</span></div>
+  <div id="cta" class="abs"><span class="btn w">Contact Us Today</span><span class="btn b">Book Your Free Consultation</span></div>
+  <div id="rule" class="abs"></div>
+  <div id="contact" class="abs">
+    <div class="r"><span class="ic ph"></span>+92 370 0035896<span class="sep"></span><span class="ic ph"></span>+92 312 4222204</div>
+    <div class="r2"><span class="ic sm pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
+  </div>
+</div>
+<script>
+const PH = '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+const PIN = '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+document.querySelectorAll('.ph').forEach(e => e.innerHTML = PH); document.querySelectorAll('.pin').forEach(e => e.innerHTML = PIN);
+window.ready = (async () => { await document.fonts.ready; await Promise.all(['800 100px P', '700 50px P', '600 30px P', '500 30px P'].map(f => document.fonts.load(f, 'A')));
+  await Promise.all([...document.images].map(i => i.decode())); return true; })();
+</script>
+</body></html>
