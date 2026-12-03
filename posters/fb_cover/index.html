@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OrbisNexa Facebook Page cover, 1640 x 720 (2x of 820 x 360).
+     Desktop shows the full width but trims ~48 px top and bottom (820x312 view); mobile shows the full height
+     but trims ~180 px each side (640x360 view). Every essential element sits inside x 180-1460, y 60-660, and the
+     bottom-left corner (where the profile picture overlaps) is kept free. -->
+<style>
+  @font-face { font-family: P; font-weight: 400; src: url(assets/poppins-latin-400-normal.woff2); }
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  :root { --navy: #0b1a33; --ink: #13284d; --royal: #0a4f9e; --azure: #1b86d6; --sky: #5cbcff; --mute: #5b6b86; }
+  html, body { margin: 0; background: #fff; }
+  #c { position: relative; width: 1640px; height: 720px; overflow: hidden; font-family: P, sans-serif; color: var(--ink);
+    background: linear-gradient(100deg, #ffffff 0%, #f7faff 45%, #eaf2fc 100%); }
+  .abs { position: absolute; }
+  #map { left: 0; top: 0; }
+  /* deep-blue panel on the right edge (decorative, outside the mobile safe area) */
+  #panel { right: 0; top: 0; width: 240px; height: 720px; background: linear-gradient(160deg, #0d3f86, #0a2a5c 70%, #081f45);
+    clip-path: polygon(52px 0, 100% 0, 100% 100%, 0 100%); }
+  #panelLines { right: 0; top: 0; }
+  /* brand block */
+  #logo { left: 236px; top: 150px; width: 300px; }
+  #div { left: 590px; top: 160px; width: 2px; height: 300px; background: linear-gradient(180deg, rgba(27,134,214,0), rgba(27,134,214,.55), rgba(27,134,214,0)); }
+  #txt { left: 636px; top: 150px; width: 800px; }
+  #eyebrow { font-size: 21px; font-weight: 600; letter-spacing: 6px; color: var(--azure); }
+  #head { margin-top: 16px; font-size: 56px; font-weight: 700; line-height: 1.12; letter-spacing: -.5px; color: var(--navy); }
+  #head span { color: var(--royal); }
+  #srv { margin-top: 18px; font-size: 24px; font-weight: 500; color: var(--mute); letter-spacing: .3px; }
+  #srv i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); margin: 0 14px; vertical-align: middle; }
+  #dest { margin-top: 30px; display: flex; gap: 12px; }
+  .d { display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 9px; border-radius: 30px; background: #fff;
+    border: 1.5px solid rgba(10,79,158,.16); box-shadow: 0 6px 16px rgba(10,40,90,.08); font-size: 18px; font-weight: 600; letter-spacing: 1.5px; color: var(--ink); }
+  .d img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px rgba(10,40,90,.15); }
+  /* contact bar (kept right of the profile-picture area) */
+  #bar { left: 636px; top: 538px; width: 748px; height: 104px; border-radius: 26px; box-sizing: border-box;
+    background: linear-gradient(90deg, #0d3f86, #0a2a5c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 14px 30px rgba(10,40,90,.25); }
+  #bar .r1 { display: flex; align-items: center; gap: 14px; font-size: 27px; font-weight: 600; letter-spacing: .5px; white-space: nowrap; }
+  #bar .r2 { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 500; color: rgba(225,236,255,.88); white-space: nowrap; }
+  #bar .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); margin: 0 10px; }
+  .ic { width: 38px; height: 38px; border-radius: 50%; background: rgba(92,188,255,.22); display: inline-grid; place-items: center; flex: none; }
+  .ic svg { width: 20px; height: 20px; fill: #fff; }
+  .ic.sm { width: 28px; height: 28px; } .ic.sm svg { width: 15px; height: 15px; }
+</style></head>
+<body><div id="c">
+  <svg id="map" class="abs" width="1640" height="720"></svg>
+  <div id="panel" class="abs"></div>
+  <svg id="panelLines" class="abs" width="240" height="720"></svg>
+  <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
+  <div id="div" class="abs"></div>
+  <div id="txt" class="abs">
+    <div id="eyebrow">STUDY ABROAD CONSULTANTS</div>
+    <div id="head">Your Trusted Partner<br>for a <span>Global Future</span></div>
+    <div id="srv">University Admissions<i></i>Scholarships<i></i>Visa Guidance</div>
+    <div id="dest">
+      <span class="d"><img src="assets/flag_eu.svg">EUROPE</span><span class="d"><img src="assets/flag_gb.svg">UK</span>
+      <span class="d"><img src="assets/flag_us.svg">USA</span><span class="d"><img src="assets/flag_ca.svg">CANADA</span>
+      <span class="d"><img src="assets/flag_au.svg">AUSTRALIA</span>
+    </div>
+  </div>
+  <div id="bar" class="abs">
+    <div class="r1"><span class="ic ph"></span>0370 0035896<span class="dot"></span><span class="ic ph"></span>0312 4222204</div>
+    <div class="r2"><span class="ic pin sm"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, 54000</div>
+  </div>
+</div>
+<script src="assets/d3-array.min.js"></script>
+<script src="assets/d3-geo.min.js"></script>
+<script src="assets/topojson-client.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const PH = '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+const PIN = '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+document.querySelectorAll('.ph').forEach(e => e.innerHTML = PH); document.querySelectorAll('.pin').forEach(e => e.innerHTML = PIN);
+// fine lines on the blue panel
+$('#panelLines').innerHTML = Array.from({ length: 6 }, (_, i) => `<path d="M${70 + i * 34} -10 L${18 + i * 34} 730" stroke="rgba(255,255,255,${.05 + (i % 3) * .02})" stroke-width="1.5"/>`).join('');
+window.ready = (async () => {
+  const topo = await (await fetch('assets/countries-50m.json')).json();
+  const land = topojson.feature(topo, topo.objects.countries);
+  land.features = land.features.filter(f => f.id !== '010');
+  const proj = d3.geoNaturalEarth1().rotate([-20, 0]).fitExtent([[40, 20], [1500, 700]], land);
+  // dotted world map
+  const dots = []; const step = 13;
+  for (let y = 20; y < 720; y += step) for (let x = 0; x < 1640; x += step) {
+    const ll = proj.invert([x, y]); if (ll && d3.geoContains(land, ll)) dots.push([x, y]); }
+  const fade = x => Math.min(1, Math.max(.3, (x - 200) / 1000));        // lighter behind the text, stronger to the right
+  let svg = dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#1b86d6" fill-opacity="${(.2 * fade(x)).toFixed(3)}"/>`).join('');
+  $('#map').innerHTML = svg;
+  await document.fonts.ready; await Promise.all(['700 50px P', '600 20px P', '500 20px P'].map(f => document.fonts.load(f, 'A')));
+  await Promise.all([...document.images].map(i => i.decode()));
+  return true;
+})();
+</script>
+</body></html>
