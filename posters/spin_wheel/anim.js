@@ -20,7 +20,7 @@ S('sub_drop', .05, .25);
 // 2. the wheel comes forward to the centre, facing the viewer
 tl.fromTo('#wheelG', { opacity: 0, scale: .72 }, { opacity: 1, scale: 1, duration: 1.3, ease: 'back.out(1.25)' }, IN);
 tl.fromTo('#wshadow', { opacity: 0 }, { opacity: 1, duration: 1.0 }, IN + .3);
-tl.fromTo('#pointer', { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: .55, ease: 'bounce.out' }, IN + 1.0);
+tl.fromTo('#pointer', { y: -46, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power3.out' }, IN + 1.0);
 S('whoosh_in', IN - .05, .35); S('impact_soft', IN + .75, .5); S('sub_drop', IN + .75, .3); S('stamp', IN + 1.15, .25);
 // 3. logo frame turns in, logo inside, a soft sheen
 tl.fromTo('#logo', { opacity: 0, y: -18, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .9, ease: 'power3.out' }, 1.2); S('swoosh_up', 1.2, .3); S('shimmer', 1.6, .22);
@@ -45,8 +45,11 @@ tl.fromTo('#contact .r2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .
 // a soft tick as each segment edge passes the pointer (one full, slow turn over the video)
 for (let k = 0; k < 6; k++) { const t = (30 + 60 * k) / 360 * DUR; if (t > IN + 1.4) S('tick', t, .12); }
 
+const EDGES = Array.from({ length: 6 }, (_, k) => (30 + 60 * k) / 360 * DUR);
+const flick = t => EDGES.reduce((a, te) => { const d = t - te; return d > 0 && d < 1.2 ? a + 3.2 * Math.exp(-d / .22) * Math.sin(2 * Math.PI * d / .38) : a; }, 0);
 window.renderAt = t => {
   tl.seek(t, false);
+  $('#ptr').setAttribute('transform', `rotate(${(t > IN + 1.6 ? flick(t) : 0).toFixed(3)} 540 426)`);
   $('#disc').style.transform = `rotate(${(360 * t / DUR).toFixed(3)}deg)`;          // slow, constant, front-facing
   $('#sheen').style.transform = `translate(${(10 * Math.sin(2 * Math.PI * t / 10)).toFixed(2)}px, ${(6 * Math.cos(2 * Math.PI * t / 10)).toFixed(2)}px)`;
   $('#glow').style.translate = `0 ${(6 * Math.sin(2 * Math.PI * t / 8)).toFixed(2)}px`;

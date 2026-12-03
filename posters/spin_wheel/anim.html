@@ -35,7 +35,7 @@
   #circ { left: 223.05px; top: 381.05px; width: 633.9px; height: 633.9px; }
   #circ img, #sheen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
   #sheen { border-radius: 50%; background: radial-gradient(closest-side at 34% 26%, rgba(255,255,255,.24), rgba(255,255,255,0) 70%); mix-blend-mode: soft-light; }
-  #pointer { left: 297.5px; top: 363.6px; width: 499.2px; }
+  #pointer { left: 0; top: 0; overflow: visible; filter: drop-shadow(0 7px 6px rgba(0,8,30,.5)); }
   /* question, buttons, contacts */
   #q { left: 0; width: 1080px; top: 1020px; text-align: center; perspective: 900px; }
   #q .s { display: inline-block; font-size: 38px; font-weight: 500; color: var(--mute); letter-spacing: .5px; margin-right: 18px; vertical-align: baseline; }
@@ -67,7 +67,23 @@
   <div id="wheelG" class="abs">
     <div id="wshadow" class="abs"></div>
     <div id="circ" class="abs"><img id="disc" src="assets/disc.png"><div id="sheen"></div><img src="assets/ring.png"><img src="assets/hub.png"></div>
-    <img id="pointer" class="abs" src="assets/pointer.png">
+    <svg id="pointer" class="abs" width="1080" height="1350">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8a5a12"/><stop offset=".22" stop-color="#d9a43a"/><stop offset=".5" stop-color="#ffe6a0"/>
+          <stop offset=".78" stop-color="#d9a43a"/><stop offset="1" stop-color="#7a4e0e"/></linearGradient>
+        <linearGradient id="goldv" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff3c8" stop-opacity=".9"/><stop offset=".35" stop-color="#fff3c8" stop-opacity="0"/></linearGradient>
+        <radialGradient id="bolt" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#c99231"/><stop offset="1" stop-color="#5e3c08"/></radialGradient>
+      </defs>
+      <g id="ptr">
+        <path d="M510 398 H570 A11 11 0 0 1 581 409 V447 Q581 455 576 461 L545 518 Q540 526 535 518 L504 461 Q499 455 499 447 V409 A11 11 0 0 1 510 398 Z" fill="url(#gold)" stroke="#6b4409" stroke-width="1.5"/>
+        <path d="M510 398 H570 A11 11 0 0 1 581 409 V447 Q581 455 576 461 L545 518 Q540 526 535 518 L504 461 Q499 455 499 447 V409 A11 11 0 0 1 510 398 Z" fill="url(#goldv)"/>
+        <path d="M503 452 H577" stroke="#6b4409" stroke-opacity=".45" stroke-width="1.5"/>
+        <circle cx="540" cy="426" r="11" fill="url(#bolt)" stroke="#5e3c08" stroke-width="1.2"/>
+        <path d="M534 426 H546" stroke="#5e3c08" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </svg>
   </div>
   <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
   <div id="hl" class="abs"><span class="ln"><span class="a">SPIN YOUR WAY</span></span><span class="ln"><span class="c">TO YOUR <span class="fut">FUTURE.</span></span></span></div>
