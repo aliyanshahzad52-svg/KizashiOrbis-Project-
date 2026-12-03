@@ -23,14 +23,11 @@ tl.fromTo('#wshadow', { opacity: 0 }, { opacity: 1, duration: 1.0 }, IN + .3);
 tl.fromTo('#pointer', { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: .55, ease: 'bounce.out' }, IN + 1.0);
 S('whoosh_in', IN - .05, .35); S('impact_soft', IN + .75, .5); S('sub_drop', IN + .75, .3); S('stamp', IN + 1.15, .25);
 // 3. logo frame turns in, logo inside, a soft sheen
-tl.fromTo('#logoF', { opacity: 0, rotationY: -85, transformPerspective: 900 }, { opacity: 1, rotationY: 0, duration: 1.0, ease: 'power3.out' }, 1.2); S('swoosh_up', 1.2, .3);
-tl.fromTo('#logoC img', { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .6, ease: 'power2.out' }, 1.6);
-[2.2, 10.2, 17.6].forEach((t, i) => { tl.fromTo('#logoSheen', { left: '-60%', opacity: 1 }, { left: '160%', duration: .9, ease: 'power2.inOut' }, t); S('shimmer', t, i ? .16 : .26); });
+tl.fromTo('#logo', { opacity: 0, y: -18, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .9, ease: 'power3.out' }, 1.2); S('swoosh_up', 1.2, .3); S('shimmer', 1.6, .22);
 // 4. headline lines tip up into place, then the supporting line
 $$('#hl .ln > span').forEach((e, i) => { const t = 1.75 + i * .25;
   tl.fromTo(e, { yPercent: 105, rotationX: -75, opacity: 0 }, { yPercent: 0, rotationX: 0, opacity: 1, duration: .9, ease: 'power3.out' }, t); S('swoosh_up', t, .26); S('click', t + .06, .16); });
 S('chime', 2.35, .26);
-tl.fromTo('#sub', { opacity: 0, y: 14, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .8, ease: 'power2.out' }, 2.55);
 // 5. the question
 tl.fromTo('#q .s', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .7, ease: 'power2.out' }, 3.2); S('swoosh_up', 3.2, .24);
 tl.fromTo('#q .l', { opacity: 0, rotationX: -60, scale: .92, letterSpacing: '10px' }, { opacity: 1, rotationX: 0, scale: 1, letterSpacing: '-0.5px', duration: 1.0, ease: 'power3.out' }, 3.4);
@@ -54,8 +51,8 @@ window.renderAt = t => {
   $('#sheen').style.transform = `translate(${(10 * Math.sin(2 * Math.PI * t / 10)).toFixed(2)}px, ${(6 * Math.cos(2 * Math.PI * t / 10)).toFixed(2)}px)`;
   $('#glow').style.translate = `0 ${(6 * Math.sin(2 * Math.PI * t / 8)).toFixed(2)}px`;
   $('#q').style.translate = `0 ${(2.5 * Math.sin(2 * Math.PI * t / 7 + 1.5)).toFixed(2)}px`;
-  $('#rg2').setAttribute('transform', `rotate(${(t * 4).toFixed(2)} 540 610)`);
-  $('#rg3').setAttribute('transform', `rotate(${(-t * 2.5).toFixed(2)} 540 610)`);
+  $('#rg2').setAttribute('transform', `rotate(${(t * 4).toFixed(2)} 540 698)`);
+  $('#rg3').setAttribute('transform', `rotate(${(-t * 2.5).toFixed(2)} 540 698)`);
   BK.forEach((b, i) => { const y = ((b.y - t * b.s) % 1350 + 1350) % 1350; $(`#bk${i}`).setAttribute('cy', y.toFixed(1)); });
   return true;
 };
