@@ -19,20 +19,21 @@
     background-image: radial-gradient(rgba(11,31,69,.08) 1px, transparent 1.2px); background-size: 6px 6px; }
   .abs { position: absolute; }
   #wheel { left: 0; top: 0; overflow: visible; }
-  #person { left: 666px; top: 236px; width: 320px; height: 484px; object-fit: contain; object-position: center bottom; }
+  #person { left: 645px; top: 339px; width: 490px; filter: drop-shadow(0 16px 18px rgba(11,31,69,.25)); }
+  #floor { left: 620px; top: 688px; width: 560px; height: 50px; border-radius: 50%; background: radial-gradient(closest-side, rgba(11,31,69,.28), rgba(11,31,69,0)); }
   #slot { left: 686px; top: 270px; width: 280px; height: 430px; border: 3px dashed rgba(10,79,158,.45); border-radius: 18px;
     display: grid; place-items: center; font: 700 22px/1.3 P; color: rgba(10,79,158,.7); text-align: center; background: rgba(255,255,255,.35); }
-  #logo { left: 196px; top: 52px; width: 170px; }
-  #study { left: 198px; top: 250px; font-family: C; font-weight: 900; text-transform: uppercase; line-height: .9; }
+  #logo { left: 196px; top: 52px; width: 150px; }
+  #study { left: 198px; top: 218px; font-family: C; font-weight: 900; text-transform: uppercase; line-height: .9; }
   #study .a { display: flex; align-items: center; gap: 12px; font-size: 104px; color: var(--navy); }
   #study .b { font-size: 104px; color: var(--azure); }
   #study svg { width: 50px; height: 50px; }
-  #contact { left: 200px; top: 548px; width: 400px; }
-  #contact .r { display: flex; align-items: center; gap: 7px; font-size: 20px; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  #contact { left: 200px; top: 428px; width: 400px; }
+  #contact .r { display: flex; align-items: center; gap: 6px; font-size: 19px; font-weight: 600; color: var(--navy); white-space: nowrap; }
   #contact .rule { height: 1.5px; background: rgba(11,31,69,.35); margin: 12px 0; }
   #contact .r2 { display: flex; align-items: center; gap: 10px; font-size: 16.5px; font-weight: 600; color: var(--ink); letter-spacing: .3px; text-transform: uppercase; white-space: nowrap; }
-  .ic { width: 28px; height: 28px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
-  .ic svg { width: 16px; height: 16px; fill: #fff; } .ic.wa { background: #25d366; }
+  .ic { width: 25px; height: 25px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
+  .ic svg { width: 14px; height: 14px; fill: #fff; } .ic.wa { background: #25d366; }
   #prep { left: 1146px; top: 150px; font-family: C; text-transform: uppercase; }
   #prep .t { font-weight: 800; font-size: 40px; color: var(--navy); letter-spacing: .5px; }
   #prep .x { font-weight: 900; font-size: 104px; line-height: .92; }
@@ -46,8 +47,8 @@
 </style></head>
 <body><div id="c">
   <svg id="wheel" class="abs" width="1640" height="720"></svg>
-  <div id="slot" class="abs">PHOTO<br>(real person)</div>
-  <img id="person" class="abs" src="assets/person.png" onerror="this.remove()">
+  <div id="floor" class="abs"></div>
+  <img id="person" class="abs" src="assets/person.png" alt="">
   <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
   <div id="study" class="abs"><div class="a">Study<svg viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M12 5l7 7-7 7" fill="none" stroke="#1b86d6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="b">Abroad</div></div>
   <div id="contact" class="abs">
@@ -68,7 +69,7 @@ document.querySelectorAll('.ic.p').forEach(e => e.innerHTML = PH); document.quer
 document.querySelectorAll('.ic.wa').forEach(e => e.innerHTML = WA); $('#extra .ck i').innerHTML = CK;
 
 // destination wheel — order from bottom-left, over the top, to the right (as in the reference)
-const CX = 826, CY = 372, R0 = 122, R1 = 246, A0 = -18, A1 = 198, GAP = 1.2;
+const CX = 826, CY = 372, R0 = 122, R1 = 246, A0 = -6, A1 = 186, GAP = 1.2;
 const D = [['Australia', 'au', '#0a3a7a', '#1559a8'], ['UK', 'gb', '#0b1f45', '#1d3d7a'], ['USA', 'us', '#0a4f9e', '#2470c2'],
            ['Canada', 'ca', '#1b86d6', '#45a6ee'], ['Europe', 'eu', '#1d4ed8', '#3b74f0'], ['Malaysia', 'my', '#0e6aa8', '#2b94d6']];
 const pt = (a, r) => [CX + r * Math.cos(a * Math.PI / 180), CY - r * Math.sin(a * Math.PI / 180)];
@@ -87,7 +88,7 @@ D.forEach((d, i) => {
   g += `<path d="M${o0x} ${o0y} A${R1 + 10} ${R1 + 10} 0 0 0 ${o1x} ${o1y}" fill="none" stroke="${d[3]}" stroke-opacity=".35" stroke-width="10"/>`;
 });
 D.forEach((d, i) => {
-  const am = A1 - (i + .5) * step, [tx, ty] = pt(am, (R0 + R1) / 2 + 2), [fx, fy] = pt(am + step * .36, R1 + 4);
+  const am = A1 - (i + .5) * step, [tx, ty] = pt(am, (R0 + R1) / 2 + 2), [fx, fy] = pt(am - step * .36, R1 + 4);
   const rot = am > 90 ? 180 - am : -am;
   g += `<text x="${tx}" y="${ty}" transform="rotate(${rot} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" font-family="P" font-weight="600" font-size="${d[0].length > 7 ? 21 : 24}" fill="#fff">${d[0]}</text>`;
   g += `<circle cx="${fx}" cy="${fy}" r="28" fill="#fff" filter="url(#sh)"/><clipPath id="f${i}"><circle cx="${fx}" cy="${fy}" r="23"/></clipPath>
