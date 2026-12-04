@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OrbisNexa "Why not?" reel (1080x1920) with the Urdu voice-over and word-synced Urdu captions.
+     Same family as the other OrbisNexa reels: navy backdrop, logo top-left, contact strip on screen throughout,
+     brand wipes, logo-centre ending. Each "Why not" idea gets its own animated line illustration. -->
+<style>
+  @font-face { font-family: C; font-weight: 800; src: url(assets/barlow-condensed-latin-800-normal.woff2); }
+  @font-face { font-family: C; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  @font-face { font-family: NU; font-weight: 700; src: url(assets/noto-nastaliq-urdu-arabic.woff2); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+2026; }
+  :root { --navy: #0b1a33; --royal: #0a4f9e; --azure: #1b86d6; --sky: #6cc4ff; --ink: #22304a; --mute: rgba(214,232,255,.82); }
+  html, body { margin: 0; background: #0a1430; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: P, sans-serif; color: #fff;
+    background: radial-gradient(1200px 1500px at 50% 36%, #143a78 0%, #0d2756 50%, #0a1a3c 100%); }
+  .abs { position: absolute; } .full { position: absolute; inset: 0; }
+  #checks { inset: 0; }
+  #glow { left: 90px; top: 300px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(27,134,214,.30), rgba(27,134,214,0) 65%); }
+  #logo { left: 60px; top: 52px; width: 196px; z-index: 30; filter: drop-shadow(0 0 12px rgba(255,255,255,.55)) drop-shadow(0 0 3px rgba(255,255,255,.8)); }
+  .scn { position: absolute; inset: 0; visibility: hidden; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+  .w > span { display: inline-block; }
+  .sky { color: var(--sky); }
+  .c { left: 0; width: 1080px; box-sizing: border-box; padding: 0 80px; text-align: center; }
+  /* "why?" */
+  .lead { font: 600 58px/1.2 P; }
+  .huge { font: 900 330px/.9 C; letter-spacing: 6px; color: var(--sky); text-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  /* why-not scenes */
+  .card { left: 100px; top: 290px; width: 880px; height: 640px; border-radius: 40px; overflow: hidden;
+    background: linear-gradient(160deg, #ffffff 0%, #eef4fc 100%); box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .card svg { width: 880px; height: 640px; display: block; }
+  .wn { font: 900 150px/1 C; text-transform: uppercase; letter-spacing: 2px; color: var(--sky); }
+  .wt { font: 700 56px/1.22 P; }
+  /* better question */
+  .box { left: 120px; top: 360px; width: 840px; padding: 52px 40px; box-sizing: border-box; border-radius: 40px; text-align: center;
+    background: linear-gradient(135deg, #2b95ec, #0a4f9e); box-shadow: 0 30px 70px rgba(0,0,0,.4); font: 700 66px/1.2 P; }
+  .chips { left: 0; width: 1080px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 0 90px; box-sizing: border-box; }
+  .chip { padding: 14px 26px; border-radius: 34px; background: rgba(255,255,255,.1); border: 2px solid rgba(108,196,255,.55); font: 600 34px/1 P; }
+  .cta { display: inline-block; padding: 22px 50px; border-radius: 50px; background: #fff; color: var(--royal); font: 700 44px/1 P; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  /* Urdu captions, word-synced */
+  #caps { position: absolute; left: 0; width: 1080px; top: 1560px; height: 150px; z-index: 35; pointer-events: none; }
+  .cap { position: absolute; left: 50%; top: 0; transform: translateX(-50%); max-width: 980px; box-sizing: border-box; white-space: nowrap;
+    padding: 4px 40px 0; border-radius: 26px; background: rgba(6,18,40,.86); border: 2px solid rgba(108,196,255,.4);
+    box-shadow: 0 14px 40px rgba(0,0,0,.35); direction: rtl; text-align: center; opacity: 0; font: 700 50px/2.15 NU, P, sans-serif; color: #fff; }
+  /* contact strip (on screen throughout) */
+  #strip { left: 40px; top: 1752px; width: 1000px; height: 124px; border-radius: 26px; z-index: 30; box-sizing: border-box;
+    background: rgba(7,16,42,.9); border: 2px solid rgba(108,196,255,.45); box-shadow: 0 16px 40px rgba(0,0,0,.4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  #strip .r1 { display: flex; align-items: center; gap: 20px; font-size: 36px; font-weight: 600; letter-spacing: .5px; white-space: nowrap; }
+  #strip .r2 { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 500; color: rgba(225,236,255,.85); white-space: nowrap; }
+  #strip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sky); }
+  .si { width: 42px; height: 42px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
+  .si svg { width: 22px; height: 22px; fill: #fff; } .si.sm { width: 32px; height: 32px; } .si.sm svg { width: 18px; height: 18px; }
+  /* wipes + ending */
+  .wipe { position: absolute; top: -200px; height: 2320px; width: 1500px; left: 0; transform: translateX(1300px) skewX(-12deg); }
+  #wA { background: linear-gradient(90deg, #1b86d6, #6cc4ff); z-index: 40; } #wB { background: linear-gradient(90deg, #0a4f9e, #0c2347); z-index: 41; }
+  #white { background: radial-gradient(1100px 1300px at 50% 40%, #ffffff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); z-index: 50; }
+  #elogo { left: 260px; top: 470px; width: 560px; z-index: 51; opacity: 0; }
+  #ecap { left: 0; width: 1080px; top: 1050px; text-align: center; font: 600 34px/1 P; letter-spacing: 8px; color: var(--azure); text-indent: 8px; z-index: 51; opacity: 0; }
+  #enums { left: 540px; top: 1120px; transform: translateX(-50%); width: max-content; display: flex; flex-direction: column; gap: 24px; z-index: 51; }
+  .num { display: flex; align-items: center; gap: 16px; opacity: 0; }
+  .num b { font-size: 64px; font-weight: 700; color: var(--navy); line-height: 1; margin-left: 6px; }
+  .ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; flex: none; background: linear-gradient(145deg, #2a7bff, #0b4fb3); }
+  .ic svg { width: 32px; height: 32px; fill: #fff; } .ic.wa { background: linear-gradient(145deg, #2fd66b, #15a84a); }
+  #eaddr { left: 0; width: 1080px; top: 1360px; display: flex; justify-content: center; align-items: center; gap: 16px; z-index: 51; opacity: 0; }
+  #eaddr span { font-size: 34px; font-weight: 500; color: var(--ink); }
+</style></head>
+<body><div id="stage">
+  <svg id="checks" class="abs" width="1080" height="1920"></svg>
+  <div id="glow" class="abs"></div>
+  <div id="scenes"></div>
+  <div id="caps"></div>
+  <div id="strip" class="abs">
+    <div class="r1"><span class="si ph"></span>+92 370 0035896<span class="dot"></span><span class="si ph"></span>+92 312 4222204</div>
+    <div class="r2"><span class="si sm pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
+  </div>
+  <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
+  <div id="wA" class="wipe"></div><div id="wB" class="wipe"></div>
+  <div id="white" class="full"></div>
+  <img id="elogo" class="abs" src="assets/logo.png" alt="">
+  <div id="ecap" class="abs">CALL / WHATSAPP</div>
+  <div id="enums" class="abs">
+    <div class="num"><span class="ic ph"></span><span class="ic wa"></span><b>+92 370 0035896</b></div>
+    <div class="num"><span class="ic ph"></span><span class="ic wa"></span><b>+92 312 4222204</b></div>
+  </div>
+  <div id="eaddr" class="abs"><span class="ic pin"></span><span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</span></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="captions.js"></script>
+<script src="cues.js"></script>
+<script src="story.js"></script>
+</body></html>
