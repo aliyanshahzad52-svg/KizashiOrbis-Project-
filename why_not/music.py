@@ -1,6 +1,6 @@
-"""Original background music for the OrbisNexa visa interview questions reel (royalty-free, synthesized).
+"""Original background music for the OrbisNexa Why Not? reel (royalty-free, synthesized).
 
-120 BPM, B minor. Sections come from visa_qa/cues.json (half-time intro, drop on YES!, groove through
+120 BPM, B minor. Sections come from why_not/music_cues.json (half-time intro, drop on YES!, groove through
 the information scenes, half-time call to action, impact as the logo lands).
 Usage: CUES=cues.json python3 music.py out.wav duration
 """

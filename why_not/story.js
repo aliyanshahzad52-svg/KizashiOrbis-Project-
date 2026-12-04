@@ -22,9 +22,9 @@ const ILL = [
     <g class="mer" fill="none" stroke="${A}" stroke-width="3">${[0, 1, 2, 3, 4].map(i => `<ellipse class="m${i}" cx="440" cy="350" rx="${42 * i + 1}" ry="210"/>`).join('')}</g>
     <g fill="none" stroke="${A}" stroke-width="3" opacity=".7">${[-140, -70, 0, 70, 140].map(d => `<ellipse cx="440" cy="${350 + d}" rx="${Math.sqrt(210 * 210 - d * d).toFixed(0)}" ry="${(Math.sqrt(210 * 210 - d * d) * .16).toFixed(0)}"/>`).join('')}</g>
     <circle cx="440" cy="350" r="210" fill="none" stroke="${B}" stroke-width="6"/>
-    <g class="cap"><polygon points="440,96 640,162 440,228 240,162" fill="${N}"/><path d="M330 196 v56 q110 50 220 0 v-56 l-110 36z" fill="#16305c"/>
+    <g class="gcap"><polygon points="440,96 640,162 440,228 240,162" fill="${N}"/><path d="M330 196 v56 q110 50 220 0 v-56 l-110 36z" fill="#16305c"/>
       <path d="M440 162 L600 190 V270" fill="none" stroke="#f2b632" stroke-width="5"/><circle cx="600" cy="282" r="13" fill="#f2b632"/></g>
-    ${[[190, 210], [700, 250], [170, 470], [720, 470]].map(([x, y], i) => `<g class="pin p${i}" transform="translate(${x} ${y})"><path d="M0 -44a24 24 0 0 0-24 24c0 18 24 44 24 44s24-26 24-44a24 24 0 0 0-24-24z" fill="${i % 2 ? A : B}"/><circle cy="-20" r="9" fill="#fff"/></g>`).join('')}</g>`,
+    ${[[190, 210], [700, 250], [170, 470], [720, 470]].map(([x, y], i) => `<g transform="translate(${x} ${y})"><g class="pin p${i}"><path d="M0 -44a24 24 0 0 0-24 24c0 18 24 44 24 44s24-26 24-44a24 24 0 0 0-24-24z" fill="${i % 2 ? A : B}"/><circle cy="-20" r="9" fill="#fff"/></g></g>`).join('')}</g>`,
   // 2 journey: path with milestones and a plane
   `<g id="il1"><path id="road" d="M90 560 C 250 560, 230 380, 400 380 S 560 200, 790 140" fill="none" stroke="#c9ddf3" stroke-width="22" stroke-linecap="round"/>
     <path id="roadD" d="M90 560 C 250 560, 230 380, 400 380 S 560 200, 790 140" fill="none" stroke="${A}" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/>
@@ -41,9 +41,9 @@ const ILL = [
   `<g id="il3"><circle cx="270" cy="330" r="190" fill="#fff" stroke="${B}" stroke-width="10"/><circle cx="270" cy="330" r="160" fill="#eaf3fd"/>
     ${[0, 90, 180, 270].map(a => `<text x="${270 + 128 * Math.sin(a * Math.PI / 180)}" y="${330 - 128 * Math.cos(a * Math.PI / 180) + 12}" text-anchor="middle" font-family="C" font-weight="900" font-size="38" fill="${a ? A : B}">${'NESW'[a / 90]}</text>`).join('')}
     <g id="needle"><path d="M270 196 L296 330 L270 464 L244 330 Z" fill="#fff"/><path d="M270 196 L296 330 L244 330 Z" fill="${B}"/><path d="M270 464 L296 330 L244 330 Z" fill="${K}"/><circle cx="270" cy="330" r="16" fill="${N}"/></g>
-    ${['University', 'Scholarship', 'Visa'].map((t, i) => `<g class="dc d${i}" transform="translate(520 ${190 + i * 120})"><rect width="290" height="90" rx="22" fill="#fff" stroke="#c9ddf3" stroke-width="3"/>
+    ${['University', 'Scholarship', 'Visa'].map((t, i) => `<g transform="translate(520 ${190 + i * 120})"><g class="dc d${i}"><rect width="290" height="90" rx="22" fill="#fff" stroke="#c9ddf3" stroke-width="3"/>
       <circle cx="46" cy="45" r="24" fill="${A}"/><path d="M34 45 l9 9 l17 -19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="86" y="56" font-family="P" font-weight="700" font-size="30" fill="${N}">${t}</text></g>`).join('')}</g>`,
+      <text x="86" y="56" font-family="P" font-weight="700" font-size="30" fill="${N}">${t}</text></g></g>`).join('')}</g>`,
 ];
 const LINES = ['study abroad and discover new places and _perspectives?_', 'trust your journey and move forward _confidently?_',
   'pursue opportunities that help you _grow?_', 'get guidance that simplifies every _decision?_'];
@@ -101,7 +101,7 @@ tl.to('#w1', { scale: 1.06, duration: 1.6, yoyo: true, repeat: 1, ease: 'sine.in
   rise(`${id} .wt`, a + .9, .05, .55);
   const d = b - a;
   if (k === 0) {
-    tl.fromTo('#il0 .cap', { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'bounce.out' }, a + .5); S('pop', a + .95, .3);
+    tl.fromTo('#il0 .gcap', { attr: { transform: 'translate(0 -260)' }, opacity: 0 }, { attr: { transform: 'translate(0 0)' }, opacity: 1, duration: .7, ease: 'bounce.out' }, a + .5); S('pop', a + .95, .3);
     $$('#il0 .mer ellipse').forEach((e, i) => tl.fromTo(e, { attr: { rx: 42 * i + 1 } }, { attr: { rx: [1, 43, 85, 127, 169][(i + 2) % 5] }, duration: d, ease: 'none' }, a));
     $$('#il0 .pin').forEach((p, i) => { tl.fromTo(p, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: .45, ease: 'back.out(2.4)' }, a + 1.2 + i * .45); S('pop', a + 1.25 + i * .45, .25); });
   } else if (k === 1) {
@@ -131,7 +131,7 @@ scene('#s5', CU.bq, END + .05);
 tl.fromTo('#bq', { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .55, ease: 'back.out(1.8)' }, CU.bq + .05); S('impact_soft', CU.bq + .15, .35);
 rise('#wt', CU.wait, .1, .55); S('punch', CU.wait + .1, .4); S('sub_drop', CU.wait + .1, .25);
 rise('#lg', CU.orbis, .06, .55); S('chime', CU.orbis + .2, .25);
-$$('#ch .chip').forEach((c, i) => { const t = CU.journey + i * .7;
+$$('#ch .chip').forEach((c, i) => { const t = CU.chips[i];
   tl.fromTo(c, { opacity: 0, y: 24, scale: .85 }, { opacity: 1, y: 0, scale: 1, duration: .45, ease: 'back.out(2)' }, t); S('pop', t + .05, .25); });
 rise('#js', CU.start, .05, .55); S('swoosh_up', CU.start, .22);
 tl.fromTo('#bk .cta', { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .55, ease: 'back.out(2)' }, CU.contact); S('stamp', CU.contact + .15, .35);
