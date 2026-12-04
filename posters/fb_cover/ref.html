@@ -4,7 +4,7 @@
      logo top-left; STUDY >> ABROAD on the left; a six-destination wheel in the centre wrapping around a seated person;
      test-preparation block on the right; phones + address bottom-left.
      The person is a PHOTO SLOT (#person): drop in a real, licensed / consented photo cut-out as assets/person.png.
-     Safe area: essentials within x 190-1450, y 60-660. -->
+     Mobile-safe: essentials within x 270-1380 and clear of the bottom-centre profile photo (circle c(827,647) r~231). -->
 <style>
   @font-face { font-family: C; font-weight: 800; src: url(assets/barlow-condensed-latin-800-normal.woff2); }
   @font-face { font-family: C; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
@@ -19,35 +19,35 @@
     background-image: radial-gradient(rgba(11,31,69,.08) 1px, transparent 1.2px); background-size: 6px 6px; }
   .abs { position: absolute; }
   #wheel { left: 0; top: 0; overflow: visible; }
-  #person { left: 645px; top: 339px; width: 490px; filter: drop-shadow(0 16px 18px rgba(11,31,69,.25)); }
-  #floor { left: 620px; top: 688px; width: 560px; height: 50px; border-radius: 50%; background: radial-gradient(closest-side, rgba(11,31,69,.28), rgba(11,31,69,0)); }
+  #person { left: 567px; top: 236px; width: 520px; filter: drop-shadow(0 16px 18px rgba(11,31,69,.25)); }
+  #floor { left: 557px; top: 606px; width: 540px; height: 50px; border-radius: 50%; background: radial-gradient(closest-side, rgba(11,31,69,.28), rgba(11,31,69,0)); }
   #slot { left: 686px; top: 270px; width: 280px; height: 430px; border: 3px dashed rgba(10,79,158,.45); border-radius: 18px;
     display: grid; place-items: center; font: 700 22px/1.3 P; color: rgba(10,79,158,.7); text-align: center; background: rgba(255,255,255,.35); }
-  #logo { left: 196px; top: 52px; width: 150px; }
-  #study { left: 198px; top: 218px; font-family: C; font-weight: 900; text-transform: uppercase; line-height: .9; }
-  #study .a { display: flex; align-items: center; gap: 12px; font-size: 104px; color: var(--navy); }
-  #study .b { font-size: 104px; color: var(--azure); }
-  #study svg { width: 50px; height: 50px; }
-  #contact { left: 200px; top: 428px; width: 400px; }
-  #contact .r { display: flex; align-items: center; gap: 6px; font-size: 19px; font-weight: 600; color: var(--navy); white-space: nowrap; }
-  #contact .rule { height: 1.5px; background: rgba(11,31,69,.35); margin: 12px 0; }
-  #contact .r2 { display: flex; align-items: center; gap: 10px; font-size: 16.5px; font-weight: 600; color: var(--ink); letter-spacing: .3px; text-transform: uppercase; white-space: nowrap; }
+  #logo { left: 272px; top: 52px; width: 140px; }
+  #study { left: 270px; top: 212px; font-family: C; font-weight: 900; text-transform: uppercase; line-height: .9; }
+  #study .a { display: flex; align-items: center; gap: 10px; font-size: 88px; color: var(--navy); }
+  #study .b { font-size: 88px; color: var(--azure); }
+  #study svg { width: 44px; height: 44px; }
+  #contact { left: 274px; top: 404px; width: 300px; }
+  #contact .r { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; font-size: 21px; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  #contact .rule { height: 1.5px; width: 270px; background: rgba(11,31,69,.35); margin: 4px 0 12px; }
+  #contact .r2 { display: flex; align-items: flex-start; gap: 10px; font-size: 15.5px; line-height: 1.4; font-weight: 600; color: var(--ink); letter-spacing: .3px; text-transform: uppercase; }
   .ic { width: 25px; height: 25px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
   .ic svg { width: 14px; height: 14px; fill: #fff; } .ic.wa { background: #25d366; }
-  #svc { left: 1146px; top: 118px; width: 300px; }
-  #svc .eb { font: 700 15px/1 P; letter-spacing: 5px; color: var(--azure); margin-bottom: 14px; }
-  #svc .it { display: flex; align-items: center; gap: 14px; margin-bottom: 15px; }
-  #svc .ck { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(145deg, #2b95ec, #0a4f9e); display: grid; place-items: center; flex: none; box-shadow: 0 5px 12px rgba(10,79,158,.3); }
-  #svc .ck svg { width: 19px; height: 19px; fill: #fff; }
-  #svc .tx { font-family: C; font-weight: 900; font-size: 40px; line-height: 1; text-transform: uppercase; color: var(--navy); white-space: nowrap; }
+  #svc { left: 1100px; top: 92px; width: 280px; }
+  #svc .eb { font: 700 14px/1 P; letter-spacing: 5px; color: var(--azure); margin-bottom: 14px; }
+  #svc .it { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  #svc .ck { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(145deg, #2b95ec, #0a4f9e); display: grid; place-items: center; flex: none; box-shadow: 0 5px 12px rgba(10,79,158,.3); }
+  #svc .ck svg { width: 17px; height: 17px; fill: #fff; }
+  #svc .tx { font-family: C; font-weight: 900; font-size: 35px; line-height: 1; text-transform: uppercase; color: var(--navy); white-space: nowrap; }
   #svc .it:nth-child(even) .tx { color: var(--royal); }
   #svc .hi .tx { color: var(--azure) !important; }
-  #tests { left: 1146px; top: 372px; width: 300px; }
-  #tests .h { display: flex; align-items: center; gap: 12px; font: 600 19px/1.3 P; color: var(--ink); }
-  #tests .h i { width: 34px; height: 34px; border-radius: 50%; background: #1fb25a; display: grid; place-items: center; flex: none; }
+  #tests { left: 1100px; top: 320px; width: 280px; }
+  #tests .h { display: flex; align-items: center; gap: 12px; font: 600 16.5px/1.3 P; color: var(--ink); }
+  #tests .h i { width: 30px; height: 30px; border-radius: 50%; background: #1fb25a; display: grid; place-items: center; flex: none; }
   #tests .h i svg { width: 19px; height: 19px; fill: #fff; }
-  #book { left: 1146px; top: 466px; width: 300px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; white-space: nowrap; text-align: center;
-    background: linear-gradient(90deg, #1b86d6, #0a4f9e); color: #fff; font: 700 17px/1 P; letter-spacing: 1px; box-shadow: 0 12px 26px rgba(10,79,158,.32); }
+  #book { left: 1100px; top: 398px; width: 276px; height: 58px; border-radius: 29px; display: flex; align-items: center; justify-content: center; white-space: nowrap; text-align: center;
+    background: linear-gradient(90deg, #1b86d6, #0a4f9e); color: #fff; font: 700 14.5px/1 P; letter-spacing: .8px; box-shadow: 0 12px 26px rgba(10,79,158,.32); }
 </style></head>
 <body><div id="c">
   <svg id="wheel" class="abs" width="1640" height="720"></svg>
@@ -56,9 +56,10 @@
   <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
   <div id="study" class="abs"><div class="a">Study<svg viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M12 5l7 7-7 7" fill="none" stroke="#1b86d6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="b">Abroad</div></div>
   <div id="contact" class="abs">
-    <div class="r"><span class="ic p"></span><span class="ic wa w"></span>0370 0035896 &nbsp;<span class="ic p"></span><span class="ic wa w"></span>0312 4222204</div>
+    <div class="r"><span class="ic p"></span><span class="ic wa w"></span>0370 0035896</div>
+    <div class="r"><span class="ic p"></span><span class="ic wa w"></span>0312 4222204</div>
     <div class="rule"></div>
-    <div class="r2"><span class="ic pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore</div>
+    <div class="r2"><span class="ic pin"></span><span>Iqbal, 8 Allama, Raza Block<br>Town, Lahore</span></div>
   </div>
   <div id="svc" class="abs">
     <div class="eb">WE OFFER</div>
@@ -80,7 +81,7 @@ document.querySelectorAll('.ic.p').forEach(e => e.innerHTML = PH); document.quer
 document.querySelectorAll('.ic.wa').forEach(e => e.innerHTML = WA); document.querySelectorAll('#svc .ck, #tests .h i').forEach(e => e.innerHTML = CK);
 
 // destination wheel — order from bottom-left, over the top, to the right (as in the reference)
-const CX = 826, CY = 372, R0 = 122, R1 = 246, A0 = -6, A1 = 186, GAP = 1.2;
+const CX = 827, CY = 318, R0 = 108, R1 = 216, A0 = -6, A1 = 186, GAP = 1.2;
 const D = [['Australia', 'au', '#0a3a7a', '#1559a8'], ['UK', 'gb', '#0b1f45', '#1d3d7a'], ['USA', 'us', '#0a4f9e', '#2470c2'],
            ['Canada', 'ca', '#1b86d6', '#45a6ee'], ['Europe', 'eu', '#1d4ed8', '#3b74f0'], ['Malaysia', 'my', '#0e6aa8', '#2b94d6']];
 const pt = (a, r) => [CX + r * Math.cos(a * Math.PI / 180), CY - r * Math.sin(a * Math.PI / 180)];
@@ -101,7 +102,7 @@ D.forEach((d, i) => {
 D.forEach((d, i) => {
   const am = A1 - (i + .5) * step, [tx, ty] = pt(am, (R0 + R1) / 2 + 2), [fx, fy] = pt(am - step * .36, R1 + 4);
   const rot = am > 90 ? 180 - am : -am;
-  g += `<text x="${tx}" y="${ty}" transform="rotate(${rot} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" font-family="P" font-weight="600" font-size="${d[0].length > 7 ? 21 : 24}" fill="#fff">${d[0]}</text>`;
+  g += `<text x="${tx}" y="${ty}" transform="rotate(${rot} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" font-family="P" font-weight="600" font-size="${d[0].length > 7 ? 19 : 22}" fill="#fff">${d[0]}</text>`;
   g += `<circle cx="${fx}" cy="${fy}" r="28" fill="#fff" filter="url(#sh)"/><clipPath id="f${i}"><circle cx="${fx}" cy="${fy}" r="23"/></clipPath>
         <image href="assets/flag_${d[1]}.svg" x="${fx - 31}" y="${fy - 23}" width="62" height="46" preserveAspectRatio="xMidYMid slice" clip-path="url(#f${i})"/>`;
 });
