@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OrbisNexa "Visa interview: the key questions" reel (1080x1920), same family as the Australia / courses reels:
+     navy backdrop, logo top-left, contact strip on screen throughout, question cards with answer pills,
+     logo-centre ending. Content adapted from the supplied carousel (no third-party branding, no invented results). -->
+<style>
+  @font-face { font-family: C; font-weight: 800; src: url(assets/barlow-condensed-latin-800-normal.woff2); }
+  @font-face { font-family: C; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
+  @font-face { font-family: P; font-weight: 400; src: url(assets/poppins-latin-400-normal.woff2); }
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  :root { --navy: #0b1a33; --royal: #0a4f9e; --azure: #1b86d6; --sky: #6cc4ff; --ink: #22304a; --mute: rgba(214,232,255,.8); --red: #ff6b6b; }
+  html, body { margin: 0; background: #0a1430; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: P, sans-serif; color: #fff;
+    background: radial-gradient(1200px 1500px at 50% 38%, #143a78 0%, #0d2756 50%, #0a1a3c 100%); }
+  .abs { position: absolute; } .full { position: absolute; inset: 0; }
+  #grid { background-image: linear-gradient(rgba(255,255,255,.04) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,.04) 1.5px, transparent 1.5px); background-size: 90px 90px; }
+  #glow { left: 90px; top: 520px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(27,134,214,.28), rgba(27,134,214,0) 65%); }
+  #logo { left: 60px; top: 52px; width: 196px; z-index: 30; filter: drop-shadow(0 0 12px rgba(255,255,255,.55)) drop-shadow(0 0 3px rgba(255,255,255,.8)); }
+  .scn { position: absolute; inset: 0; visibility: hidden; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+  .w > span { display: inline-block; }
+  .sky { color: var(--sky); }
+  /* hook */
+  .big { font: 900 132px/.98 C; text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+  .mid { font: 700 58px/1.25 P; text-align: center; }
+  .pill { display: inline-block; padding: 6px 30px 10px; border-radius: 16px; background: linear-gradient(90deg, #1b86d6, #0a4f9e); box-shadow: 0 16px 34px rgba(0,0,0,.35); }
+  .c { left: 0; width: 1080px; box-sizing: border-box; padding: 0 80px; }
+  /* question scenes */
+  .tab { height: 132px; border-radius: 66px; background: linear-gradient(90deg, #2b95ec, #0a4f9e); }
+  .tab.l { left: -66px; width: 132px; } .tab.r { right: -66px; width: 300px; }
+  .qn { left: 100px; font: 900 128px/1 C; text-transform: uppercase; letter-spacing: 1px; color: var(--sky); }
+  .qn b { color: #fff; }
+  .qt { left: 100px; width: 880px; font: 700 66px/1.14 P; }
+  .qs { left: 100px; width: 880px; font: 500 40px/1.35 P; color: var(--mute); }
+  .ql { left: 100px; font: 800 52px/1 C; text-transform: uppercase; letter-spacing: 2px; color: var(--sky); }
+  .row { left: 100px; width: 880px; min-height: 104px; border-radius: 52px; box-sizing: border-box; padding: 18px 36px 18px 22px; display: flex; align-items: center; gap: 22px;
+    background: linear-gradient(90deg, rgba(27,134,214,.95), rgba(10,79,158,.95)); box-shadow: 0 14px 30px rgba(0,0,0,.3); font: 600 38px/1.2 P; opacity: 0; }
+  .row i { width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+  .row i svg { width: 38px; height: 38px; fill: var(--azure); }
+  .row.x { background: linear-gradient(90deg, rgba(255,255,255,.12), rgba(255,255,255,.06)); border: 2px solid rgba(255,107,107,.55); box-shadow: none; }
+  .row.x i { background: var(--red); } .row.x i svg { fill: #fff; }
+  .note { left: 100px; width: 880px; display: flex; gap: 18px; align-items: flex-start; font: 600 40px/1.35 P; }
+  .note i { width: 56px; height: 56px; border-radius: 16px; background: rgba(108,196,255,.18); border: 2px solid rgba(108,196,255,.6); display: grid; place-items: center; flex: none; margin-top: 2px; }
+  .note i svg { width: 32px; height: 32px; fill: var(--sky); }
+  /* what really matters */
+  .wm { left: 100px; width: 880px; font: 600 50px/1.32 P; }
+  .wm em { font-style: normal; color: var(--sky); }
+  /* contact strip (on screen throughout) */
+  #strip { left: 40px; top: 1752px; width: 1000px; height: 124px; border-radius: 26px; z-index: 30; box-sizing: border-box;
+    background: rgba(7,16,42,.88); border: 2px solid rgba(108,196,255,.45); box-shadow: 0 16px 40px rgba(0,0,0,.4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  #strip .r1 { display: flex; align-items: center; gap: 20px; font-size: 36px; font-weight: 600; letter-spacing: .5px; white-space: nowrap; }
+  #strip .r2 { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 500; color: rgba(225,236,255,.85); white-space: nowrap; }
+  #strip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sky); }
+  .si { width: 42px; height: 42px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
+  .si svg { width: 22px; height: 22px; fill: #fff; } .si.sm { width: 32px; height: 32px; } .si.sm svg { width: 18px; height: 18px; }
+  /* brand wipe + ending */
+  .wipe { position: absolute; top: -200px; height: 2320px; width: 1500px; left: 0; transform: translateX(1300px) skewX(-12deg); }
+  #wA { background: linear-gradient(90deg, #1b86d6, #6cc4ff); z-index: 40; } #wB { background: linear-gradient(90deg, #0a4f9e, #0c2347); z-index: 41; }
+  #white { background: radial-gradient(1100px 1300px at 50% 40%, #ffffff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); z-index: 50; }
+  #elogo { left: 260px; top: 470px; width: 560px; z-index: 51; opacity: 0; }
+  #ecap { left: 0; width: 1080px; top: 1050px; text-align: center; font: 600 34px/1 P; letter-spacing: 8px; color: var(--azure); text-indent: 8px; z-index: 51; opacity: 0; }
+  #enums { left: 540px; top: 1120px; transform: translateX(-50%); width: max-content; display: flex; flex-direction: column; gap: 24px; z-index: 51; }
+  .num { display: flex; align-items: center; gap: 16px; opacity: 0; }
+  .num b { font-size: 64px; font-weight: 700; color: var(--navy); line-height: 1; margin-left: 6px; }
+  .ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; flex: none; background: linear-gradient(145deg, #2a7bff, #0b4fb3); }
+  .ic svg { width: 32px; height: 32px; fill: #fff; } .ic.wa { background: linear-gradient(145deg, #2fd66b, #15a84a); }
+  #eaddr { left: 0; width: 1080px; top: 1360px; display: flex; justify-content: center; align-items: center; gap: 16px; z-index: 51; opacity: 0; }
+  #eaddr span { font-size: 34px; font-weight: 500; color: var(--ink); }
+</style></head>
+<body><div id="stage">
+  <div id="grid" class="full"></div>
+  <div id="glow" class="abs"></div>
+  <div id="scenes"></div>
+  <div id="strip" class="abs">
+    <div class="r1"><span class="si ph"></span>+92 370 0035896<span class="dot"></span><span class="si ph"></span>+92 312 4222204</div>
+    <div class="r2"><span class="si sm pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
+  </div>
+  <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
+  <div id="wA" class="wipe"></div><div id="wB" class="wipe"></div>
+  <div id="white" class="full"></div>
+  <img id="elogo" class="abs" src="assets/logo.png" alt="">
+  <div id="ecap" class="abs">CALL / WHATSAPP</div>
+  <div id="enums" class="abs">
+    <div class="num"><span class="ic ph"></span><span class="ic wa"></span><b>+92 370 0035896</b></div>
+    <div class="num"><span class="ic ph"></span><span class="ic wa"></span><b>+92 312 4222204</b></div>
+  </div>
+  <div id="eaddr" class="abs"><span class="ic pin"></span><span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</span></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="story.js"></script>
+</body></html>
