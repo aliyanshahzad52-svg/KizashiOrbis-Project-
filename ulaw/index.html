@@ -1,72 +1,70 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- OrbisNexa x The University of Law — Onshore Feb 2027 intake. Poster + animation (1080 x 1350).
-     The final frame is the poster; the timeline builds it piece by piece, then closes on the OrbisNexa contact card.
-     All programme, fee, deposit and deadline details copied from the supplied poster. -->
+<!-- OrbisNexa x The University of Law — layout rebuilt to follow the supplied poster 1:1 (1080 x 1350):
+     header logos, headline + sub line, three icon features, campus building across the middle, two students on the right,
+     the stepped programme panel (Business left, Science bottom-right), fees box + deadline box, OrbisNexa contacts.
+     Photo slots: assets/building.jpg (campus photo) and assets/students.png (cut-out of two students, transparent PNG). -->
 <style>
-  @font-face { font-family: C; font-weight: 800; src: url(assets/barlow-condensed-latin-800-normal.woff2); }
   @font-face { font-family: C; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
   @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
   @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
   @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
-  :root { --navy: #0b1a33; --royal: #0a4f9e; --azure: #1b86d6; --sky: #6cc4ff; --gold: #f2c14e; --ink: #13284d; --mute: rgba(214,232,255,.8); }
+  :root { --navy: #0b1a33; --royal: #0a4f9e; --azure: #1b86d6; --sky: #6cc4ff; --gold: #f2c14e; --ink: #13284d; }
   html, body { margin: 0; background: #0a1430; }
   #p { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: P, sans-serif; color: #fff;
-    background: radial-gradient(900px 800px at 50% 18%, #1a4a92 0%, #0e2c62 45%, #0a1a3c 100%); }
+    background: radial-gradient(900px 700px at 50% 30%, #1d4f98 0%, #0f2d64 50%, #0a1a3c 100%); }
   .abs { position: absolute; }
-  #grid { inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 54px 54px; }
-  #sky { left: 0; top: 0; }
+  #clouds { inset: 0; background: radial-gradient(500px 160px at 20% 32%, rgba(255,255,255,.08), transparent 70%), radial-gradient(600px 180px at 80% 36%, rgba(255,255,255,.07), transparent 70%); }
   /* header */
-  #logo { left: 288px; top: 40px; width: 186px; filter: drop-shadow(0 0 10px rgba(255,255,255,.6)) drop-shadow(0 0 2px rgba(255,255,255,.9)); }
-  #x { left: 512px; top: 58px; width: 2px; height: 138px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0)); }
-  #uol { left: 548px; top: 84px; font: 700 30px/1.05 P; letter-spacing: .3px; }
-  #uol b { display: block; font: 900 74px/.9 C; letter-spacing: 1px; }
-  #pp { left: 543px; top: 172px; font: 600 14px/1 P; letter-spacing: 3px; color: var(--sky); }
+  #logo { left: 300px; top: 30px; width: 200px; filter: drop-shadow(0 0 10px rgba(255,255,255,.6)) drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+  #x { left: 545px; top: 44px; width: 3px; height: 124px; background: #fff; border-radius: 2px; }
+  #uol { left: 578px; top: 52px; font: 700 31px/1.02 P; }
+  #uol b { display: block; font: 900 78px/.9 C; letter-spacing: 1px; }
   /* headline */
-  #h1 { left: 0; width: 1080px; top: 228px; text-align: center; font: 900 94px/1 C; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+  #h1 { left: 0; width: 1080px; top: 226px; text-align: center; font: 900 88px/1 C; letter-spacing: 1px; white-space: nowrap; text-transform: uppercase; }
   #h1 .a { color: var(--sky); }
-  #h2 { left: 0; width: 1080px; top: 336px; text-align: center; font: 600 34px/1.2 P; }
-  /* features */
-  #feat { left: 60px; top: 398px; width: 960px; display: flex; justify-content: space-between; }
-  .f { width: 306px; height: 128px; border-radius: 22px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center; gap: 16px;
-    background: rgba(255,255,255,.08); border: 1.5px solid rgba(108,196,255,.4); }
-  .f i { width: 62px; height: 62px; border-radius: 18px; background: linear-gradient(145deg, #2b95ec, #0a4f9e); display: grid; place-items: center; flex: none; }
-  .f i svg { width: 36px; height: 36px; fill: #fff; }
-  .f span { font: 700 20px/1.3 P; white-space: nowrap; }
-  .f span em { font-style: normal; color: var(--gold); }
-  /* programme panels */
-  .panel { border-radius: 26px; box-sizing: border-box; box-shadow: 0 24px 50px rgba(0,0,0,.35); }
-  #bus { left: 40px; top: 556px; width: 560px; height: 576px; padding: 26px 30px; background: linear-gradient(160deg, #1b86d6 0%, #0a4f9e 60%, #0a3a7a 100%); }
-  #sci { left: 616px; top: 556px; width: 424px; height: 262px; padding: 26px 28px; background: linear-gradient(160deg, #ffffff 0%, #e8f1fc 100%); color: var(--ink); }
-  .pt { font: 900 42px/1 C; letter-spacing: 1.5px; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
-  .pt small { font: 600 15px/1 P; letter-spacing: 2px; opacity: .8; }
-  #sci .pt { color: var(--royal); }
-  ul { list-style: none; margin: 14px 0 0; padding: 0; }
-  li { position: relative; padding-left: 22px; font: 600 21.5px/1.62 P; white-space: nowrap; }
-  li::before { content: ''; position: absolute; left: 2px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--sky); }
-  #sci li { font-size: 21px; line-height: 1.6; } #sci li::before { background: var(--azure); }
-  /* illustration card */
-  #ill { left: 616px; top: 834px; width: 424px; height: 298px; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #123d7c, #0c2a5a); border: 1.5px solid rgba(108,196,255,.35); }
-  /* fees */
-  #fees { left: 40px; top: 1148px; width: 716px; height: 136px; padding: 14px 18px 0; background: #fff; color: var(--ink); text-align: center; }
-  #fees .t { font: 900 34px/1 C; letter-spacing: 2px; color: var(--royal); text-transform: uppercase; }
-  #fees .row { display: flex; justify-content: space-between; margin-top: 10px; }
-  #fees .c { flex: 1; } #fees .c + .c { border-left: 1.5px solid #dbe6f4; }
-  #fees .c small { display: block; font: 600 16px/1.2 P; color: #50607e; }
-  #fees .c b { display: block; font: 900 46px/1.1 C; color: var(--navy); letter-spacing: .5px; }
-  #dl { left: 772px; top: 1148px; width: 268px; height: 136px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: linear-gradient(145deg, #f2c14e, #e09a1e); color: var(--navy); text-align: center; }
-  #dl small { font: 700 17px/1.2 P; } #dl b { font: 900 40px/1 C; letter-spacing: .5px; margin-top: 4px; } #dl b + b { font-size: 34px; margin-top: 0; }
-  /* contact line */
-  #ct { left: 0; width: 1080px; top: 1300px; display: flex; justify-content: center; align-items: center; gap: 16px; font: 600 22px/1 P; white-space: nowrap; }
-  #ct .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
-  .ic { width: 32px; height: 32px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
-  .ic svg { width: 17px; height: 17px; fill: #fff; } .ic.wa { background: #25d366; }
-  #ct .ad { font-size: 18px; font-weight: 500; color: var(--mute); }
-  /* ending card */
-  #white { inset: 0; background: radial-gradient(900px 900px at 50% 40%, #fff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); z-index: 50; }
+  #h2 { left: 0; width: 1080px; top: 316px; text-align: center; font: 700 33px/1.2 P; }
+  /* icon features (as in the reference: icons with captions, no boxes) */
+  .f { top: 412px; width: 240px; text-align: center; font: 600 19px/1.22 P; }
+  .f i { display: block; width: 70px; height: 70px; margin: 0 auto 12px; }
+  .f i svg { width: 70px; height: 70px; fill: #fff; }
+  .f em { font-style: normal; color: var(--gold); }
+  /* campus building + students */
+  #bslot { left: 110px; top: 540px; width: 930px; height: 450px; }
+  #bwrap { left: 70px; top: 520px; width: 1000px; height: 470px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 100%); }
+  #building { position: absolute; left: -40px; top: -265px; width: 1240px; height: auto; }
+  #shade { left: 70px; top: 520px; width: 1000px; height: 470px; background: linear-gradient(180deg, rgba(15,45,100,.55) 0%, rgba(15,45,100,.15) 45%, rgba(10,26,60,.35) 100%); }
+  #sslot { left: 540px; top: 590px; width: 430px; height: 395px; }
+  #students { left: 500px; top: 556px; width: 500px; height: 438px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 16px 20px rgba(0,0,0,.35)); }
+  .slot { border: 3px dashed rgba(108,196,255,.6); border-radius: 18px; display: grid; place-items: center; text-align: center;
+    font: 700 22px/1.35 P; color: rgba(160,210,255,.9); background: rgba(255,255,255,.04); }
+  /* stepped programme panel */
+  #panel { left: 0; top: 0; }
+  #bus { left: 62px; top: 728px; }
+  #sci { left: 612px; top: 1000px; }
+  #sci li { font-size: 18.5px; }
+  .pt { font: 900 38px/1 C; letter-spacing: 1px; text-transform: uppercase; }
+  ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  li { position: relative; padding-left: 18px; font: 600 19.5px/1.52 P; white-space: nowrap; }
+  li::before { content: ''; position: absolute; left: 2px; top: 12px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+  /* fees + deadline */
+  #fees { left: 33px; top: 1180px; width: 756px; height: 116px; border-radius: 22px; background: #fff; color: var(--ink); text-align: center; box-sizing: border-box; padding-top: 10px; }
+  #fees .t { font: 900 34px/1 C; letter-spacing: 1.5px; color: var(--royal); text-transform: uppercase; }
+  #fees .row { display: flex; margin-top: 6px; }
+  #fees .c { flex: 1; } #fees .c small { display: block; font: 600 16px/1.2 P; color: #42526f; }
+  #fees .c b { display: block; font: 900 44px/1.08 C; color: var(--navy); }
+  #dl { left: 805px; top: 1180px; width: 242px; height: 116px; border-radius: 22px; background: linear-gradient(145deg, #1b86d6, #0a4f9e); text-align: center;
+    display: flex; flex-direction: column; justify-content: center; }
+  #dl small { font: 600 16px/1.2 P; } #dl b { font: 900 36px/1.02 C; }
+  #ct { left: 0; width: 1080px; top: 1310px; display: flex; justify-content: center; align-items: center; gap: 12px; font: 600 20px/1 P; white-space: nowrap; }
+  #ct .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); margin: 0 4px; }
+  .ic { width: 28px; height: 28px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
+  .ic svg { width: 15px; height: 15px; fill: #fff; } .ic.wa { background: #25d366; }
+  #ct .ad { font-size: 17px; font-weight: 500; color: rgba(214,232,255,.85); }
+  /* ending card (same as the other OrbisNexa videos) */
+  #white { left: 0; top: 0; width: 1080px; height: 1350px; background: radial-gradient(900px 900px at 50% 40%, #fff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); z-index: 50; }
   #elogo { left: 290px; top: 250px; width: 500px; z-index: 51; opacity: 0; }
-  #etag { left: 0; width: 1080px; top: 712px; text-align: center; font: 900 52px/1 C; letter-spacing: 3px; color: var(--royal); z-index: 51; opacity: 0; text-transform: uppercase; }
   #enums { left: 540px; top: 760px; transform: translateX(-50%); width: max-content; display: flex; flex-direction: column; gap: 20px; z-index: 51; }
   .num { display: flex; align-items: center; gap: 14px; opacity: 0; }
   .num b { font: 700 56px/1 P; color: var(--navy); margin-left: 6px; }
@@ -75,32 +73,35 @@
   #eaddr .ic { width: 48px; height: 48px; } #eaddr .ic svg { width: 26px; height: 26px; }
 </style></head>
 <body><div id="p">
-  <div id="grid" class="abs"></div>
-  <svg id="sky" class="abs" width="1080" height="1350"></svg>
+  <div id="clouds" class="abs"></div>
+  <div id="bslot" class="abs slot">CAMPUS BUILDING PHOTO</div>
+  <div id="bwrap" class="abs"><img id="building" src="assets/building.jpg" onerror="this.remove()"></div>
+  <div id="shade" class="abs"></div>
+  <div id="sslot" class="abs slot">TWO STUDENTS<br>(photo cut-out)</div>
+  <img id="students" class="abs" src="assets/students.png" onerror="this.remove()">
+  <svg id="panel" class="abs" width="1080" height="1350">
+    <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b86d6"/><stop offset="1" stop-color="#0a4f9e"/></linearGradient></defs>
+    <path d="M55 710 H398 Q420 710 420 732 V958 Q420 984 446 984 H1026 Q1048 984 1048 1006 V1143 Q1048 1165 1026 1165 H55 Q33 1165 33 1143 V732 Q33 710 55 710 Z" fill="url(#pg)"/>
+  </svg>
   <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
   <div id="x" class="abs"></div>
-  <div id="uol" class="abs">The University of<b>LAW</b></div>
-  <div id="h1" class="abs"><span class="a">Onshore</span> Feb 2027 Intake</div>
+  <div id="uol" class="abs">The<br>University of<b>LAW</b></div>
+  <div id="h1" class="abs"><span class="a">Onshore Feb</span> 27 Intake</div>
   <div id="h2" class="abs">Your Path to a Global Legal Education in the UK</div>
-  <div id="feat" class="abs">
-    <div class="f"><i data-i="chat"></i><span>No<br>Interview</span></div>
-    <div class="f"><i data-i="cap"></i><span>Last UK Education<br>Must be Complete</span></div>
-    <div class="f"><i data-i="coins"></i><span>Just <em>£2,000</em><br>Initial Deposit</span></div>
-  </div>
-  <div id="bus" class="abs panel"><div class="pt">Business <small>13 PROGRAMMES</small></div><ul>
+  <div class="abs f" style="left:195px"><i data-i="chat"></i>No Interview</div>
+  <div class="abs f" style="left:420px"><i data-i="cap"></i>Last UK Education<br>Must be Complete</div>
+  <div class="abs f" style="left:645px"><i data-i="coins"></i>Just <em>£2,000</em><br>Initial Deposit</div>
+  <div id="bus" class="abs"><div class="pt">Business</div><ul>
     <li>MBA</li><li>MBA with Artificial Intelligence</li><li>MBA with Fintech and Digital Finance</li><li>MBA with Healthcare Management</li>
     <li>MSc AI in Business and Innovation</li><li>MSc Applied Project Management</li><li>MSc Business Analytics and AI</li>
     <li>MSc Cyber Security Management</li><li>MSc Finance and FinTech</li><li>MSc Healthcare Management</li>
-    <li>MSc International Business Management</li><li>MSc International HR and Leadership</li><li>MSc Marketing and AI Technologies</li></ul></div>
-  <div id="sci" class="abs panel"><div class="pt">Science <small>4 PROGRAMMES</small></div><ul>
-    <li>MSc Data Science &amp; AI</li><li>MSc Computing</li><li>MSc Computing and AI</li><li>MSc Digital Cybercrime</li></ul></div>
-  <div id="ill" class="abs panel"><svg width="424" height="298" viewBox="0 0 424 260" preserveAspectRatio="xMidYMid slice" id="campus"></svg></div>
-  <div id="fees" class="abs panel"><div class="t">Programme Fees</div><div class="row">
-    <div class="c"><small>1-Year Programme</small><b data-v="10000">£10,000</b></div>
-    <div class="c"><small>1-Year Programme</small><b data-v="11000">£11,000</b></div>
-    <div class="c"><small>MBA (1 Year)</small><b data-v="11500">£11,500</b></div>
-    <div class="c"><small>MBA (2 Year)</small><b data-v="13000">£13,000</b></div></div></div>
-  <div id="dl" class="abs panel"><small>Application Deadline</small><b>15th</b><b>January 2027</b></div>
+    <li>MSc International Business Management</li><li>MSc International Human Resource and Leadership</li><li>MSc Marketing and AI Technologies</li></ul></div>
+  <div id="sci" class="abs"><div class="pt">Science</div><ul>
+    <li>MSc Data Science &amp; AI</li><li>MSc Computing</li><li>MSc Computing and Artificial Intelligence</li><li>MSc Digital Cybercrime</li></ul></div>
+  <div id="fees" class="abs"><div class="t">Programme Fees</div><div class="row">
+    <div class="c"><small>1-Year Programme</small><b data-v="10000">£10,000</b></div><div class="c"><small>1-Year Programme</small><b data-v="11000">£11,000</b></div>
+    <div class="c"><small>MBA (1 Year)</small><b data-v="11500">£11,500</b></div><div class="c"><small>MBA (2 Year)</small><b data-v="13000">£13,000</b></div></div></div>
+  <div id="dl" class="abs"><small>Application Deadline</small><b>15th</b><b>January 2027</b></div>
   <div id="ct" class="abs"><span class="ic p"></span><span class="ic wa"></span>0370 0035896<span class="dot"></span><span class="ic p"></span><span class="ic wa"></span>0312 4222204<span class="dot"></span><span class="ad">Iqbal, 8 Allama, Raza Block Town, Lahore</span></div>
   <div id="white" class="abs"></div>
   <img id="elogo" class="abs" src="assets/logo.png" alt="">
@@ -111,5 +112,73 @@
   <div id="eaddr" class="abs"><span class="ic pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
 </div>
 <script src="assets/gsap.min.js"></script>
-<script src="story.js"></script>
+<script>
+const I = {
+  chat: 'M4 3h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm15 5h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2v-1h5a3 3 0 0 0 3-3z',
+  cap: 'M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.6v3.9L12 20l6.8-3.5v-3.9L12 16.3l-6.8-3.7z',
+  coins: 'M12 3c-4.4 0-8 1.3-8 3v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6c0-1.7-3.6-3-8-3zm6 15c0 .1-2.1 1-6 1s-6-.9-6-1v-2.3c1.5.8 3.6 1.3 6 1.3s4.5-.5 6-1.3zm0-5c0 .1-2.1 1-6 1s-6-.9-6-1v-2.3c1.5.8 3.6 1.3 6 1.3s4.5-.5 6-1.3zm-6-3c-3.9 0-6-.9-6-1s2.1-1 6-1 6 .9 6 1-2.1 1-6 1z',
+  phone: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
+  wa: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z',
+};
+const svg = k => `<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
+document.querySelectorAll('[data-i]').forEach(e => e.innerHTML = svg(e.dataset.i));
+document.querySelectorAll('.ic.p').forEach(e => e.innerHTML = svg('phone'));
+I.pin = 'M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'; document.querySelectorAll('.ic.pin').forEach(e => e.innerHTML = svg('pin')); document.querySelectorAll('.ic.wa').forEach(e => e.innerHTML = svg('wa'));
+// ---------------------------------------------------------------- animation (builds the poster, holds, then the OrbisNexa ending)
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+window.SFX = []; const S = (k, t, g = 1) => window.SFX.push([k, +t.toFixed(3), g]);
+const POSTER = 20.5, END = 22.6, DUR = END + 6.6;
+window.DUR = DUR;
+const tl = gsap.timeline({ paused: true });
+tl.set({}, {}, DUR);
+tl.fromTo('#clouds', { x: -40 }, { x: 40, duration: DUR, ease: 'none' }, 0);
+// header
+tl.fromTo('#logo', { opacity: 0, rotationY: -80, transformPerspective: 800 }, { opacity: 1, rotationY: 0, duration: .9, ease: 'power3.out' }, .2); S('whoosh', .2, .35); S('impact_soft', .7, .45);
+tl.fromTo('#x', { scaleY: 0 }, { scaleY: 1, duration: .5, ease: 'power3.out' }, .8);
+tl.fromTo('#uol', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .6, ease: 'power3.out' }, 1.0); S('swoosh_up', 1.0, .3);
+// headline
+tl.fromTo('#h1 .a', { scale: 2.2, opacity: 0, filter: 'blur(14px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: .5, ease: 'expo.out' }, 1.7);
+S('punch', 1.75, .5); S('sub_drop', 1.75, .35);
+tl.fromTo('#h1', { clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0% 0 0%)', duration: .7, ease: 'power3.out' }, 2.1); S('swoosh_up', 2.1, .3);
+tl.fromTo('#h2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .6, ease: 'power2.out' }, 2.8); S('chime', 2.9, .25);
+// features
+$$('.f').forEach((f, i) => { const t = 3.5 + i * .3;
+  tl.fromTo(f, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, t);
+  tl.fromTo(f.querySelector('i'), { scale: .2, rotation: -40 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(2.4)' }, t + .05); S('pop', t + .1, .4); });
+tl.to('.f em', { color: '#ffffff', textShadow: '0 0 18px rgba(242,193,78,.9)', duration: .3, yoyo: true, repeat: 1 }, 4.7); S('coin', 4.7, .3);
+// campus building rises in, slow push; students step in
+tl.fromTo('#bwrap', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }, 5.2); S('whoosh', 5.2, .3);
+tl.fromTo('#building', { scale: 1.12, transformOrigin: '40% 60%' }, { scale: 1, duration: POSTER - 5.2, ease: 'none' }, 5.2);
+tl.fromTo('#students', { opacity: 0, x: 120, scale: .92 }, { opacity: 1, x: 0, scale: 1, duration: .8, ease: 'power3.out' }, 5.9); S('impact_soft', 6.2, .35);
+tl.to('#students', { y: -6, duration: 2.5, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 6.8);
+// programme panel + lists
+tl.fromTo('#panel', { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: .8, ease: 'power3.out' }, 6.9); S('whoosh', 6.9, .35);
+tl.fromTo('#bus .pt', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .4 }, 7.3);
+$$('#bus li').forEach((l, i) => { const t = 7.5 + i * .19; tl.fromTo(l, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: .35, ease: 'power2.out' }, t); S('tick', t, .15); });
+tl.fromTo('#sci .pt', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .4 }, 10.1); S('swoosh_up', 10.1, .25);
+$$('#sci li').forEach((l, i) => { const t = 10.4 + i * .24; tl.fromTo(l, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: .35, ease: 'power2.out' }, t); S('tick', t, .15); });
+// fees + deadline + contacts
+tl.fromTo('#fees', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, 12.0); S('whoosh', 12.0, .3);
+$$('#fees b').forEach((b, i) => { const v = +b.dataset.v, o = { v: 0 }, t = 12.5 + i * .35;
+  tl.to(o, { v, duration: 1.0, ease: 'power2.out', onUpdate: () => { b.textContent = '£' + (Math.round(o.v / 50) * 50).toLocaleString('en-GB'); } }, t);
+  for (let j = 1; j <= 5; j++) S('coin', t + j * .15, .12); S('chaching', t + 1.0, .2); });
+tl.fromTo('#dl', { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: .45, ease: 'power4.in' }, 14.6); S('stamp', 15.05, .5);
+tl.to('#dl', { scale: 1.05, duration: .4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 15.5);
+tl.fromTo('#ct', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .5, ease: 'power2.out' }, 15.9); S('click', 15.95, .25);
+tl.fromTo('#h1 .a', { textShadow: '0 0 0 rgba(108,196,255,0)' }, { textShadow: '0 0 30px rgba(108,196,255,.9)', duration: .6, yoyo: true, repeat: 1 }, 17.6); S('shimmer', 17.6, .25);
+// ENDING — white card, logo comes down from the top with a full turn into the centre, contacts underneath
+S('reverse_swell', END - 1.15, .25);
+tl.to('#white', { y: 0, duration: .6, ease: 'power3.inOut' }, END); S('whoosh', END, .35);
+tl.fromTo('#elogo', { opacity: 1, y: -1000, rotation: -360, scale: .55 }, { y: 0, rotation: 0, scale: 1, duration: 1.4, ease: 'power3.out' }, END + .3); S('swoosh_up', END + .3, .4);
+S('impact_soft', END + 1.25, .6); S('sub_drop', END + 1.25, .3); S('shimmer', END + 1.3, .3);
+$$('.num').forEach((el, i) => { const t = END + 1.9 + i * .3;
+  tl.fromTo(el, { opacity: 0, y: 30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, ease: 'power3.out' }, t);
+  tl.fromTo(el.querySelectorAll('.ic'), { scale: .3 }, { scale: 1, duration: .45, stagger: .07, ease: 'back.out(2.2)' }, t); S('pop', t + .05, .35); });
+tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, END + 2.6);
+tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, END + 2.6); S('pop', END + 2.65, .35);
+tl.to('#elogo', { y: -10, duration: 4, ease: 'sine.inOut' }, END + 1.8);
+window.renderAt = t => { tl.seek(t, false); return true; };
+window.ready = (async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  ['building', 'students'].forEach(id => { const im = document.getElementById(id); if (im && im.naturalWidth) document.getElementById(id[0] + 'slot').style.display = 'none'; }); return true; })();
+</script>
 </body></html>

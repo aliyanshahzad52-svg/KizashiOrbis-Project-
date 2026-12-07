@@ -31,10 +31,12 @@
   .f em { font-style: normal; color: var(--gold); }
   /* campus building + students */
   #bslot { left: 110px; top: 540px; width: 930px; height: 450px; }
-  #building { left: 110px; top: 540px; width: 930px; height: 450px; object-fit: cover; object-position: center;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%); }
+  #bwrap { left: 70px; top: 520px; width: 1000px; height: 470px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 100%); }
+  #building { position: absolute; left: -40px; top: -265px; width: 1240px; height: auto; }
+  #shade { left: 70px; top: 520px; width: 1000px; height: 470px; background: linear-gradient(180deg, rgba(15,45,100,.55) 0%, rgba(15,45,100,.15) 45%, rgba(10,26,60,.35) 100%); }
   #sslot { left: 540px; top: 590px; width: 430px; height: 395px; }
-  #students { left: 520px; top: 585px; width: 470px; height: 400px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 16px 20px rgba(0,0,0,.35)); }
+  #students { left: 500px; top: 556px; width: 500px; height: 438px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 16px 20px rgba(0,0,0,.35)); }
   .slot { border: 3px dashed rgba(108,196,255,.6); border-radius: 18px; display: grid; place-items: center; text-align: center;
     font: 700 22px/1.35 P; color: rgba(160,210,255,.9); background: rgba(255,255,255,.04); }
   /* stepped programme panel */
@@ -64,7 +66,8 @@
 <body><div id="p">
   <div id="clouds" class="abs"></div>
   <div id="bslot" class="abs slot">CAMPUS BUILDING PHOTO</div>
-  <img id="building" class="abs" src="assets/building.jpg" onerror="this.remove()">
+  <div id="bwrap" class="abs"><img id="building" src="assets/building.jpg" onerror="this.remove()"></div>
+  <div id="shade" class="abs"></div>
   <div id="sslot" class="abs slot">TWO STUDENTS<br>(photo cut-out)</div>
   <img id="students" class="abs" src="assets/students.png" onerror="this.remove()">
   <svg id="panel" class="abs" width="1080" height="1350">
