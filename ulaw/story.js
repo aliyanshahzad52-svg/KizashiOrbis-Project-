@@ -45,7 +45,6 @@ $$('#sky .arc').forEach((a, i) => tl.fromTo(a, { strokeDasharray: 1300, strokeDa
 tl.fromTo('#logo', { opacity: 0, rotationY: -80, transformPerspective: 800 }, { opacity: 1, rotationY: 0, duration: .9, ease: 'power3.out' }, .2); S('whoosh', .2, .35); S('impact_soft', .7, .45);
 tl.fromTo('#x', { scaleY: 0 }, { scaleY: 1, duration: .5, ease: 'power3.out' }, .8);
 tl.fromTo('#uol', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .6, ease: 'power3.out' }, 1.0); S('swoosh_up', 1.0, .3);
-tl.fromTo('#pp', { opacity: 0, letterSpacing: '10px' }, { opacity: 1, letterSpacing: '3px', duration: .6, ease: 'power3.out' }, 1.4);
 // 2. headline: ONSHORE punches in, then the rest; sub line
 tl.fromTo('#h1 .a', { scale: 2.2, opacity: 0, filter: 'blur(14px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: .5, ease: 'expo.out' }, 1.9);
 S('punch', 1.95, .5); S('sub_drop', 1.95, .35);
@@ -76,17 +75,18 @@ tl.fromTo('#ct', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .5, ease: 
 // 6. hold on the full poster with a gentle shine
 tl.fromTo('#h1 .a', { textShadow: '0 0 0 rgba(108,196,255,0)' }, { textShadow: '0 0 30px rgba(108,196,255,.9)', duration: .6, yoyo: true, repeat: 1 }, 18.4); S('shimmer', 18.4, .25);
 
-// ENDING — white card, logo drops in, deadline once, numbers and office
+// ENDING — same as the other OrbisNexa videos: white card, logo comes down from the top with a full turn into the centre, contacts underneath
 S('reverse_swell', END - 1.15, .25);
 tl.to('#white', { y: 0, duration: .6, ease: 'power3.inOut' }, END); S('whoosh', END, .35);
-tl.fromTo('#elogo', { opacity: 1, y: -900, rotation: -12, scale: .8 }, { y: 0, rotation: 0, scale: 1, duration: 1.1, ease: 'bounce.out' }, END + .3);
-S('impact_soft', END + .8, .5); S('sub_drop', END + .8, .3); S('shimmer', END + 1.05, .25);
-tl.fromTo('#etag', { opacity: 0, y: 20, letterSpacing: '10px' }, { opacity: 1, y: 0, letterSpacing: '3px', duration: .55, ease: 'power3.out' }, END + 1.5); S('chime', END + 1.55, .3);
-$$('.num').forEach((el, i) => { const t = END + 2.0 + i * .2;
+tl.set(['#grid', '#sky'], { visibility: 'hidden' }, END + .6);
+tl.fromTo('#elogo', { opacity: 1, y: -1000, rotation: -360, scale: .55 }, { y: 0, rotation: 0, scale: 1, duration: 1.4, ease: 'power3.out' }, END + .3); S('swoosh_up', END + .3, .4);
+S('impact_soft', END + 1.25, .6); S('sub_drop', END + 1.25, .3); S('shimmer', END + 1.3, .3);
+$$('.num').forEach((el, i) => { const t = END + 1.9 + i * .3;
   tl.fromTo(el, { opacity: 0, y: 30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, ease: 'power3.out' }, t);
   tl.fromTo($$('.ic', el), { scale: .3 }, { scale: 1, duration: .45, stagger: .07, ease: 'back.out(2.2)' }, t); S('pop', t + .05, .35); });
-tl.fromTo('#eaddr', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .45, ease: 'power3.out' }, END + 2.6); S('pop', END + 2.65, .3);
-tl.to('#elogo', { y: -10, duration: 3.5, ease: 'sine.inOut' }, END + 1.6);
+tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, END + 2.6);
+tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, END + 2.6); S('pop', END + 2.65, .35);
+tl.to('#elogo', { y: -10, duration: 4, ease: 'sine.inOut' }, END + 1.8);
 
 window.POSTER_T = POSTER;
 window.renderAt = t => { tl.seek(t, false); return true; };
