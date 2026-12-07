@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OrbisNexa x The University of Law — layout rebuilt to follow the supplied poster 1:1 (1080 x 1350):
+     header logos, headline + sub line, three icon features, campus building across the middle, two students on the right,
+     the stepped programme panel (Business left, Science bottom-right), fees box + deadline box, OrbisNexa contacts.
+     Photo slots: assets/building.jpg (campus photo) and assets/students.png (cut-out of two students, transparent PNG). -->
+<style>
+  @font-face { font-family: C; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  :root { --navy: #0b1a33; --royal: #0a4f9e; --azure: #1b86d6; --sky: #6cc4ff; --gold: #f2c14e; --ink: #13284d; }
+  html, body { margin: 0; background: #0a1430; }
+  #p { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: P, sans-serif; color: #fff;
+    background: radial-gradient(900px 700px at 50% 30%, #1d4f98 0%, #0f2d64 50%, #0a1a3c 100%); }
+  .abs { position: absolute; }
+  #clouds { inset: 0; background: radial-gradient(500px 160px at 20% 32%, rgba(255,255,255,.08), transparent 70%), radial-gradient(600px 180px at 80% 36%, rgba(255,255,255,.07), transparent 70%); }
+  /* header */
+  #logo { left: 300px; top: 30px; width: 200px; filter: drop-shadow(0 0 10px rgba(255,255,255,.6)) drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+  #x { left: 545px; top: 44px; width: 3px; height: 124px; background: #fff; border-radius: 2px; }
+  #uol { left: 578px; top: 52px; font: 700 31px/1.02 P; }
+  #uol b { display: block; font: 900 78px/.9 C; letter-spacing: 1px; }
+  /* headline */
+  #h1 { left: 0; width: 1080px; top: 226px; text-align: center; font: 900 88px/1 C; letter-spacing: 1px; white-space: nowrap; text-transform: uppercase; }
+  #h1 .a { color: var(--sky); }
+  #h2 { left: 0; width: 1080px; top: 316px; text-align: center; font: 700 33px/1.2 P; }
+  /* icon features (as in the reference: icons with captions, no boxes) */
+  .f { top: 412px; width: 240px; text-align: center; font: 600 19px/1.22 P; }
+  .f i { display: block; width: 70px; height: 70px; margin: 0 auto 12px; }
+  .f i svg { width: 70px; height: 70px; fill: #fff; }
+  .f em { font-style: normal; color: var(--gold); }
+  /* campus building + students */
+  #bslot { left: 110px; top: 540px; width: 930px; height: 450px; }
+  #building { left: 110px; top: 540px; width: 930px; height: 450px; object-fit: cover; object-position: center;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%); }
+  #sslot { left: 540px; top: 590px; width: 430px; height: 395px; }
+  #students { left: 520px; top: 585px; width: 470px; height: 400px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 16px 20px rgba(0,0,0,.35)); }
+  .slot { border: 3px dashed rgba(108,196,255,.6); border-radius: 18px; display: grid; place-items: center; text-align: center;
+    font: 700 22px/1.35 P; color: rgba(160,210,255,.9); background: rgba(255,255,255,.04); }
+  /* stepped programme panel */
+  #panel { left: 0; top: 0; }
+  #bus { left: 62px; top: 728px; }
+  #sci { left: 612px; top: 1000px; }
+  #sci li { font-size: 18.5px; }
+  .pt { font: 900 38px/1 C; letter-spacing: 1px; text-transform: uppercase; }
+  ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  li { position: relative; padding-left: 18px; font: 600 19.5px/1.52 P; white-space: nowrap; }
+  li::before { content: ''; position: absolute; left: 2px; top: 12px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+  /* fees + deadline */
+  #fees { left: 33px; top: 1180px; width: 756px; height: 116px; border-radius: 22px; background: #fff; color: var(--ink); text-align: center; box-sizing: border-box; padding-top: 10px; }
+  #fees .t { font: 900 34px/1 C; letter-spacing: 1.5px; color: var(--royal); text-transform: uppercase; }
+  #fees .row { display: flex; margin-top: 6px; }
+  #fees .c { flex: 1; } #fees .c small { display: block; font: 600 16px/1.2 P; color: #42526f; }
+  #fees .c b { display: block; font: 900 44px/1.08 C; color: var(--navy); }
+  #dl { left: 805px; top: 1180px; width: 242px; height: 116px; border-radius: 22px; background: linear-gradient(145deg, #1b86d6, #0a4f9e); text-align: center;
+    display: flex; flex-direction: column; justify-content: center; }
+  #dl small { font: 600 16px/1.2 P; } #dl b { font: 900 36px/1.02 C; }
+  #ct { left: 0; width: 1080px; top: 1310px; display: flex; justify-content: center; align-items: center; gap: 12px; font: 600 20px/1 P; white-space: nowrap; }
+  #ct .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); margin: 0 4px; }
+  .ic { width: 28px; height: 28px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
+  .ic svg { width: 15px; height: 15px; fill: #fff; } .ic.wa { background: #25d366; }
+  #ct .ad { font-size: 17px; font-weight: 500; color: rgba(214,232,255,.85); }
+</style></head>
+<body><div id="p">
+  <div id="clouds" class="abs"></div>
+  <div id="bslot" class="abs slot">CAMPUS BUILDING PHOTO</div>
+  <img id="building" class="abs" src="assets/building.jpg" onerror="this.remove()">
+  <div id="sslot" class="abs slot">TWO STUDENTS<br>(photo cut-out)</div>
+  <img id="students" class="abs" src="assets/students.png" onerror="this.remove()">
+  <svg id="panel" class="abs" width="1080" height="1350">
+    <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b86d6"/><stop offset="1" stop-color="#0a4f9e"/></linearGradient></defs>
+    <path d="M55 710 H398 Q420 710 420 732 V958 Q420 984 446 984 H1026 Q1048 984 1048 1006 V1143 Q1048 1165 1026 1165 H55 Q33 1165 33 1143 V732 Q33 710 55 710 Z" fill="url(#pg)"/>
+  </svg>
+  <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
+  <div id="x" class="abs"></div>
+  <div id="uol" class="abs">The<br>University of<b>LAW</b></div>
+  <div id="h1" class="abs"><span class="a">Onshore Feb</span> 27 Intake</div>
+  <div id="h2" class="abs">Your Path to a Global Legal Education in the UK</div>
+  <div class="abs f" style="left:195px"><i data-i="chat"></i>No Interview</div>
+  <div class="abs f" style="left:420px"><i data-i="cap"></i>Last UK Education<br>Must be Complete</div>
+  <div class="abs f" style="left:645px"><i data-i="coins"></i>Just <em>£2,000</em><br>Initial Deposit</div>
+  <div id="bus" class="abs"><div class="pt">Business</div><ul>
+    <li>MBA</li><li>MBA with Artificial Intelligence</li><li>MBA with Fintech and Digital Finance</li><li>MBA with Healthcare Management</li>
+    <li>MSc AI in Business and Innovation</li><li>MSc Applied Project Management</li><li>MSc Business Analytics and AI</li>
+    <li>MSc Cyber Security Management</li><li>MSc Finance and FinTech</li><li>MSc Healthcare Management</li>
+    <li>MSc International Business Management</li><li>MSc International Human Resource and Leadership</li><li>MSc Marketing and AI Technologies</li></ul></div>
+  <div id="sci" class="abs"><div class="pt">Science</div><ul>
+    <li>MSc Data Science &amp; AI</li><li>MSc Computing</li><li>MSc Computing and Artificial Intelligence</li><li>MSc Digital Cybercrime</li></ul></div>
+  <div id="fees" class="abs"><div class="t">Programme Fees</div><div class="row">
+    <div class="c"><small>1-Year Programme</small><b>£10,000</b></div><div class="c"><small>1-Year Programme</small><b>£11,000</b></div>
+    <div class="c"><small>MBA (1 Year)</small><b>£11,500</b></div><div class="c"><small>MBA (2 Year)</small><b>£13,000</b></div></div></div>
+  <div id="dl" class="abs"><small>Application Deadline</small><b>15th</b><b>January 2027</b></div>
+  <div id="ct" class="abs"><span class="ic p"></span><span class="ic wa"></span>0370 0035896<span class="dot"></span><span class="ic p"></span><span class="ic wa"></span>0312 4222204<span class="dot"></span><span class="ad">Iqbal, 8 Allama, Raza Block Town, Lahore</span></div>
+</div>
+<script>
+const I = {
+  chat: 'M4 3h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm15 5h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2v-1h5a3 3 0 0 0 3-3z',
+  cap: 'M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.6v3.9L12 20l6.8-3.5v-3.9L12 16.3l-6.8-3.7z',
+  coins: 'M12 3c-4.4 0-8 1.3-8 3v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6c0-1.7-3.6-3-8-3zm6 15c0 .1-2.1 1-6 1s-6-.9-6-1v-2.3c1.5.8 3.6 1.3 6 1.3s4.5-.5 6-1.3zm0-5c0 .1-2.1 1-6 1s-6-.9-6-1v-2.3c1.5.8 3.6 1.3 6 1.3s4.5-.5 6-1.3zm-6-3c-3.9 0-6-.9-6-1s2.1-1 6-1 6 .9 6 1-2.1 1-6 1z',
+  phone: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
+  wa: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z',
+};
+const svg = k => `<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
+document.querySelectorAll('[data-i]').forEach(e => e.innerHTML = svg(e.dataset.i));
+document.querySelectorAll('.ic.p').forEach(e => e.innerHTML = svg('phone')); document.querySelectorAll('.ic.wa').forEach(e => e.innerHTML = svg('wa'));
+window.renderAt = () => true;
+window.ready = (async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  ['building', 'students'].forEach(id => { const im = document.getElementById(id); if (im && im.naturalWidth) document.getElementById(id[0] + 'slot').style.display = 'none'; }); return true; })();
+</script>
+</body></html>
