@@ -89,7 +89,8 @@ $('#scenes').innerHTML = `
 </div>`;
 
 // ---------------------------------------------------------------- timeline
-const SC = [0, 6.2, 12.4, 18.6, 24.8, 31.0, 37.2], END = 43.4, DUR = END + 6.6;
+// scene starts locked to the English voice-over (faster-whisper word timings)
+const SC = [0, 6.45, 11.55, 17.1, 23.1, 31.6, 38.9], END = 45.5, DUR = END + 6.6;
 window.DUR = DUR;
 const tl = gsap.timeline({ paused: true });
 tl.set({}, {}, DUR);
@@ -178,6 +179,15 @@ $$('.num').forEach((el, i) => { const t = END + 1.9 + i * .3;
 tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, END + 2.6);
 tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, END + 2.6); S('pop', END + 2.65, .35);
 tl.to('#elogo', { y: -10, duration: 4, ease: 'sine.inOut' }, END + 1.8);
+
+// captions
+$('#caps').innerHTML = window.CAPS.map((c, i) => `<div class="cap" id="cap${i}">${c.w.map(([w]) => `<span>${w}</span>`).join(' ')}</div>`).join('');
+window.CAPS.forEach((c, i) => { const el = $(`#cap${i}`), sp = $$('span', el);
+  tl.fromTo(el, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .15, ease: 'power2.out' }, Math.max(.05, c.t0));
+  tl.to(el, { opacity: 0, duration: .12 }, Math.min(c.t1, END - .1) - .12);
+  let prev = c.t0 - .01;
+  c.w.forEach(([, wt], k) => { const t = Math.max(wt, prev + .02); prev = t;
+    if (k > 0) tl.set(sp[k - 1], { color: '#ffffff' }, t); tl.set(sp[k], { color: '#5cbcff' }, t); }); });
 
 window.renderAt = t => { tl.seek(t, false); return true; };
 window.ready = (async () => { await document.fonts.ready;
