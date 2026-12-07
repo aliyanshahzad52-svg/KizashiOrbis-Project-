@@ -1,0 +1,117 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OrbisNexa x The University of Law — Onshore Feb 2027 intake. Poster + animation (1080 x 1350).
+     The final frame is the poster; the timeline builds it piece by piece, then closes on the OrbisNexa contact card.
+     All programme, fee, deposit and deadline details copied from the supplied poster. -->
+<style>
+  @font-face { font-family: C; font-weight: 800; src: url(assets/barlow-condensed-latin-800-normal.woff2); }
+  @font-face { font-family: C; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  :root { --navy: #0b1a33; --royal: #0a4f9e; --azure: #1b86d6; --sky: #6cc4ff; --gold: #f2c14e; --ink: #13284d; --mute: rgba(214,232,255,.8); }
+  html, body { margin: 0; background: #0a1430; }
+  #p { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: P, sans-serif; color: #fff;
+    background: radial-gradient(900px 800px at 50% 18%, #1a4a92 0%, #0e2c62 45%, #0a1a3c 100%); }
+  .abs { position: absolute; }
+  #grid { inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 54px 54px; }
+  #sky { left: 0; top: 0; }
+  /* header */
+  #logo { left: 300px; top: 34px; width: 170px; filter: drop-shadow(0 0 10px rgba(255,255,255,.6)) drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+  #x { left: 506px; top: 68px; width: 2px; height: 120px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0)); }
+  #uol { left: 542px; top: 70px; font: 700 30px/1.05 P; letter-spacing: .3px; }
+  #uol b { display: block; font: 900 74px/.9 C; letter-spacing: 1px; }
+  #pp { left: 543px; top: 172px; font: 600 14px/1 P; letter-spacing: 3px; color: var(--sky); }
+  /* headline */
+  #h1 { left: 0; width: 1080px; top: 228px; text-align: center; font: 900 94px/1 C; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+  #h1 .a { color: var(--sky); }
+  #h2 { left: 0; width: 1080px; top: 336px; text-align: center; font: 600 34px/1.2 P; }
+  /* features */
+  #feat { left: 60px; top: 398px; width: 960px; display: flex; justify-content: space-between; }
+  .f { width: 306px; height: 128px; border-radius: 22px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center; gap: 16px;
+    background: rgba(255,255,255,.08); border: 1.5px solid rgba(108,196,255,.4); }
+  .f i { width: 62px; height: 62px; border-radius: 18px; background: linear-gradient(145deg, #2b95ec, #0a4f9e); display: grid; place-items: center; flex: none; }
+  .f i svg { width: 36px; height: 36px; fill: #fff; }
+  .f span { font: 700 20px/1.3 P; white-space: nowrap; }
+  .f span em { font-style: normal; color: var(--gold); }
+  /* programme panels */
+  .panel { border-radius: 26px; box-sizing: border-box; box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+  #bus { left: 40px; top: 556px; width: 560px; height: 576px; padding: 26px 30px; background: linear-gradient(160deg, #1b86d6 0%, #0a4f9e 60%, #0a3a7a 100%); }
+  #sci { left: 616px; top: 556px; width: 424px; height: 262px; padding: 26px 28px; background: linear-gradient(160deg, #ffffff 0%, #e8f1fc 100%); color: var(--ink); }
+  .pt { font: 900 42px/1 C; letter-spacing: 1.5px; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+  .pt small { font: 600 15px/1 P; letter-spacing: 2px; opacity: .8; }
+  #sci .pt { color: var(--royal); }
+  ul { list-style: none; margin: 14px 0 0; padding: 0; }
+  li { position: relative; padding-left: 22px; font: 600 21.5px/1.62 P; white-space: nowrap; }
+  li::before { content: ''; position: absolute; left: 2px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--sky); }
+  #sci li { font-size: 21px; line-height: 1.6; } #sci li::before { background: var(--azure); }
+  /* illustration card */
+  #ill { left: 616px; top: 834px; width: 424px; height: 298px; border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, #123d7c, #0c2a5a); border: 1.5px solid rgba(108,196,255,.35); }
+  /* fees */
+  #fees { left: 40px; top: 1148px; width: 716px; height: 136px; padding: 14px 18px 0; background: #fff; color: var(--ink); text-align: center; }
+  #fees .t { font: 900 34px/1 C; letter-spacing: 2px; color: var(--royal); text-transform: uppercase; }
+  #fees .row { display: flex; justify-content: space-between; margin-top: 10px; }
+  #fees .c { flex: 1; } #fees .c + .c { border-left: 1.5px solid #dbe6f4; }
+  #fees .c small { display: block; font: 600 16px/1.2 P; color: #50607e; }
+  #fees .c b { display: block; font: 900 46px/1.1 C; color: var(--navy); letter-spacing: .5px; }
+  #dl { left: 772px; top: 1148px; width: 268px; height: 136px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, #f2c14e, #e09a1e); color: var(--navy); text-align: center; }
+  #dl small { font: 700 17px/1.2 P; } #dl b { font: 900 40px/1 C; letter-spacing: .5px; margin-top: 4px; } #dl b + b { font-size: 34px; margin-top: 0; }
+  /* contact line */
+  #ct { left: 0; width: 1080px; top: 1300px; display: flex; justify-content: center; align-items: center; gap: 16px; font: 600 22px/1 P; white-space: nowrap; }
+  #ct .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+  .ic { width: 32px; height: 32px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
+  .ic svg { width: 17px; height: 17px; fill: #fff; } .ic.wa { background: #25d366; }
+  #ct .ad { font-size: 18px; font-weight: 500; color: var(--mute); }
+  /* ending card */
+  #white { inset: 0; background: radial-gradient(900px 900px at 50% 40%, #fff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); z-index: 50; }
+  #elogo { left: 300px; top: 230px; width: 480px; z-index: 51; opacity: 0; }
+  #etag { left: 0; width: 1080px; top: 712px; text-align: center; font: 900 52px/1 C; letter-spacing: 3px; color: var(--royal); z-index: 51; opacity: 0; text-transform: uppercase; }
+  #enums { left: 540px; top: 800px; transform: translateX(-50%); width: max-content; display: flex; flex-direction: column; gap: 20px; z-index: 51; }
+  .num { display: flex; align-items: center; gap: 14px; opacity: 0; }
+  .num b { font: 700 56px/1 P; color: var(--navy); margin-left: 6px; }
+  .num .ic { width: 58px; height: 58px; } .num .ic svg { width: 30px; height: 30px; }
+  #eaddr { left: 0; width: 1080px; top: 1010px; display: flex; justify-content: center; align-items: center; gap: 14px; z-index: 51; opacity: 0; font: 500 30px/1 P; color: var(--ink); }
+  #eaddr .ic { width: 48px; height: 48px; } #eaddr .ic svg { width: 26px; height: 26px; }
+</style></head>
+<body><div id="p">
+  <div id="grid" class="abs"></div>
+  <svg id="sky" class="abs" width="1080" height="1350"></svg>
+  <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
+  <div id="x" class="abs"></div>
+  <div id="uol" class="abs">The University of<b>LAW</b></div>
+  <div id="pp" class="abs">PARTNER INTAKE</div>
+  <div id="h1" class="abs"><span class="a">Onshore</span> Feb 2027 Intake</div>
+  <div id="h2" class="abs">Your Path to a Global Legal Education in the UK</div>
+  <div id="feat" class="abs">
+    <div class="f"><i data-i="chat"></i><span>No<br>Interview</span></div>
+    <div class="f"><i data-i="cap"></i><span>Last UK Education<br>Must be Complete</span></div>
+    <div class="f"><i data-i="coins"></i><span>Just <em>£2,000</em><br>Initial Deposit</span></div>
+  </div>
+  <div id="bus" class="abs panel"><div class="pt">Business <small>13 PROGRAMMES</small></div><ul>
+    <li>MBA</li><li>MBA with Artificial Intelligence</li><li>MBA with Fintech and Digital Finance</li><li>MBA with Healthcare Management</li>
+    <li>MSc AI in Business and Innovation</li><li>MSc Applied Project Management</li><li>MSc Business Analytics and AI</li>
+    <li>MSc Cyber Security Management</li><li>MSc Finance and FinTech</li><li>MSc Healthcare Management</li>
+    <li>MSc International Business Management</li><li>MSc International HR and Leadership</li><li>MSc Marketing and AI Technologies</li></ul></div>
+  <div id="sci" class="abs panel"><div class="pt">Science <small>4 PROGRAMMES</small></div><ul>
+    <li>MSc Data Science &amp; AI</li><li>MSc Computing</li><li>MSc Computing and AI</li><li>MSc Digital Cybercrime</li></ul></div>
+  <div id="ill" class="abs panel"><svg width="424" height="298" viewBox="0 0 424 260" preserveAspectRatio="xMidYMid slice" id="campus"></svg></div>
+  <div id="fees" class="abs panel"><div class="t">Programme Fees</div><div class="row">
+    <div class="c"><small>1-Year Programme</small><b data-v="10000">£10,000</b></div>
+    <div class="c"><small>1-Year Programme</small><b data-v="11000">£11,000</b></div>
+    <div class="c"><small>MBA (1 Year)</small><b data-v="11500">£11,500</b></div>
+    <div class="c"><small>MBA (2 Year)</small><b data-v="13000">£13,000</b></div></div></div>
+  <div id="dl" class="abs panel"><small>Application Deadline</small><b>15th</b><b>January 2027</b></div>
+  <div id="ct" class="abs"><span class="ic p"></span><span class="ic wa"></span>0370 0035896<span class="dot"></span><span class="ic p"></span><span class="ic wa"></span>0312 4222204<span class="dot"></span><span class="ad">Iqbal, 8 Allama, Raza Block Town, Lahore</span></div>
+  <div id="white" class="abs"></div>
+  <img id="elogo" class="abs" src="assets/logo.png" alt="">
+  <div id="etag" class="abs">Apply before 15 Jan 2027</div>
+  <div id="enums" class="abs">
+    <div class="num"><span class="ic p"></span><span class="ic wa"></span><b>+92 370 0035896</b></div>
+    <div class="num"><span class="ic p"></span><span class="ic wa"></span><b>+92 312 4222204</b></div>
+  </div>
+  <div id="eaddr" class="abs"><span class="ic pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="story.js"></script>
+</body></html>
