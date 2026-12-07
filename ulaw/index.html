@@ -36,18 +36,18 @@
   #building { position: absolute; left: -40px; top: -265px; width: 1240px; height: auto; }
   #shade { left: 70px; top: 520px; width: 1000px; height: 470px; background: linear-gradient(180deg, rgba(15,45,100,.55) 0%, rgba(15,45,100,.15) 45%, rgba(10,26,60,.35) 100%); }
   #sslot { left: 540px; top: 590px; width: 430px; height: 395px; }
-  #students { left: 500px; top: 556px; width: 500px; height: 438px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 16px 20px rgba(0,0,0,.35)); }
+  #students { left: 528px; top: 556px; width: 500px; height: 438px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 16px 20px rgba(0,0,0,.35)); }
   .slot { border: 3px dashed rgba(108,196,255,.6); border-radius: 18px; display: grid; place-items: center; text-align: center;
     font: 700 22px/1.35 P; color: rgba(160,210,255,.9); background: rgba(255,255,255,.04); }
   /* stepped programme panel */
   #panel { left: 0; top: 0; }
-  #bus { left: 62px; top: 728px; }
-  #sci { left: 612px; top: 1000px; }
-  #sci li { font-size: 18.5px; }
+  #bus { left: 62px; top: 706px; }
+  #sci { left: 626px; top: 996px; }
+  #sci li { font-size: 22.5px; line-height: 1.22; }
   .pt { font: 900 38px/1 C; letter-spacing: 1px; text-transform: uppercase; }
-  ul { list-style: none; margin: 8px 0 0; padding: 0; }
-  li { position: relative; padding-left: 18px; font: 600 19.5px/1.52 P; white-space: nowrap; }
-  li::before { content: ''; position: absolute; left: 2px; top: 12px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+  ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  li { position: relative; padding-left: 20px; font: 800 22.5px/1.24 C; letter-spacing: .5px; white-space: nowrap; }
+  li::before { content: ''; position: absolute; left: 3px; top: 12px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
   /* fees + deadline */
   #fees { left: 33px; top: 1180px; width: 756px; height: 116px; border-radius: 22px; background: #fff; color: var(--ink); text-align: center; box-sizing: border-box; padding-top: 10px; }
   #fees .t { font: 900 34px/1 C; letter-spacing: 1.5px; color: var(--royal); text-transform: uppercase; }
@@ -81,7 +81,7 @@
   <img id="students" class="abs" src="assets/students.png" onerror="this.remove()">
   <svg id="panel" class="abs" width="1080" height="1350">
     <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b86d6"/><stop offset="1" stop-color="#0a4f9e"/></linearGradient></defs>
-    <path d="M55 710 H398 Q420 710 420 732 V958 Q420 984 446 984 H1026 Q1048 984 1048 1006 V1143 Q1048 1165 1026 1165 H55 Q33 1165 33 1143 V732 Q33 710 55 710 Z" fill="url(#pg)"/>
+    <path d="M55 688 H446 Q468 688 468 710 V960 Q468 984 494 984 H1026 Q1048 984 1048 1006 V1143 Q1048 1165 1026 1165 H55 Q33 1165 33 1143 V710 Q33 688 55 688 Z" fill="url(#pg)"/>
   </svg>
   <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
   <div id="x" class="abs"></div>
