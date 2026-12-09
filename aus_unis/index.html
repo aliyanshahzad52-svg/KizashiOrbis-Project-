@@ -211,7 +211,7 @@ tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out
 tl.to('#elogo', { y: -10, duration: 4, ease: 'sine.inOut' }, END + 1.8);
 window.renderAt = t => { tl.seek(t, false); return true; };
 window.ready = (async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
-  $$('.card .nm').forEach(n => { let f = 34; n.style.fontSize = f + 'px'; while (n.scrollHeight > f * 1.14 * 2 + 2 && f > 24) { f -= 1; n.style.fontSize = f + 'px'; } });
+  $$('.card .nm').forEach(n => { let f = 34; n.style.fontSize = f + 'px'; while (n.scrollHeight > f * 1.14 * 2 + 8 && f > 24) { f -= 1; n.style.fontSize = f + 'px'; } });
   return true; })();
 </script>
 </body></html>
