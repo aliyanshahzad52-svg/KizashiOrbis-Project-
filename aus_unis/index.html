@@ -65,6 +65,7 @@
   .num b { font: 700 54px/1 P; color: var(--navy); margin-left: 6px; }
   .num .ic { width: 58px; height: 58px; } .num .ic svg { width: 30px; height: 30px; }
   #eaddr { left: 0; width: 1080px; top: 790px; display: flex; justify-content: center; align-items: center; gap: 14px; z-index: 51; opacity: 0; font: 500 30px/1 P; color: var(--ink); }
+  #credit { left: 0; width: 1080px; top: 1036px; text-align: center; z-index: 51; opacity: 0; font: 500 15px/1 P; color: #7b8aa3; }
   #eaddr .ic { width: 48px; height: 48px; } #eaddr .ic svg { width: 26px; height: 26px; }
 </style></head>
 <body><div id="p">
@@ -89,6 +90,7 @@
     <div class="num"><span class="ic p"></span><span class="ic wa"></span><b>+92 312 4222204</b></div>
   </div>
   <div id="eaddr" class="abs"><span class="ic pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
+  <div id="credit" class="abs">Campus &amp; city photos: Wikimedia Commons contributors (CC BY, CC BY-SA, CC0). Full credits in the caption.</div>
 </div>
 <script src="assets/gsap.min.js"></script>
 <script>
@@ -209,6 +211,7 @@ $$('.num').forEach((el, i) => { const tt = END + 1.9 + i * .3;
 tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, END + 2.6);
 tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, END + 2.6); S('pop', END + 2.65, .35);
 tl.to('#elogo', { y: -10, duration: 4, ease: 'sine.inOut' }, END + 1.8);
+tl.fromTo('#credit', { opacity: 0 }, { opacity: 1, duration: .6 }, END + 3.0);
 window.renderAt = t => { tl.seek(t, false); return true; };
 window.ready = (async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
   $$('.card .nm').forEach(n => { let f = 34; n.style.fontSize = f + 'px'; while (n.scrollHeight > f * 1.14 * 2 + 8 && f > 24) { f -= 1; n.style.fontSize = f + 'px'; } });
