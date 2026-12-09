@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OrbisNexa — "Study in Australia" Instagram grid poster (1080 x 1440, 3:4 — exactly the Instagram profile-grid tile).
+     Matches the Australian universities video (faded Sydney background, photo cards, contact strip).
+     Instagram's profile grid shows posts as a centred 3:4 crop, so every text/visual element sits inside the
+     central 810 px (x 135–945). -->
+<style>
+  @font-face { font-family: C; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
+  @font-face { font-family: C; font-weight: 800; src: url(assets/barlow-condensed-latin-800-normal.woff2); }
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  :root { --navy: #0b1a33; --navy2: #0b1f45; --royal: #0a4f9e; --azure: #1b86d6; --sky: #5cbcff; --ink: #13284d; }
+  html, body { margin: 0; background: #fff; }
+  #p { position: relative; width: 1080px; height: 1440px; overflow: hidden; font-family: P, sans-serif; color: var(--ink); background: #eef5fc; }
+  .abs { position: absolute; }
+  #bg { inset: -20px; background: url(assets/bg.jpg) center 30%/cover; opacity: .6; filter: saturate(.85) blur(1px); }
+  #veil { inset: 0; background: linear-gradient(180deg, rgba(238,246,255,.95) 0%, rgba(238,246,255,.72) 34%, rgba(238,246,255,.35) 58%, rgba(255,255,255,.82) 84%, rgba(255,255,255,.97) 100%); }
+  #glow { left: 40px; top: 660px; width: 1000px; height: 520px; background: radial-gradient(closest-side, rgba(92,188,255,.35), transparent); }
+  #safe { left: 135px; top: 0; width: 810px; height: 1080px; outline: 2px dashed red; display: none; }
+  #logo { left: 455px; top: 46px; width: 170px; }
+  #h { left: 0; width: 1080px; top: 250px; text-align: center; text-transform: uppercase; }
+  #h .a { display: block; font: 900 92px/1 C; letter-spacing: 18px; color: var(--azure); padding-left: 14px; }
+  #h .b { display: block; margin-top: 4px; font: 900 206px/.95 C; letter-spacing: 3px;
+    background: linear-gradient(100deg, #0b1f45 0%, #0a4f9e 50%, #1b86d6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #sub { left: 0; width: 1080px; top: 586px; text-align: center; }
+  #sub span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 32px; border-radius: 40px; background: var(--navy2); color: #fff; font: 600 30px/1 P; box-shadow: 0 10px 24px rgba(11,31,69,.25); }
+  #sub img { width: 38px; border-radius: 4px; }
+  /* photo cards (same card style as the video) */
+  .card { width: 330px; height: 408px; border-radius: 22px; background: #fff; box-sizing: border-box; padding: 10px;
+    box-shadow: 0 26px 50px rgba(11,31,69,.28), 0 3px 10px rgba(11,31,69,.12); }
+  .card img { display: block; width: 306px; height: 300px; border-radius: 15px; object-fit: cover; }
+  .card .nm { margin-top: 13px; text-align: center; font: 700 23px/1.15 P; color: var(--navy2); }
+  .card .ct { display: flex; justify-content: center; align-items: center; gap: 5px; margin-top: 6px; font: 600 18px/1 P; color: var(--royal); }
+  .card .ct svg { width: 16px; height: 16px; fill: var(--azure); }
+  .card.sm { width: 300px; height: 386px; padding: 11px; }
+  .card.sm img { width: 278px; height: 264px; }
+  .card.sm .nm { font-size: 21px; } .card.sm .ct { font-size: 17px; }
+  #c1 { left: 52px; top: 758px; transform: rotate(-6deg); }
+  #c3 { left: 728px; top: 758px; transform: rotate(6deg); }
+  #c2 { left: 375px; top: 712px; transform: scale(1.06); z-index: 2; }
+  /* contacts + CTA */
+  #nums { left: 70px; top: 1218px; display: flex; flex-direction: column; gap: 16px; }
+  #nums div { display: flex; align-items: center; gap: 9px; font: 600 31px/1 P; color: var(--navy2); }
+  .ic { width: 40px; height: 40px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
+  .ic svg { width: 22px; height: 22px; fill: #fff; } .ic.wa { background: #25d366; }
+  #cta { left: 620px; top: 1222px; width: 390px; height: 84px; border-radius: 16px; background: linear-gradient(135deg, #0b1f45, #0a4f9e 60%, #1b86d6); color: #fff;
+    display: grid; place-items: center; font: 900 40px/1 C; letter-spacing: 2px; text-transform: uppercase; box-shadow: 0 12px 26px rgba(10,79,158,.35); }
+  #addr { left: 0; width: 1080px; top: 1346px; display: flex; justify-content: center; align-items: center; gap: 10px; font: 500 23px/1 P; color: var(--ink); }
+  #addr .ic { width: 32px; height: 32px; } #addr .ic svg { width: 18px; height: 18px; }
+  #credit { left: 0; width: 1080px; top: 1408px; text-align: center; font: 500 13px/1 P; color: #8996ad; }
+</style></head>
+<body><div id="p">
+  <div id="bg" class="abs"></div>
+  <div id="veil" class="abs"></div>
+  <div id="glow" class="abs"></div>
+  <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
+  <div id="h" class="abs"><span class="a">Study in</span><span class="b">Australia</span></div>
+  <div id="sub" class="abs"><span><img src="assets/flag_au.svg" alt="">Leading Universities &amp; Colleges</span></div>
+  <div id="c1" class="abs card sm"><img src="assets/cards/01.jpg"><div class="nm">Murdoch University</div><div class="ct" data-pin>Perth</div></div>
+  <div id="c2" class="abs card"><img src="assets/cards/03.jpg"><div class="nm">University of Western Australia</div><div class="ct" data-pin>Perth</div></div>
+  <div id="c3" class="abs card sm"><img src="assets/cards/10.jpg"><div class="nm">Charles Sturt University</div><div class="ct" data-pin>Bathurst, NSW</div></div>
+  <div id="nums" class="abs"><div><span class="ic p"></span><span class="ic wa"></span>+92 370 0035896</div><div><span class="ic p"></span><span class="ic wa"></span>+92 312 4222204</div></div>
+  <div id="cta" class="abs">Contact Us Today</div>
+  <div id="addr" class="abs"><span class="ic pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
+  <div id="credit" class="abs">Campus photos: Michal Lewi, UWA Public Relations, Charles Sturt University — Wikimedia Commons, CC BY-SA 4.0</div>
+  <div id="safe" class="abs"></div>
+</div>
+<script>
+const I = {
+  phone: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
+  wa: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z',
+  pin: 'M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z',
+};
+const svg = k => `<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
+document.querySelectorAll('.ic.p').forEach(e => e.innerHTML = svg('phone'));
+document.querySelectorAll('.ic.wa').forEach(e => e.innerHTML = svg('wa'));
+document.querySelectorAll('.ic.pin').forEach(e => e.innerHTML = svg('pin'));
+document.querySelectorAll('[data-pin]').forEach(e => e.insertAdjacentHTML('afterbegin', svg('pin')));
+if (location.hash === '#safe') document.getElementById('safe').style.display = 'block';
+window.ready = (async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); return true; })();
+</script>
+</body></html>
