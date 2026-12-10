@@ -1,0 +1,186 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OrbisNexa — Study in Hungary at IBS (1080 x 1350). Follows the supplied poster's layout top to bottom:
+     logo, headline + two sub lines, intake/deadline badge, hero photo, "Why study at IBS?" panel (left),
+     requirements + popular fields panel (right), closing strip — rebuilt in OrbisNexa branding, then the usual ending.
+     Hero photo: Hungarian Parliament, Budapest (Nan Palmero, CC BY 2.0, Wikimedia Commons). -->
+<style>
+  @font-face { font-family: C; font-weight: 800; src: url(assets/barlow-condensed-latin-800-normal.woff2); }
+  @font-face { font-family: C; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  :root { --navy: #0b1a33; --navy2: #0b1f45; --royal: #0a4f9e; --azure: #1b86d6; --sky: #5cbcff; --ink: #13284d; }
+  html, body { margin: 0; background: #fff; }
+  #p { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: P, sans-serif; color: var(--ink);
+    background: linear-gradient(180deg, #f4f8fd 0%, #e8f1fb 45%, #dce9f7 100%); }
+  .abs { position: absolute; }
+  #clouds { left: -200px; top: 0; width: 1480px; height: 1350px;
+    background: radial-gradient(420px 140px at 15% 22%, rgba(255,255,255,.95), transparent 70%), radial-gradient(480px 150px at 80% 16%, rgba(255,255,255,.9), transparent 70%),
+                radial-gradient(400px 130px at 50% 34%, rgba(255,255,255,.7), transparent 70%), radial-gradient(360px 120px at 92% 46%, rgba(255,255,255,.7), transparent 70%),
+                radial-gradient(500px 160px at 10% 92%, rgba(255,255,255,.75), transparent 70%), radial-gradient(500px 160px at 88% 96%, rgba(255,255,255,.75), transparent 70%); }
+  #logo { left: 460px; top: 26px; width: 160px; }
+  #h1 { left: 0; width: 1080px; top: 196px; text-align: center; font: 900 96px/1 C; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap;
+    background: linear-gradient(100deg, #0b1f45 0%, #0a4f9e 55%, #1b86d6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #h2 { left: 0; width: 1080px; top: 304px; text-align: center; font: 600 28px/1.42 P; color: var(--navy2); }
+  #h2 .b { display: block; }
+  #h2 .a { display: block; color: var(--azure); font-weight: 700; }
+  /* intake badge */
+  #badge { left: 268px; top: 396px; width: 544px; height: 98px; border-radius: 20px; background: linear-gradient(135deg, #0b1f45 0%, #0a4f9e 55%, #1b86d6 100%);
+    box-shadow: 0 16px 34px rgba(10,79,158,.32); color: #fff; display: flex; align-items: center; overflow: hidden; }
+  #badge .l { width: 232px; text-align: right; padding-right: 22px; box-sizing: border-box; font: 900 40px/.98 C; letter-spacing: .5px; text-transform: uppercase; }
+  #badge .d { width: 3px; height: 64px; border-radius: 2px; background: rgba(255,255,255,.85); }
+  #badge .r { padding-left: 22px; font: 600 25px/1.3 P; }
+  #badge .r b { display: block; font: 700 27px/1.2 P; color: #bfe4ff; }
+  #badge::after { content: ''; position: absolute; top: 0; left: var(--sx, -140px); width: 80px; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent); transform: skewX(-20deg); }
+  /* hero photo */
+  #hero { left: 0; top: 470px; width: 1080px; height: 420px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 82%, transparent 100%); }
+  #hero img { position: absolute; left: 0; top: -40px; width: 1080px; height: 472px; object-fit: cover; object-position: 50% 45%; }
+  #chip { left: 40px; top: 772px; display: flex; align-items: center; gap: 8px; padding: 9px 18px 9px 12px; border-radius: 30px; background: rgba(255,255,255,.94);
+    font: 600 20px/1 P; color: var(--navy2); box-shadow: 0 8px 20px rgba(11,31,69,.25); }
+  #chip svg { width: 22px; height: 22px; fill: var(--azure); }
+  /* panels */
+  .pn { top: 832px; height: 350px; border-radius: 22px; box-sizing: border-box; padding: 24px 26px; color: #fff; box-shadow: 0 22px 44px rgba(11,31,69,.3); }
+  #why { left: 22px; width: 572px; background: linear-gradient(160deg, #13306a 0%, #0b1f45 100%); }
+  #req { left: 608px; width: 450px; background: linear-gradient(160deg, #1b86d6 0%, #0a4f9e 60%, #0b3f84 100%); }
+  .pt { font: 900 36px/1 C; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; }
+  .pt + ul { margin-top: 18px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; align-items: flex-start; gap: 10px; font: 800 21.5px/1.12 C; letter-spacing: .2px; margin-bottom: 15px; }
+  li i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--sky); display: grid; place-items: center; margin-top: 1px; }
+  li i svg { width: 14px; height: 14px; fill: #0b1f45; }
+  #req li i { background: #fff; } #req li i svg { fill: var(--royal); }
+  #req li { font-size: 20.5px; margin-bottom: 10px; white-space: nowrap; }
+  #req { padding: 24px 22px; }
+  #req .pt { font-size: 34px; }
+  #req .pt.f2 { margin-top: 18px; }
+  em { font-style: normal; color: var(--sky); }
+  /* closing strip */
+  #close { left: 120px; top: 1206px; width: 840px; height: 116px; border-radius: 22px; background: #fff; box-shadow: 0 16px 36px rgba(11,31,69,.18); text-align: center;
+    display: flex; flex-direction: column; justify-content: center; }
+  #close .t { font: 900 37px/1 C; letter-spacing: .5px; color: var(--navy2); text-transform: uppercase; }
+  #close .c { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; font: 600 23px/1 P; color: var(--royal); }
+  #close .c .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); margin: 0 8px; }
+  .ic { width: 30px; height: 30px; border-radius: 50%; background: var(--azure); display: inline-grid; place-items: center; flex: none; }
+  .ic svg { width: 16px; height: 16px; fill: #fff; } .ic.wa { background: #25d366; }
+  /* ending card (same as the other OrbisNexa videos) */
+  #white { left: 0; top: 0; width: 1080px; height: 1350px; background: radial-gradient(900px 900px at 50% 40%, #fff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); z-index: 50; }
+  #elogo { left: 290px; top: 250px; width: 500px; z-index: 51; opacity: 0; }
+  #enums { left: 540px; top: 760px; transform: translateX(-50%); width: max-content; display: flex; flex-direction: column; gap: 20px; z-index: 51; }
+  .num { display: flex; align-items: center; gap: 14px; opacity: 0; }
+  .num b { font: 700 56px/1 P; color: var(--navy); margin-left: 6px; }
+  .num .ic { width: 58px; height: 58px; } .num .ic svg { width: 30px; height: 30px; }
+  #eaddr { left: 0; width: 1080px; top: 980px; display: flex; justify-content: center; align-items: center; gap: 14px; z-index: 51; opacity: 0; font: 500 30px/1 P; color: var(--ink); }
+  #eaddr .ic { width: 48px; height: 48px; } #eaddr .ic svg { width: 26px; height: 26px; }
+  #credit { left: 0; width: 1080px; top: 1312px; text-align: center; z-index: 51; opacity: 0; font: 500 15px/1 P; color: #7b8aa3; }
+</style></head>
+<body><div id="p">
+  <div id="clouds" class="abs"></div>
+  <div id="hero" class="abs"><img src="assets/budapest.jpg" alt=""></div>
+  <div id="chip" class="abs"><span data-i="pin"></span>Budapest, Hungary</div>
+  <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
+  <div id="h1" class="abs">Study in Hungary</div>
+  <div id="h2" class="abs"><span class="a">At International Business School (IBS)</span><span class="b">Earn a British or Irish degree in the heart of Europe.</span></div>
+  <div id="badge" class="abs"><div class="l">February<br>2027 Intake</div><div class="d"></div><div class="r">Application Deadline<b>31 December 2026</b></div></div>
+  <div id="why" class="abs pn"><div class="pt">Why Study at IBS?</div><ul>
+    <li><i></i><span>British degree from the University of Buckingham<br>+ IBS degree</span></li>
+    <li><i></i>Diverse student community from 100+ countries</li>
+    <li><i></i>Career-focused, practical business education</li>
+    <li><i></i><span><em>10%–75%</em> scholarships on selected Master's programmes</span></li>
+    <li><i></i>Internship opportunities and career support</li>
+    <li><i></i>Experience student life in Budapest</li></ul></div>
+  <div id="req" class="abs pn"><div class="pt">Mandatory Requirements</div><ul>
+    <li><i></i>IELTS or an alternative English proficiency test</li>
+    <li><i></i>A 6-month mature bank statement</li></ul>
+    <div class="pt f2">Popular Fields of Study</div><ul>
+    <li><i></i>Business &amp; Management</li><li><i></i>Finance &amp; Economics</li>
+    <li><i></i>Marketing &amp; Communication</li><li><i></i>Hospitality &amp; Tourism</li></ul></div>
+  <div id="close" class="abs"><div class="t">Your European Education Journey Starts Here.</div>
+    <div class="c"><span class="ic p"></span><span class="ic wa"></span>+92 370 0035896<span class="dot"></span><span class="ic p"></span><span class="ic wa"></span>+92 312 4222204</div></div>
+  <div id="white" class="abs"></div>
+  <img id="elogo" class="abs" src="assets/logo.png" alt="">
+  <div id="enums" class="abs">
+    <div class="num"><span class="ic p"></span><span class="ic wa"></span><b>+92 370 0035896</b></div>
+    <div class="num"><span class="ic p"></span><span class="ic wa"></span><b>+92 312 4222204</b></div>
+  </div>
+  <div id="eaddr" class="abs"><span class="ic pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
+  <div id="credit" class="abs">Photo: Hungarian Parliament, Budapest — Nan Palmero, CC BY 2.0, via Wikimedia Commons</div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const I = {
+  phone: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
+  wa: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z',
+  pin: 'M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z',
+  check: 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z',
+};
+const svg = k => `<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
+document.querySelectorAll('.ic.p').forEach(e => e.innerHTML = svg('phone'));
+document.querySelectorAll('.ic.wa').forEach(e => e.innerHTML = svg('wa'));
+document.querySelectorAll('.ic.pin,[data-i=pin]').forEach(e => e.innerHTML = svg('pin'));
+document.querySelectorAll('li i').forEach(e => e.innerHTML = svg('check'));
+// ---------------------------------------------------------------- animation (builds the poster, holds, then the OrbisNexa ending)
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+window.SFX = []; const S = (k, t, g = 1) => window.SFX.push([k, +t.toFixed(3), g]);
+const POSTER = 18.6, END = 20.2, DUR = END + 6.6;
+window.DUR = DUR; window.END = END;
+const tl = gsap.timeline({ paused: true });
+tl.set({}, {}, DUR);
+tl.fromTo('#clouds', { x: -60 }, { x: 60, duration: DUR, ease: 'none' }, 0);
+// logo + headline
+tl.fromTo('#logo', { opacity: 0, rotationY: -90, scale: .8, transformPerspective: 800 }, { opacity: 1, rotationY: 0, scale: 1, duration: .9, ease: 'power3.out' }, .15);
+S('reverse_swell', -.5, .22); S('whoosh', .15, .3); S('impact_soft', .7, .4);
+tl.fromTo('#h1', { opacity: 0, scale: 1.7, filter: 'blur(16px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: .6, ease: 'expo.out' }, .95);
+S('punch', 1.0, .5); S('sub_drop', 1.0, .3);
+tl.fromTo('#h2 .a', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, ease: 'power2.out' }, 1.55); S('swoosh_up', 1.55, .25);
+tl.fromTo('#h2 .b', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, ease: 'power2.out' }, 1.85);
+// badge
+tl.fromTo('#badge', { opacity: 0, scaleX: .2 }, { opacity: 1, scaleX: 1, duration: .55, ease: 'power3.out' }, 2.4); S('whoosh', 2.4, .3);
+tl.fromTo('#badge .l', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .45, ease: 'power3.out' }, 2.75);
+tl.fromTo('#badge .d', { scaleY: 0 }, { scaleY: 1, duration: .35, ease: 'power3.out' }, 2.9);
+tl.fromTo('#badge .r', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .45, ease: 'power3.out' }, 3.0); S('click', 3.0, .25);
+tl.fromTo('#badge .r b', { scale: 1.5, opacity: 0, transformOrigin: '0% 50%' }, { scale: 1, opacity: 1, duration: .4, ease: 'power4.in' }, 3.25); S('stamp', 3.62, .4);
+// hero photo
+tl.fromTo('#hero', { clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0% 0 0%)', duration: 1.0, ease: 'power3.inOut' }, 3.9); S('whoosh', 3.9, .35);
+tl.fromTo('#hero img', { scale: 1.18 }, { scale: 1.0, duration: POSTER - 3.9, ease: 'power1.out' }, 3.9);
+tl.fromTo('#chip', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .5, ease: 'back.out(1.8)' }, 4.8); S('pop', 4.85, .3);
+// left panel
+tl.fromTo('#why', { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: .75, ease: 'power3.out' }, 5.4); S('whoosh', 5.4, .35); S('impact_soft', 5.9, .3);
+tl.fromTo('#why .pt', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .4 }, 5.85);
+$$('#why li').forEach((l, i) => { const t = 6.2 + i * .42;
+  tl.fromTo(l, { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: .4, ease: 'power2.out' }, t);
+  tl.fromTo(l.querySelector('i'), { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(3)' }, t + .05); S('tick', t + .05, .2); });
+// right panel
+tl.fromTo('#req', { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .75, ease: 'power3.out' }, 8.9); S('whoosh', 8.9, .35); S('impact_soft', 9.4, .3);
+tl.fromTo('#req .pt:not(.f2)', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .4 }, 9.3);
+const rl = $$('#req li');
+rl.forEach((l, i) => { const t = (i < 2 ? 9.65 + i * .42 : 10.95 + (i - 2) * .38);
+  tl.fromTo(l, { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: .4, ease: 'power2.out' }, t);
+  tl.fromTo(l.querySelector('i'), { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(3)' }, t + .05); S('tick', t + .05, .2); });
+tl.fromTo('#req .pt.f2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .4 }, 10.6); S('swoosh_up', 10.6, .22);
+// closing strip
+tl.fromTo('#close', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .65, ease: 'power3.out' }, 12.7); S('whoosh', 12.7, .3);
+tl.fromTo('#close .t', { opacity: 0, letterSpacing: '6px' }, { opacity: 1, letterSpacing: '.5px', duration: .7, ease: 'power2.out' }, 12.95); S('shimmer', 13.0, .25);
+tl.fromTo('#close .c', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .45 }, 13.45); S('click', 13.5, .2);
+// emphasis passes while the poster holds
+tl.fromTo('#why em', { textShadow: '0 0 0 rgba(92,188,255,0)' }, { textShadow: '0 0 18px rgba(92,188,255,.95)', duration: .45, yoyo: true, repeat: 1 }, 14.4); S('coin', 14.45, .3);
+tl.fromTo('#badge', { '--sx': '-140px' }, { '--sx': '640px', duration: .9, ease: 'power2.inOut' }, 15.4); S('shimmer', 15.45, .2);
+tl.to('#badge', { scale: 1.04, duration: .35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 15.5);
+tl.fromTo('#chip', { scale: 1 }, { scale: 1.06, duration: .35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 16.6); S('pop', 16.6, .2);
+// ENDING — white card, logo comes down from the top with a full turn into the centre, contacts underneath
+S('reverse_swell', END - 1.15, .25);
+tl.to('#white', { y: 0, duration: .6, ease: 'power3.inOut' }, END); S('whoosh', END, .35);
+tl.fromTo('#elogo', { opacity: 1, y: -1000, rotation: -360, scale: .55 }, { y: 0, rotation: 0, scale: 1, duration: 1.4, ease: 'power3.out' }, END + .3); S('swoosh_up', END + .3, .4);
+S('impact_soft', END + 1.25, .6); S('sub_drop', END + 1.25, .3); S('shimmer', END + 1.3, .3);
+$$('.num').forEach((el, i) => { const t = END + 1.9 + i * .3;
+  tl.fromTo(el, { opacity: 0, y: 30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, ease: 'power3.out' }, t);
+  tl.fromTo(el.querySelectorAll('.ic'), { scale: .3 }, { scale: 1, duration: .45, stagger: .07, ease: 'back.out(2.2)' }, t); S('pop', t + .05, .35); });
+tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, END + 2.6);
+tl.fromTo('#eaddr .ic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, END + 2.6); S('pop', END + 2.65, .35);
+tl.fromTo('#credit', { opacity: 0 }, { opacity: 1, duration: .6 }, END + 3.0);
+tl.to('#elogo', { y: -10, duration: 4, ease: 'sine.inOut' }, END + 1.8);
+window.renderAt = t => { tl.seek(t, false); return true; };
+window.ready = (async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); return true; })();
+</script>
+</body></html>
