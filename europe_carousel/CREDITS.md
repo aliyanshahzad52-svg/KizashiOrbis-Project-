@@ -10,7 +10,7 @@ All photos are from Pexels (free for commercial use, no attribution required). C
 | eiffel.png | 5101955 |
 | pisa.png | 22924709 |
 | colosseum.png | 1701595 |
-| plane.png (slides 1 and 6) | 3912838 |
+| plane.png (slides 1 and 6; airline name and tail logo removed) | 1089306 |
 
 Banknotes, graduation cap, balloons and birds are drawn in `carousel.html` (illustrative "Rs" notes, not copies of real notes).
-PKR prices: € × 300 (€1 = PKR 300).
+PKR prices: € × 290 (€1 = PKR 290).
