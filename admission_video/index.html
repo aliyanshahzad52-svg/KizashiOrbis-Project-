@@ -1,0 +1,425 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Admission Rejected</title>
+<style>
+@font-face{font-family:P;font-weight:400;src:url(assets/poppins-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(assets/poppins-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(assets/poppins-latin-600-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(assets/poppins-latin-700-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(assets/poppins-latin-800-normal.woff2)}
+:root{--navy:#0b1a33;--navy2:#0b1f45;--royal:#0a4f9e;--azure:#1b86d6;--sky:#5cbcff;--ink:#0b1f45}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#f6f8fc}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:P,sans-serif;background:#f6f8fc}
+.abs{position:absolute}
+#cam{left:0;top:0;width:1080px;height:1350px;transform-origin:540px 675px}
+#board{left:0;top:0;width:7200px;height:1350px;
+  background-color:#f6f8fc;
+  background-image:linear-gradient(rgba(11,31,69,.065) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(11,31,69,.065) 1.5px,transparent 1.5px);
+  background-size:90px 90px;background-position:-2px -2px}
+.sl{position:absolute;top:0;width:1080px;height:1350px}
+#navyp{top:-200px;height:1750px;background-color:#0a1f48;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.045) 1.5px,transparent 1.5px);
+  background-size:90px 90px;background-position:-2px -2px}
+#veil{inset:0;background:#f6f8fc;z-index:5}
+/* ---------- slide 1 */
+.logoTR{right:40px;top:38px;height:118px}
+.h-navy{color:var(--navy2);font-weight:700;letter-spacing:-1.5px;white-space:nowrap}
+.acc{font-weight:800;letter-spacing:-2px;white-space:nowrap;color:#1468c4;
+  text-shadow:0 2px 0 #0f5cb0,0 4px 0 #0b4f9a,0 6px 0 #093f80,0 14px 22px rgba(8,40,90,.28)}
+.ch{display:inline-block;transform-origin:50% 80%}
+#w1{left:432px;top:300px;font-size:76px;line-height:1}
+#w2{left:428px;top:396px;font-size:104px;line-height:1;perspective:700px}
+#w3{left:428px;top:510px;font-size:104px;line-height:1;perspective:700px}
+#onw{left:604px;top:712px;font-size:58px;line-height:1.16}
+#arrow{left:606px;top:872px;width:260px;height:70px;overflow:visible}
+#b1{left:606px;top:1002px;width:430px;font:500 27px/1.48 P;color:var(--navy2);letter-spacing:-.2px}
+.ln{display:block;overflow:hidden}.ln>span{display:block}
+#grad{left:-80px;top:390px;width:720px;height:960px}
+#gshadow{left:-20px;top:1290px;width:640px;height:80px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,31,69,.18),rgba(11,31,69,0))}
+/* ---------- slides 2-4 */
+.t{left:0;width:1080px;text-align:center;font:700 60px/1.12 P;color:var(--navy2);letter-spacing:-1.4px}
+.pill{left:88px;width:904px;border-radius:18px;display:grid;place-items:center;padding:20px 40px;text-align:center;
+  background:linear-gradient(120deg,#0a4f9e 0%,#1b86d6 100%);color:#fff;font:600 37px/1.28 P;letter-spacing:-.6px;
+  box-shadow:0 14px 30px rgba(10,79,158,.28),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden}
+.pill::after{content:'';position:absolute;top:0;bottom:0;width:120px;left:var(--sx,-200px);background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+.sub{left:150px;width:780px;text-align:center;font:500 27px/1.5 P;color:var(--navy2);letter-spacing:-.2px}
+.card{left:140px;top:605px;width:800px;height:760px;border-radius:70px 70px 0 0;overflow:hidden;background:#dfe7f2;
+  box-shadow:0 -6px 40px rgba(11,31,69,.16)}
+.card canvas,.card img{position:absolute;left:0;top:0}
+.card .gl{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 45%,rgba(255,255,255,0) 60%);background-size:300% 100%;background-position:150% 0}
+#stairs{position:absolute;left:0;top:0;width:800px;height:760px;overflow:visible}
+/* ---------- slide 5 */
+#c5{left:108px;top:236px;width:864px;height:880px;border-radius:52px;background-color:#fff;
+  background-image:linear-gradient(rgba(11,31,69,.045) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(11,31,69,.045) 1.5px,transparent 1.5px);
+  background-size:78px 78px;box-shadow:0 30px 60px rgba(0,8,30,.45)}
+#t5{left:0;width:864px;top:72px;text-align:center;font:800 56px/1 P;letter-spacing:-1.6px;color:#1468c4}
+.bl{left:88px;display:flex;align-items:center;gap:26px;font:500 38px/1 P;color:var(--navy2);letter-spacing:-.8px;white-space:nowrap}
+.bl i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1b86d6,#0a4f9e);display:grid;place-items:center;flex:none;box-shadow:0 6px 14px rgba(10,79,158,.3)}
+.bl i svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#p5{left:84px;width:696px;top:418px;border-radius:16px;background:var(--navy2);color:#fff;text-align:center;font:600 27px/1.38 P;padding:16px 26px;letter-spacing:-.3px}
+#hs{left:102px;top:552px;width:660px;height:290px;border-radius:30px;overflow:hidden;box-shadow:0 14px 30px rgba(11,31,69,.25)}
+/* ---------- slide 6 */
+#l6{left:390px;top:96px;width:300px}
+#c6{left:98px;top:390px;width:884px;height:1010px;border-radius:52px 52px 0 0;
+  background-color:#0a4f9e;background-image:linear-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.07) 1.5px,transparent 1.5px),linear-gradient(160deg,#1b86d6 0%,#0a4f9e 55%,#083d7c 100%);
+  background-size:90px 90px,90px 90px,100% 100%;box-shadow:0 -10px 50px rgba(10,79,158,.3);overflow:hidden}
+#k6{left:96px;width:692px;top:128px;height:124px;border-radius:24px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#eaf6ff 0%,#a6dcff 50%,#5cbcff 100%);color:var(--navy2);font:800 54px/1 P;letter-spacing:-1.6px;
+  box-shadow:0 14px 30px rgba(0,20,60,.3),inset 0 2px 0 rgba(255,255,255,.8)}
+#x6{left:40px;width:804px;top:326px;text-align:center;color:#fff;font:600 44px/1.3 P;letter-spacing:-1px}
+#n6{left:96px;width:692px;top:540px;height:112px;border-radius:20px;background:var(--navy2);display:grid;place-items:center;color:#fff;font:600 39px/1 P;letter-spacing:-.8px;
+  box-shadow:0 14px 30px rgba(0,10,40,.35);overflow:hidden}
+#n6::after{content:'';position:absolute;top:0;bottom:0;width:120px;left:var(--sx,-200px);background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg)}
+#ph6{left:110px;width:664px;top:766px;height:84px;border-radius:42px;background:var(--navy2);display:flex;align-items:center;justify-content:center;gap:16px;color:#fff;font:600 30px/1 P;letter-spacing:-.4px;
+  box-shadow:0 10px 24px rgba(0,10,40,.3)}
+#ph6 .ic{width:46px;height:46px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+#ph6 .ic svg{width:28px;height:28px;fill:#fff}
+#ph6 .sep{width:2px;height:30px;background:rgba(255,255,255,.4)}
+#ad6{left:40px;width:804px;top:880px;display:flex;justify-content:center;align-items:center;gap:10px;color:rgba(255,255,255,.92);font:500 22px/1 P}
+#ad6 .ic{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+#ad6 .ic svg{width:20px;height:20px;fill:#fff}
+/* ---------- ending */
+#white{left:0;top:0;width:1080px;height:1350px;background:radial-gradient(900px 900px at 50% 40%,#fff 0%,#f3f7fc 60%,#e6eef8 100%);z-index:50}
+#elogo{left:290px;top:250px;width:500px;z-index:51;opacity:0}
+#enums{left:540px;top:760px;transform:translateX(-50%);width:max-content;display:flex;flex-direction:column;gap:20px;z-index:51}
+.num{display:flex;align-items:center;gap:14px;opacity:0}
+.num b{font:700 56px/1 P;color:var(--navy);margin-left:6px}
+.eic{width:58px;height:58px;border-radius:50%;background:var(--azure);display:inline-grid;place-items:center;flex:none}
+.eic svg{width:30px;height:30px;fill:#fff}.eic.wa{background:#25d366}
+#eaddr{left:0;width:1080px;top:980px;display:flex;justify-content:center;align-items:center;gap:14px;z-index:51;opacity:0;font:500 30px/1 P;color:var(--ink)}
+#eaddr .eic{width:48px;height:48px}#eaddr .eic svg{width:26px;height:26px}
+</style></head>
+<body><div id="p">
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="cam" class="abs"><div id="board" class="abs">
+  <div id="navyp" class="abs"></div>
+
+  <!-- 1: hook -->
+  <div class="sl" id="s1">
+    <img class="abs logoTR" id="l1" src="assets/logo.png" alt="OrbisNexa">
+    <div id="gshadow" class="abs"></div>
+    <canvas id="grad" class="abs" width="720" height="960"></canvas>
+    <div id="w1" class="abs h-navy"></div>
+    <div id="w2" class="abs acc"></div>
+    <div id="w3" class="abs acc"></div>
+    <div id="onw" class="abs h-navy"><span class="ln"><span>Onwards to</span></span><span class="ln"><span>Germany</span></span></div>
+    <svg id="arrow" class="abs" viewBox="0 0 260 70"><g id="arg" fill="none" stroke="#1b86d6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path id="ar1" d="M6 38 Q120 30 236 34"/><path id="ar2" d="M196 12 L240 34 L198 56"/></g></svg>
+    <div id="b1" class="abs"><span class="ln"><span>Discover the common</span></span><span class="ln"><span>mistakes that lead to</span></span><span class="ln"><span>admission rejections</span></span><span class="ln"><span>and how to avoid them.</span></span></div>
+  </div>
+
+  <!-- 2: motivation letter -->
+  <div class="sl" id="s2">
+    <div class="abs t" style="top:118px"><span class="ln"><span>University-Specific</span></span><span class="ln"><span>Motivation Letter</span></span></div>
+    <div class="abs pill" style="top:318px">A generic motivation letter isn't enough.</div>
+    <div class="abs sub" style="top:466px"><span class="ln"><span>Tailor your SOP/Motivation Letter to each</span></span><span class="ln"><span>university to improve your admission chances.</span></span></div>
+    <div class="abs card"><canvas id="cw" width="800" height="760"></canvas><div class="gl"></div></div>
+  </div>
+
+  <!-- 3: CV -->
+  <div class="sl" id="s3">
+    <div class="abs t" style="top:168px"><span class="ln"><span>A Career-Oriented CV</span></span></div>
+    <div class="abs pill" style="top:280px">Your CV should highlight your skills, projects, internships, and achievements.</div>
+    <div class="abs sub" style="top:466px"><span class="ln"><span>A strong, university-focused CV can make</span></span><span class="ln"><span>a lasting impression.</span></span></div>
+    <div class="abs card"><img id="cvimg" src="assets/cv.jpg" width="800" alt="">
+      <svg id="stairs" viewBox="0 0 800 760"><defs><filter id="glw" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <path id="stp" d="M60 690 H180 V600 H300 V510 H420 V420 H540 V330 H660" fill="none" stroke="#bfe6ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#glw)"/>
+        <g id="star" filter="url(#glw)"><circle r="17" fill="#5cbcff"/><path d="M0 -9 L2.6 -2.8 9 -2.8 3.9 1.2 5.8 7.6 0 3.8 -5.8 7.6 -3.9 1.2 -9 -2.8 -2.6 -2.8Z" fill="#fff"/></g>
+        <circle id="dot" r="11" fill="#fff" filter="url(#glw)"/></svg>
+      <div class="gl"></div></div>
+  </div>
+
+  <!-- 4: right university -->
+  <div class="sl" id="s4">
+    <div class="abs t" style="top:168px"><span class="ln"><span>Not the Right University</span></span></div>
+    <div class="abs pill" style="top:280px">Applying without matching your profile can lead to rejection.</div>
+    <div class="abs sub" style="top:466px"><span class="ln"><span>Choose universities that align with your</span></span><span class="ln"><span>academics, goals, and eligibility.</span></span></div>
+    <div class="abs card"><canvas id="cp" width="800" height="760"></canvas><div class="gl"></div></div>
+  </div>
+
+  <!-- 5: how we help -->
+  <div class="sl" id="s5">
+    <div id="c5" class="abs">
+      <div id="t5" class="abs"></div>
+      <div class="abs bl" style="top:166px"><i></i><span>Personalized Motivation Letter</span></div>
+      <div class="abs bl" style="top:248px"><i></i><span>Professional CV Guidance</span></div>
+      <div class="abs bl" style="top:330px"><i></i><span>University Shortlisting</span></div>
+      <div id="p5" class="abs">We're here to strengthen your application<br>from start to finish.</div>
+      <div id="hs" class="abs"><canvas id="ch" width="660" height="290"></canvas></div>
+    </div>
+  </div>
+
+  <!-- 6: CTA -->
+  <div class="sl" id="s6">
+    <img id="l6" class="abs" src="assets/logo.png" alt="OrbisNexa">
+    <div id="c6" class="abs">
+      <div id="k6" class="abs">Let's Make It Happen!</div>
+      <div id="x6" class="abs"><span class="ln"><span>Your dream university is just one</span></span><span class="ln"><span>smart application away.</span></span></div>
+      <div id="n6" class="abs">Connect with OrbisNexa today</div>
+      <div id="ph6" class="abs"><span class="ic" data-i="wa"></span>+92 370 0035896<span class="sep"></span>+92 312 4222204</div>
+      <div id="ad6" class="abs"><span class="ic" data-i="pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
+    </div>
+  </div>
+</div></div>
+<div id="veil" class="abs"></div>
+
+<div id="white" class="abs"></div>
+<img id="elogo" class="abs" src="assets/logo.png" alt="">
+<div id="enums" class="abs">
+  <div class="num"><span class="eic p"></span><span class="eic wa"></span><b>+92 370 0035896</b></div>
+  <div class="num"><span class="eic p"></span><span class="eic wa"></span><b>+92 312 4222204</b></div>
+</div>
+<div id="eaddr" class="abs"><span class="eic pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const I = {
+  phone: 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z',
+  wa: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z',
+  pin: 'M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z',
+};
+const svg = k => `<svg viewBox="0 0 24 24"><path d="${I[k]}"/></svg>`;
+$$('.eic.p').forEach(e => e.innerHTML = svg('phone')); $$('.eic.wa').forEach(e => e.innerHTML = svg('wa')); $$('.eic.pin').forEach(e => e.innerHTML = svg('pin'));
+$$('[data-i]').forEach(e => e.innerHTML = svg(e.dataset.i));
+$$('.bl i').forEach(e => e.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>');
+const chars = (el, txt) => el.innerHTML = txt.split('').map(c => c === ' ' ? '<span class="ch">&nbsp;</span>' : `<span class="ch">${c}</span>`).join('');
+const words = (el, txt) => el.innerHTML = txt.split(' ').map(w => `<span class="ch">${w}</span>`).join(' ');
+words($('#w1'), 'Why Was Your'); chars($('#w2'), 'Admission'); chars($('#w3'), 'Rejected?'); words($('#t5'), 'How OrbisNexa Helps');
+
+const SW = 1180; $$('.sl').forEach((s, i) => s.style.left = (i * SW) + 'px');
+$('#navyp').style.left = (4 * SW - 50) + 'px'; $('#navyp').style.width = (1180) + 'px';
+
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ss = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eo3 = x => 1 - Math.pow(1 - cl(x), 3);
+// smooth bump: rises a→b, holds, falls c→d
+const bump = (t, a, b, c, d) => ss((t - a) / (b - a)) * (1 - ss((t - c) / (d - c)));
+
+// ============================================================ WebGL mesh-warp layer (2.5D rig for photos)
+class Warp {
+  constructor(canvas, src, W, H, regs) {
+    this.cv = canvas; this.W = W; this.H = H; this.regs = regs;
+    const gl = this.gl = canvas.getContext('webgl', { preserveDrawingBuffer: true, premultipliedAlpha: true, alpha: true, antialias: true });
+    const vs = `attribute vec2 p; uniform vec2 uImg; uniform vec3 uView; uniform vec2 uCan;
+      uniform vec4 uC[4]; uniform vec4 uT[4]; uniform vec2 uD[4]; varying vec2 vUv;
+      void main(){ vec2 off=vec2(0.);
+        for(int i=0;i<4;i++){ vec2 d=(p-uC[i].xy)/uC[i].zw; float w=clamp(1.-dot(d,d),0.,1.); w=w*w*(3.-2.*w);
+          vec2 r=p-uT[i].xy; float c=cos(uT[i].z), s=sin(uT[i].z);
+          vec2 tp=vec2(c*r.x-s*r.y, s*r.x+c*r.y)*uT[i].w+uT[i].xy+uD[i]; off+=w*(tp-p); }
+        vec2 q=p+off; vec2 sp=q*uView.x+uView.yz;
+        gl_Position=vec4(sp.x/uCan.x*2.-1., 1.-sp.y/uCan.y*2., 0., 1.); vUv=p/uImg; }`;
+    const fs = `precision highp float; uniform sampler2D tex; varying vec2 vUv; uniform float uB; void main(){ vec4 c=texture2D(tex,vUv); gl_FragColor=vec4(c.rgb*uB,c.a); }`;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+    const pr = this.pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    const NX = 90, NY = 90, v = [], idx = [];
+    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) v.push(i / NX * W, j / NY * H);
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i; idx.push(a, a + 1, a + NX + 1, a + 1, a + NX + 2, a + NX + 1); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    this.n = idx.length; const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    this.u = k => gl.getUniformLocation(pr, k);
+    gl.uniform2f(this.u('uImg'), W, H); gl.uniform2f(this.u('uCan'), canvas.width, canvas.height);
+    const C = new Float32Array(16); regs.forEach((r, i) => C.set([r.c[0], r.c[1], r.r[0], r.r[1]], i * 4));
+    for (let i = regs.length; i < 4; i++) C.set([-9999, -9999, 1, 1], i * 4);
+    gl.uniform4fv(this.u('uC'), C);
+    this.ready = new Promise(res => { const im = new Image(); im.onload = () => {
+      const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE)); res(); }; im.src = src; });
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+  // view: {k, ox, oy}; pose: per region {a, s, x, y}
+  draw(view, pose, bright = 1) {
+    const gl = this.gl; gl.viewport(0, 0, this.cv.width, this.cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    const T = new Float32Array(16), D = new Float32Array(8);
+    this.regs.forEach((r, i) => { const q = pose[i] || {}; T.set([r.p[0], r.p[1], q.a || 0, q.s || 1], i * 4); D.set([q.x || 0, q.y || 0], i * 2); });
+    for (let i = this.regs.length; i < 4; i++) T.set([0, 0, 0, 1], i * 4);
+    gl.uniform4fv(this.u('uT'), T); gl.uniform2fv(this.u('uD'), D); gl.uniform3f(this.u('uView'), view.k, view.ox, view.oy); gl.uniform1f(this.u('uB'), bright);
+    gl.drawElements(gl.TRIANGLES, this.n, gl.UNSIGNED_SHORT, 0);
+  }
+}
+// cover-fit with Ken Burns zoom z and alignment fx,fy (0..1)
+const cover = (cw, ch, W, H, z = 1, fx = .5, fy = .5) => { const k = Math.max(cw / W, ch / H) * z; return { k, ox: (cw - W * k) * fx, oy: (ch - H * k) * fy }; };
+
+// graduate rig (asset px 905x1300): head, both hands + diploma, tassel, whole body
+const GR = new Warp($('#grad'), 'assets/grad.png', 905, 1300, [
+  { c: [460, 190], r: [175, 230], p: [460, 395] },
+  { c: [290, 690], r: [200, 320], p: [420, 980] },
+  { c: [626, 80], r: [42, 90], p: [626, 22] },
+  { c: [452, 640], r: [760, 980], p: [452, 1300] }]);
+const WR = new Warp($('#cw'), 'assets/write.jpg', 1200, 1118, [
+  { c: [450, 400], r: [190, 240], p: [650, 470] },
+  { c: [660, 720], r: [260, 170], p: [900, 720] }]);
+const PZ = new Warp($('#cp'), 'assets/puzzle.jpg', 1100, 1025, [
+  { c: [300, 690], r: [560, 420], p: [0, 900] }]);
+const HS = new Warp($('#ch'), 'assets/shake.jpg', 1200, 600, [
+  { c: [625, 225], r: [600, 190], p: [625, 225] }]);
+
+// ============================================================ timeline
+window.SFX = []; const S = (k, t, g = 1) => window.SFX.push([k, +t.toFixed(3), g]);
+const MV = [7.6, 14.6, 21.6, 28.6, 35.6], MD = 1.25;          // camera moves between slides
+const END = 41.9, DUR = END + 6.6; window.DUR = DUR; window.END = END;
+const tl = gsap.timeline({ paused: true });
+
+// ---- slide 1
+S('reverse_swell', -.3, .2);
+tl.fromTo('#veil', { opacity: 1 }, { opacity: 0, duration: .9, ease: 'power2.out' }, 0);
+tl.fromTo('#l1', { opacity: 0, scale: .5, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: .8, ease: 'back.out(2)' }, .35); S('pop', .4, .3);
+tl.fromTo('#w1 .ch', { opacity: 0, y: 50, rotationX: -80 }, { opacity: 1, y: 0, rotationX: 0, duration: .65, stagger: .1, ease: 'back.out(1.8)' }, .9); S('whoosh', .9, .25);
+tl.fromTo('#w2 .ch', { opacity: 0, y: 90, scale: .4, rotationX: -100 }, { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: .6, stagger: .045, ease: 'back.out(2)' }, 1.35); S('punch', 1.45, .4);
+tl.fromTo('#w3 .ch', { opacity: 0, y: 90, scale: .4, rotationX: -100 }, { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: .6, stagger: .045, ease: 'back.out(2)' }, 1.8); S('punch', 1.9, .4);
+tl.fromTo('#w3', { rotation: 0 }, { keyframes: [{ rotation: -2.5, duration: .08 }, { rotation: 2, duration: .08 }, { rotation: -1, duration: .08 }, { rotation: 0, duration: .1 }] }, 2.55); S('impact_soft', 2.55, .45);
+tl.fromTo('#onw .ln>span', { yPercent: 105 }, { yPercent: 0, duration: .7, stagger: .12, ease: 'power3.out' }, 2.95); S('swoosh_up', 2.95, .3);
+tl.fromTo('#ar1', { strokeDasharray: 240, strokeDashoffset: 240 }, { strokeDashoffset: 0, duration: .55, ease: 'power2.inOut' }, 3.45);
+tl.fromTo('#ar2', { strokeDasharray: 100, strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: .3, ease: 'power2.out' }, 3.92); S('whoosh', 3.45, .2); S('tick', 4.0, .3);
+tl.fromTo('#b1 .ln>span', { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, stagger: .1, ease: 'power3.out' }, 4.3); S('shimmer', 4.35, .2);
+// arrow launches the camera toward slide 2
+tl.to('#arg', { x: 60, duration: .35, ease: 'power2.in' }, MV[0] - .25); S('whoosh', MV[0] - .1, .45);
+
+// ---- slides 2-4: same choreography, each starting as the camera settles
+const inSlide = (id, t0, sfx = true) => {
+  const s = '#' + id;
+  tl.fromTo(`${s} .t .ln>span`, { yPercent: 110 }, { yPercent: 0, duration: .7, stagger: .12, ease: 'power3.out' }, t0);
+  tl.fromTo(`${s} .pill`, { scaleX: .08, scaleY: .5, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: .75, ease: 'expo.out' }, t0 + .45);
+  tl.fromTo(`${s} .pill`, { color: 'rgba(255,255,255,0)' }, { color: 'rgba(255,255,255,1)', duration: .4 }, t0 + .85);
+  tl.fromTo(`${s} .pill`, { '--sx': '-200px' }, { '--sx': '1100px', duration: 1.1, ease: 'power2.inOut' }, t0 + 1.2);
+  tl.fromTo(`${s} .sub .ln>span`, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, stagger: .1, ease: 'power3.out' }, t0 + 1.0);
+  tl.fromTo(`${s} .card`, { y: 520, rotationX: 28, transformPerspective: 1400, transformOrigin: '50% 0%' }, { y: 0, rotationX: 0, duration: 1.15, ease: 'power3.out' }, t0 + .2);
+  tl.fromTo(`${s} .gl`, { backgroundPosition: '150% 0' }, { backgroundPosition: '-50% 0', duration: 1.4, ease: 'power2.inOut' }, t0 + 1.6);
+  if (sfx) { S('swoosh_up', t0 + .2, .35); S('impact_soft', t0 + .55, .3); S('shimmer', t0 + 1.25, .22); S('click', t0 + 1.05, .2); }
+};
+inSlide('s2', MV[0] + MD - .45);
+inSlide('s3', MV[1] + MD - .45);
+inSlide('s4', MV[2] + MD - .45);
+// CV stairs: glowing path draws, then a light climbs it
+tl.fromTo('#stp', { strokeDasharray: 1300, strokeDashoffset: 1300 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, MV[1] + MD + 1.1); S('shimmer', MV[1] + MD + 1.2, .25);
+tl.fromTo('#star', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: .5, ease: 'back.out(3)' }, MV[1] + MD + 2.6); S('coin', MV[1] + MD + 2.65, .3);
+
+// ---- slide 5
+const t5 = MV[3] + MD - .45;
+tl.fromTo('#c5', { scale: .6, rotationY: -35, opacity: 0, transformPerspective: 1600 }, { scale: 1, rotationY: 0, opacity: 1, duration: 1.0, ease: 'power3.out' }, t5); S('swoosh_up', t5, .35);
+tl.fromTo('#t5 .ch', { opacity: 0, y: 40, rotationX: -90 }, { opacity: 1, y: 0, rotationX: 0, duration: .6, stagger: .1, ease: 'back.out(1.8)' }, t5 + .5); S('punch', t5 + .55, .3);
+$$('.bl').forEach((b, i) => { const t = t5 + 1.1 + i * .3;
+  tl.fromTo(b, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .55, ease: 'power3.out' }, t);
+  tl.fromTo(b.querySelector('i'), { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(3)' }, t + .1);
+  tl.fromTo(b.querySelector('path'), { strokeDasharray: 24, strokeDashoffset: 24 }, { strokeDashoffset: 0, duration: .35 }, t + .35); S('pop', t + .12, .3); });
+tl.fromTo('#p5', { opacity: 0, scale: .85, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: .6, ease: 'back.out(1.8)' }, t5 + 2.15); S('impact_soft', t5 + 2.2, .25);
+tl.fromTo('#hs', { opacity: 0, y: 60, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .8, ease: 'power3.out' }, t5 + 2.5); S('swoosh_up', t5 + 2.5, .25);
+
+// ---- slide 6
+const t6 = MV[4] + MD - .45;
+tl.fromTo('#l6', { opacity: 0, y: -60, scale: .6 }, { opacity: 1, y: 0, scale: 1, duration: .8, ease: 'back.out(1.8)' }, t6); S('pop', t6 + .1, .3);
+tl.fromTo('#c6', { y: 900 }, { y: 0, duration: 1.0, ease: 'power3.out' }, t6 + .1); S('swoosh_up', t6 + .1, .35);
+tl.fromTo('#k6', { scale: 0, rotation: -6, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .7, ease: 'back.out(2.2)' }, t6 + .75); S('punch', t6 + .85, .35);
+tl.fromTo('#x6 .ln>span', { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, stagger: .12, ease: 'power3.out' }, t6 + 1.2); S('shimmer', t6 + 1.25, .2);
+tl.fromTo('#n6', { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(1.8)' }, t6 + 1.7); S('click', t6 + 1.75, .25);
+tl.fromTo('#ph6', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .55, ease: 'power3.out' }, t6 + 2.1); S('pop', t6 + 2.15, .3);
+tl.fromTo('#ph6 .ic', { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(3)' }, t6 + 2.2);
+tl.fromTo('#ad6', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .55, ease: 'power3.out' }, t6 + 2.4);
+tl.fromTo('#n6', { '--sx': '-200px' }, { '--sx': '900px', duration: 1.0, ease: 'power2.inOut' }, t6 + 2.9); S('shimmer', t6 + 2.95, .2);
+tl.to('#n6', { scale: 1.05, duration: .3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, t6 + 4.1); S('tick', t6 + 4.15, .25);
+tl.to('#k6', { scale: 1.04, duration: .35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, t6 + 3.4);
+MV.forEach(t => S('whoosh', t + .05, .4));
+
+// ---- ENDING: white card, logo drops from the top with a full turn, contacts underneath
+gsap.set('#white', { y: '100%' });
+S('reverse_swell', END - 1.15, .25);
+tl.to('#white', { y: 0, duration: .6, ease: 'power3.inOut' }, END); S('whoosh', END, .35);
+tl.fromTo('#elogo', { opacity: 1, y: -1000, rotation: -360, scale: .55 }, { y: 0, rotation: 0, scale: 1, duration: 1.4, ease: 'power3.out' }, END + .3); S('swoosh_up', END + .3, .4);
+S('impact_soft', END + 1.25, .6); S('sub_drop', END + 1.25, .3); S('shimmer', END + 1.3, .3);
+$$('.num').forEach((el, i) => { const t = END + 1.9 + i * .3;
+  tl.fromTo(el, { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, ease: 'power3.out' }, t);
+  tl.fromTo(el.querySelectorAll('.eic'), { scale: .3 }, { scale: 1, duration: .45, stagger: .07, ease: 'back.out(2.2)' }, t); S('pop', t + .05, .35); });
+tl.fromTo('#eaddr', { opacity: 0, y: 26, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, END + 2.6);
+tl.fromTo('#eaddr .eic', { scale: .2 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, END + 2.6); S('pop', END + 2.65, .35);
+tl.to('#elogo', { y: -10, duration: 4, ease: 'sine.inOut' }, END + 1.8);
+tl.set({}, {}, DUR);
+
+// ============================================================ per-frame procedural motion
+function camAt(t) {
+  let x = 0, u = 0, k = -1;
+  for (let i = 0; i < MV.length; i++) if (t >= MV[i]) { k = i; }
+  if (k < 0) x = 0; else { u = cl((t - MV[k]) / MD); x = (k + eio(u)) * SW; }
+  const mov = k >= 0 && u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0;
+  // velocity for motion blur
+  const vel = k >= 0 && u > 0 && u < 1 ? SW / MD * (6 * u * (1 - u)) * (u < .5 ? 4 * u * u : 4 * (1 - u) * (1 - u)) / Math.max(.001, 6 * u * (1 - u)) : 0;
+  const drift = 6 * Math.sin(t * .45), dy = 4 * Math.sin(t * .33 + 1);
+  const z = 1.0 + .012 * Math.sin(t * .2) - .1 * mov;
+  const ry = -5 * mov;
+  $('#board').style.transform = `translate(${-x + drift}px,${dy}px)`;
+  $('#cam').style.transform = `perspective(1800px) rotateY(${ry}deg) scale(${z})`;
+  const b = Math.min(26, vel * .012);
+  $('#mbg').setAttribute('stdDeviation', `${b.toFixed(2)} 0`);
+  $('#board').style.filter = b > .3 ? 'url(#mb)' : 'none';
+  return x;
+}
+
+function gradAt(t) {
+  // entrance: rises from below; idle: breathing, sway; gestures: tilt toward text, diploma lift, nod
+  const rise = 1 - eo3((t - .55) / 1.1);
+  $('#grad').style.transform = `translateY(${rise * 700}px)`;
+  $('#gshadow').style.opacity = 1 - rise;
+  const br = Math.sin(t * 2 * Math.PI / 3.6);
+  const tilt = .05 * bump(t, 1.9, 2.6, 4.2, 5.0) - .03 * bump(t, 5.6, 6.2, 7.0, 7.6) + .012 * Math.sin(t * .9);
+  const nod = .035 * Math.sin(Math.PI * cl((t - 4.6) / .5)) * (t > 4.6 && t < 5.1 ? 1 : 0) + .03 * Math.sin(Math.PI * cl((t - 5.1) / .5)) * (t > 5.1 && t < 5.6 ? 1 : 0);
+  const lift = bump(t, 3.2, 3.9, 5.6, 6.4);
+  const head = { a: tilt, s: 1, x: 3 * Math.sin(t * .7), y: -2 * br + 10 * nod * 10 * .1 + nod * 60 };
+  const hands = { a: -.06 * lift + .01 * Math.sin(t * 1.3), s: 1, x: 6 * lift, y: -34 * lift + 3 * br };
+  const hv = .05 * bump(t, 1.9, 2.6, 4.2, 5.0);
+  const tas = { a: .18 * Math.sin(t * 2.6) * Math.exp(-((t % 3.2)) * .4) + hv * 2.2 + .05 * Math.sin(t * 1.7), s: 1 };
+  const body = { a: .006 * Math.sin(t * .6), s: 1 + .0045 * br, x: 0, y: 0 };
+  GR.draw({ k: .70, ox: 40, oy: 50 }, [head, hands, tas, body]);
+}
+function writeAt(t, t0) {
+  const z = 1.16 - .1 * eo3((t - t0) / 6), v = cover(800, 760, 1200, 1118, z, .25, .3);
+  const w = bump(t, t0 + .8, t0 + 1.2, t0 + 7, t0 + 7.4);
+  const pen = { a: .03 * Math.sin(t * 9) * w, s: 1, x: (10 * Math.sin(t * 4.3) + 6 * Math.sin(t * 9.1)) * w, y: (4 * Math.sin(t * 7.7 + 1)) * w };
+  const other = { a: 0, s: 1, x: 2 * Math.sin(t * .8), y: 1.5 * Math.sin(t * .6) };
+  WR.draw(v, [pen, other]);
+}
+function cvAt(t, t0) {
+  const z = 1.14 - .1 * eo3((t - t0) / 6), x = -40 * eo3((t - t0) / 6);
+  $('#cvimg').style.transform = `translate(${x}px,0) scale(${z})`; $('#cvimg').style.transformOrigin = '60% 40%';
+  // light climbs the stairs
+  const P = $('#stp'), L = P.getTotalLength(), q = cl((t - (t0 + 2.8)) % 3.2 / 2.6);
+  const pt = P.getPointAtLength(L * eio(q)); const vis = t > t0 + 2.8 ? Math.sin(Math.PI * q) : 0;
+  $('#dot').setAttribute('cx', pt.x); $('#dot').setAttribute('cy', pt.y); $('#dot').style.opacity = vis;
+  $('#star').setAttribute('transform', `translate(660,${330 - 22 + 4 * Math.sin(t * 2)})`);
+}
+function puzzleAt(t, t0) {
+  const z = 1.12 - .08 * eo3((t - t0) / 6), v = cover(800, 760, 1100, 1025, z, .4, .55);
+  const reach = bump(t, t0 + 1.6, t0 + 2.6, t0 + 3.4, t0 + 4.2) * .85 + bump(t, t0 + 4.4, t0 + 5.3, t0 + 6.4, t0 + 7.2);
+  PZ.draw(v, [{ a: -.03 * reach + .006 * Math.sin(t * 1.1), s: 1, x: 70 * reach + 3 * Math.sin(t * .9), y: -38 * reach + 2 * Math.sin(t * 1.3) }]);
+}
+function shakeAt(t, t0) {
+  const v = cover(660, 290, 1200, 600, 1.12 - .06 * eo3((t - t0) / 5), .5, .45);
+  const e = bump(t, t0 + .3, t0 + .7, t0 + 2.8, t0 + 3.3);
+  HS.draw(v, [{ a: .02 * Math.sin(t * 2 * Math.PI * 1.5) * e, s: 1, x: 0, y: 14 * Math.sin(t * 2 * Math.PI * 1.5) * e }]);
+}
+
+window.renderAt = t => {
+  tl.seek(t, false);
+  if (t < END + .7) {
+    const x = camAt(t), vis = i => Math.abs(i * SW - x) < 1500;
+    if (vis(0)) gradAt(t);
+    if (vis(1)) writeAt(t, MV[0] + MD - .45);
+    if (vis(2)) cvAt(t, MV[1] + MD - .45);
+    if (vis(3)) puzzleAt(t, MV[2] + MD - .45);
+    if (vis(4)) shakeAt(t, MV[3] + MD + 2.1);
+    // arrow idles with a gentle nudge once drawn
+    if (t > 4.3 && t < MV[0] - .3) $('#arg').style.transform = `translateX(${8 * Math.sin((t - 4.3) * 3)}px)`;
+  }
+  return true;
+};
+window.ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all(['400', '500', '600', '700', '800'].map(w => document.fonts.load(`${w} 40px P`)));
+  await Promise.all([GR.ready, WR.ready, PZ.ready, HS.ready, ...$$('img').map(i => i.decode().catch(() => 0))]);
+  window.renderAt(0);
+  return true;
+})();
+</script>
+</body></html>
