@@ -1,0 +1,247 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OrbisNexa — "Could Europe be the perfect study destination for you?" Instagram carousel, 6 slides.
+     Laid out on a 1200 x 1500 canvas (same 4:5 grid as the reference set) and exported at 1080 x 1350.
+     Photos: Pexels (free licence) — see CREDITS.md. Banknotes, cap, balloons and birds are drawn here (SVG/CSS). -->
+<style>
+  @font-face { font-family: P; font-weight: 300; src: url(assets/poppins-latin-300-normal.woff2); }
+  @font-face { font-family: P; font-weight: 400; src: url(assets/poppins-latin-400-normal.woff2); }
+  @font-face { font-family: P; font-weight: 500; src: url(assets/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: P; font-weight: 600; src: url(assets/poppins-latin-600-normal.woff2); }
+  @font-face { font-family: P; font-weight: 700; src: url(assets/poppins-latin-700-normal.woff2); }
+  @font-face { font-family: P; font-weight: 800; src: url(assets/poppins-latin-800-normal.woff2); }
+  :root { --navy: #0b1a33; --navy2: #0b1f45; --royal: #0a4f9e; --azure: #1b86d6; --sky: #5cbcff; --ink: #0b1f45;
+          --acc: linear-gradient(135deg, #0a4f9e 0%, #1574c4 55%, #1b86d6 100%); }
+  html, body { margin: 0; background: #888; }
+  .s { position: relative; width: 1200px; height: 1500px; overflow: hidden; font-family: P, sans-serif; color: var(--ink);
+       background-color: #fbfcfe; margin-bottom: 20px;
+       background-image: linear-gradient(#eef1f5 2px, transparent 2px), linear-gradient(90deg, #eef1f5 2px, transparent 2px);
+       background-size: 90px 90px; background-position: 16px 76px; }
+  .abs { position: absolute; }
+  .h2 { left: 0; width: 1200px; top: 172px; text-align: center; font: 700 62px/1.1 P; letter-spacing: -1.6px; color: var(--navy2); }
+  .box { background: var(--acc); color: #fff; box-shadow: 0 18px 34px rgba(10,79,158,.22); }
+  b { font-weight: 600; }
+
+  /* ---------- 1 · cover */
+  #s1 { background-color: #0d2148; background-image: linear-gradient(rgba(255,255,255,.035) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.035) 2px, transparent 2px); }
+  #s1 .vig { inset: 0; background: radial-gradient(1100px 800px at 50% 35%, rgba(27,134,214,.16), transparent 70%); }
+  #s1 .lg { right: 40px; top: 36px; width: 176px; height: 168px; border-radius: 26px; background: #fff; display: grid; place-items: center;
+            box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+  #s1 .lg img { width: 150px; }
+  #s1 .t1 { left: 120px; top: 232px; font: 300 132px/1 P; letter-spacing: -4px; color: #fff; white-space: nowrap; }
+  #s1 .t1 span { font-weight: 700; letter-spacing: -4px;
+                 background: linear-gradient(100deg, #5cbcff, #8fd3ff 60%, #5cbcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #s1 .t2 { left: 122px; top: 366px; font: 600 88px/1 P; letter-spacing: -3px; color: #fff; white-space: nowrap; }
+  #s1 .t3 { left: 120px; top: 552px; height: 134px; padding: 0 34px; border-radius: 14px; display: flex; align-items: center;
+            font: 600 56px/1 P; letter-spacing: -1.6px; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+  #s1 .cap { left: 680px; top: 360px; width: 410px; }
+  .lm { position: absolute; filter: drop-shadow(26px -18px 8px rgba(3,10,30,.5)); }
+  .lm2 { position: absolute; }
+  #s1 .ground { left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(180deg, rgba(13,33,72,0), rgba(13,33,72,.55)); }
+
+  /* ---------- 2 · students who value */
+  #s2 .girl { left: 128px; top: 352px; height: 1160px; filter: drop-shadow(34px 6px 0 rgba(20,40,80,.07));
+              -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 70px); mask-image: linear-gradient(90deg, transparent 0, #000 70px); }
+  .tag { position: absolute; width: 226px; height: 196px; box-sizing: border-box; border-radius: 18px; padding: 0 26px;
+         display: flex; align-items: center; font: 600 40px/1.12 P; letter-spacing: -1.2px; }
+
+  /* ---------- 3 · living expenses */
+  .note { position: absolute; width: 460px; height: 216px; transform-style: preserve-3d; }
+  .note i { position: absolute; top: 0; height: 216px; display: block; background-repeat: no-repeat; backface-visibility: visible; }
+  #s3 .notes { left: 0; top: 0; width: 1200px; height: 640px; perspective: 1500px; }
+  #s3 .ttl { left: 0; width: 1200px; top: 722px; text-align: center; font: 700 82px/1.1 P; letter-spacing: -2.6px;
+             background: linear-gradient(100deg, #0a4f9e, #1b86d6 55%, #3aa6ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #s3 table { position: absolute; left: 80px; top: 912px; width: 1040px; border-collapse: separate; border-spacing: 0; border: 2px solid #c9d1dc;
+              border-radius: 24px; overflow: hidden; background: #f2f4f7; box-shadow: 0 16px 36px rgba(11,31,69,.07); }
+  #s3 td, #s3 th { height: 116px; text-align: center; font: 500 36px/1 P; letter-spacing: -1px; color: var(--navy2); border-top: 2px solid #cfd6df; }
+  #s3 th { height: 108px; font-weight: 600; border-top: 0; }
+  #s3 td + td, #s3 th + th { border-left: 2px solid #cfd6df; }
+  #s3 .mid { background: #e8f3fd; }
+  #s3 td.v { font-size: 34px; letter-spacing: -1.2px; }
+
+  /* ---------- 4 · career */
+  #s4 .panel { left: 66px; top: 380px; width: 884px; height: 478px; border-radius: 36px; }
+  #s4 .txt { left: 112px; top: 440px; width: 470px; font: 300 40px/1.32 P; letter-spacing: -1.3px; color: #fff; }
+  #s4 .txt b { font-weight: 600; }
+  #s4 .boy { left: 492px; top: 352px; height: 1170px; }
+
+  /* ---------- 5 · life & culture */
+  #s5 .photo { left: 0; top: 330px; width: 1200px; height: 1170px; background: url(assets/life.jpg) center 62%/cover;
+               -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.35) 90px, #000 290px); mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.35) 90px, #000 290px); }
+  #s5 .pill { left: 155px; top: 286px; width: 890px; height: 174px; border-radius: 36px; display: grid; place-items: center; text-align: center;
+              font: 300 41px/1.32 P; letter-spacing: -1.2px; }
+  #s5 .pill b { font-weight: 600; }
+
+  /* ---------- 6 · CTA */
+  #s6 .lg { left: 470px; top: 150px; width: 260px; }
+  #s6 .q { left: 0; width: 1200px; top: 470px; text-align: center; font: 300 50px/1.36 P; letter-spacing: -1.6px; color: var(--navy2); }
+  #s6 .q b { font-weight: 600; }
+  #s6 .plane { left: 270px; top: 678px; width: 660px; filter: drop-shadow(0 30px 26px rgba(11,31,69,.18)); }
+  #s6 .go { left: 172px; top: 1008px; width: 856px; height: 122px; border-radius: 20px; display: grid; place-items: center; font: 600 44px/1 P; letter-spacing: -1.4px; }
+  #s6 .apply { left: 0; width: 1200px; top: 1186px; text-align: center; font: 600 54px/1 P; letter-spacing: -1.8px; color: var(--navy2); }
+  #s6 .ct { left: 0; width: 1200px; top: 1322px; display: flex; justify-content: center; }
+  #s6 .ct div { display: flex; align-items: center; gap: 16px; height: 78px; padding: 0 34px 0 12px; border-radius: 40px; background: var(--navy2);
+                color: #fff; font: 500 31px/1 P; letter-spacing: -.4px; box-shadow: 0 12px 26px rgba(11,31,69,.25); }
+  .ic { width: 56px; height: 56px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+  .ic svg { width: 30px; height: 30px; }
+  #s6 .ct .sep { width: 2px; height: 34px; background: rgba(255,255,255,.35); padding: 0; border-radius: 0; box-shadow: none; }
+</style></head>
+<body>
+
+<!-- 1 -->
+<section class="s" id="s1">
+  <div class="abs vig"></div>
+  <div class="abs lg"><img src="assets/logo.png" alt="OrbisNexa Consultancy"></div>
+  <div class="abs t1">Could <span>Europe</span></div>
+  <div class="abs t2">be the perfect</div>
+  <div class="abs t3 box">study destination for you?</div>
+  <!-- graduation cap -->
+  <svg class="abs cap" viewBox="0 0 410 240">
+    <defs>
+      <linearGradient id="cb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3446"/><stop offset=".55" stop-color="#0c111b"/><stop offset="1" stop-color="#05070c"/></linearGradient>
+      <linearGradient id="ct" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a4558"/><stop offset=".5" stop-color="#151b27"/><stop offset="1" stop-color="#232c3b"/></linearGradient>
+      <linearGradient id="cs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a2130"/><stop offset=".35" stop-color="#4a5669"/><stop offset=".6" stop-color="#151b27"/><stop offset="1" stop-color="#070a10"/></linearGradient>
+      <linearGradient id="tz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset=".5" stop-color="#5cbcff"/><stop offset="1" stop-color="#1b86d6"/></linearGradient>
+    </defs>
+    <path d="M118 118 C120 150 122 178 128 196 C170 226 268 232 318 200 C326 180 330 150 330 122 Z" fill="url(#cs)"/>
+    <path d="M128 196 C170 222 268 228 318 200 C300 214 250 224 210 222 C170 220 140 210 128 196Z" fill="#05070c" opacity=".6"/>
+    <path d="M42 24 L398 102 L262 150 L190 140 Z" fill="url(#ct)"/>
+    <path d="M42 24 L190 140 L262 150 L398 102 L400 108 L262 158 L188 148 L38 28 Z" fill="#0a0e16"/>
+    <path d="M42 24 L398 102" stroke="#5a667a" stroke-width="1.6" opacity=".7"/>
+    <ellipse cx="214" cy="80" rx="9" ry="5" fill="#0a0e16"/>
+    <path d="M214 80 C150 76 60 70 40 64 C34 84 30 110 28 134" fill="none" stroke="#7fcbff" stroke-width="3.2"/>
+    <circle cx="28" cy="136" r="7" fill="#9ad6ff"/>
+    <path d="M21 140 L35 140 L42 214 C36 222 20 222 14 214 Z" fill="url(#tz)"/>
+    <path d="M22 150 L19 212 M28 150 L28 216 M34 150 L37 212" stroke="#0a4f9e" stroke-width="1.4" opacity=".45"/>
+  </svg>
+  <!-- balloons & birds -->
+  <svg class="abs" style="left:420px;top:1010px;width:170px;height:110px" viewBox="0 0 170 110">
+    <g><ellipse cx="22" cy="40" rx="12" ry="14" fill="#5cbcff"/><path d="M14 50 L20 60 L24 60 L30 50Z" fill="#1b86d6"/><rect x="19" y="60" width="6" height="5" fill="#8a5a2b"/></g>
+    <g><ellipse cx="88" cy="20" rx="16" ry="18" fill="#ffffff"/><path d="M88 2 C80 10 80 30 88 38 C96 30 96 10 88 2Z" fill="#1b86d6"/><path d="M77 32 L85 44 L91 44 L99 32Z" fill="#cfe9ff"/><rect x="84" y="44" width="8" height="6" fill="#8a5a2b"/></g>
+    <g><ellipse cx="128" cy="72" rx="10" ry="12" fill="#0a4f9e"/><path d="M128 60 C123 66 123 78 128 84 C133 78 133 66 128 60Z" fill="#5cbcff"/><rect x="125" y="85" width="6" height="4" fill="#8a5a2b"/></g>
+  </svg>
+  <svg class="abs" style="left:850px;top:1020px;width:250px;height:80px" viewBox="0 0 250 80" fill="none" stroke="#06112a" stroke-width="2.6" stroke-linecap="round">
+    <path d="M10 40 q6 -6 12 0 q6 -6 12 0"/><path d="M56 22 q5 -5 10 0 q5 -5 10 0"/><path d="M96 46 q7 -7 14 0 q7 -7 14 0"/><path d="M140 18 q5 -5 10 0 q5 -5 10 0"/>
+    <path d="M176 36 q6 -6 12 0 q6 -6 12 0"/><path d="M214 14 q4 -4 8 0 q4 -4 8 0"/><path d="M60 58 q4 -4 8 0 q4 -4 8 0"/><path d="M200 60 q5 -5 10 0 q5 -5 10 0"/>
+  </svg>
+  <!-- planes -->
+  <img class="lm" src="assets/plane.png" style="left:250px;top:820px;width:180px;transform:rotate(8deg)">
+  <img class="lm" src="assets/plane.png" style="left:960px;top:958px;width:120px;transform:scaleX(-1) rotate(4deg)">
+  <!-- landmarks (back to front) -->
+  <img class="lm" src="assets/bigben.png" style="left:80px;top:890px;height:740px">
+  <img class="lm" src="assets/eiffel.png" style="left:322px;top:900px;height:690px">
+  <img class="lm" src="assets/pisa.png" style="left:690px;top:1000px;height:580px">
+  <img class="lm" src="assets/colosseum.png" style="left:770px;top:1110px;width:640px">
+  <div class="abs ground"></div>
+</section>
+
+<!-- 2 -->
+<section class="s" id="s2">
+  <div class="abs h2">Perfect for students who value</div>
+  <img class="abs girl" src="assets/girl.png" alt="">
+  <div class="tag box" style="left:140px;top:420px">Career Growth</div>
+  <div class="tag box" style="left:802px;top:378px">Student-Friendly Living</div>
+  <div class="tag box" style="left:48px;top:688px">Global Exposure</div>
+  <div class="tag box" style="left:908px;top:670px">Modern Learning</div>
+</section>
+
+<!-- 3 -->
+<section class="s" id="s3">
+  <div class="abs notes" id="notes"></div>
+  <div class="abs ttl">Living Expenses</div>
+  <table>
+    <tr><th style="width:350px">Category</th><th class="mid" style="width:340px">Monthly Cost €</th><th>Monthly Cost PKR</th></tr>
+    <tr><td>Student</td><td class="mid">650 - 1,100</td><td class="v">195,000 - 330,000</td></tr>
+    <tr><td>Individual</td><td class="mid">950 - 1,500</td><td class="v">285,000 - 450,000</td></tr>
+    <tr><td>Family</td><td class="mid">1,700 - 2,400</td><td class="v">510,000 - 720,000</td></tr>
+  </table>
+</section>
+
+<!-- 4 -->
+<section class="s" id="s4">
+  <div class="abs h2">Career &amp; PR Opportunities</div>
+  <div class="abs panel box"></div>
+  <div class="abs txt">Strong demand in <b>Technology, Healthcare, Business &amp; Engineering</b> especially in countries like <b>Germany, Ireland, France &amp; the Netherlands.</b></div>
+  <img class="abs boy" src="assets/boy.png" alt="">
+</section>
+
+<!-- 5 -->
+<section class="s" id="s5">
+  <div class="abs photo"></div>
+  <div class="abs h2">Life &amp; Culture</div>
+  <div class="abs pill box"><div>Modern lifestyle with a strong focus on<br><b>freedom, safety, travel, and quality living.</b></div></div>
+</section>
+
+<!-- 6 -->
+<section class="s" id="s6">
+  <img class="abs lg" src="assets/logo.png" alt="OrbisNexa Consultancy">
+  <div class="abs q">So if you dream of<br><b>international exposure, career growth &amp;<br>global opportunities...</b></div>
+  <img class="abs plane" src="assets/plane.png" alt="">
+  <div class="abs go box">Europe could be your next destination</div>
+  <div class="abs apply">Apply with OrbisNexa today</div>
+  <div class="abs ct"><div>
+    <span class="ic"><svg viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></span>
+    +92 370 0035896 <span class="sep"></span> +92 312 4222204
+  </div></div>
+</section>
+
+<script>
+/* banknotes: an illustrative "Rs" note (not a copy of any real note) drawn as SVG, then bent in 3D by slicing it into strips */
+function noteSVG(d, c1, c2, ink) {
+  const g = [];
+  for (let i = 0; i < 16; i++) g.push(`<ellipse cx="300" cy="108" rx="${40 + i * 9}" ry="${26 + i * 5}" fill="none" stroke="${ink}" stroke-opacity=".10" stroke-width="1.2"/>`);
+  for (let i = 0; i < 26; i++) g.push(`<path d="M0 ${12 + i * 8} Q115 ${i * 8 - 18} 230 ${12 + i * 8} T460 ${12 + i * 8}" fill="none" stroke="${ink}" stroke-opacity=".07" stroke-width="1"/>`);
+  const ros = []; for (let i = 0; i < 24; i++) ros.push(`<ellipse cx="0" cy="0" rx="46" ry="15" transform="rotate(${i * 7.5})" fill="none" stroke="${ink}" stroke-opacity=".38" stroke-width="1.1"/>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="216" viewBox="0 0 460 216">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient>
+  <radialGradient id="w" cx=".27" cy=".5" r=".22"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="460" height="216" fill="url(#g)"/>${g.join('')}
+  <rect x="9" y="9" width="442" height="198" fill="none" stroke="${ink}" stroke-opacity=".45" stroke-width="2"/>
+  <rect x="15" y="15" width="430" height="186" fill="none" stroke="${ink}" stroke-opacity=".25" stroke-width="1" stroke-dasharray="3 3"/>
+  <ellipse cx="124" cy="110" rx="58" ry="70" fill="url(#w)"/>
+  <g transform="translate(300 108)">${ros.join('')}<circle r="22" fill="none" stroke="${ink}" stroke-opacity=".5" stroke-width="2"/></g>
+  <text x="32" y="58" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="40" fill="${ink}">${d}</text>
+  <text x="428" y="190" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="46" fill="${ink}">Rs ${d}</text>
+  <text x="300" y="44" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="600" font-size="15" letter-spacing="3" fill="${ink}" fill-opacity=".75">RUPEES</text>
+  <rect x="404" y="24" width="12" height="168" fill="${ink}" fill-opacity=".28"/>
+  <g fill="${ink}" fill-opacity=".55"><circle cx="40" cy="150" r="5"/><circle cx="40" cy="166" r="5"/><circle cx="40" cy="182" r="5"/></g>
+  </svg>`;
+}
+const NOTE = { a: noteSVG('5000', '#ece4c2', '#d6cb96', '#5f6a2e'), b: noteSVG('1000', '#e4eaf0', '#c3d0de', '#2f4d73'), c: noteSVG('500', '#e3ecd9', '#c4d6b0', '#3d6b3a') };
+function makeNote(parent, kind, x, y, s, rx, ry, rz, A, k, ph) {
+  const url = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(NOTE[kind]) + '")';
+  const n = document.createElement('div'); n.className = 'note';
+  n.style.left = x + 'px'; n.style.top = y + 'px';
+  n.style.transform = `scale(${s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+  const N = 46, W = 460 / N; let px = 0, pz = 0;
+  for (let i = 0; i < N; i++) {
+    const t = (i + .5) / N, th = A * Math.sin(2 * Math.PI * k * t + ph);          // local bend angle (deg)
+    const st = document.createElement('i');
+    st.style.width = (W + .9) + 'px'; st.style.left = '0px';
+    st.style.backgroundImage = url; st.style.backgroundPosition = (-i * W) + 'px 0'; st.style.backgroundSize = '460px 216px';
+    st.style.transformOrigin = '0 50%';
+    st.style.transform = `translate3d(${px}px,0,${pz}px) rotateY(${th}deg)`;
+    const sh = .78 + .26 * Math.cos((th + 25) * Math.PI / 180);
+    st.style.filter = `brightness(${sh.toFixed(3)})`;
+    n.appendChild(st);
+    px += W * Math.cos(th * Math.PI / 180); pz -= W * Math.sin(th * Math.PI / 180);
+  }
+  n.style.filter = 'drop-shadow(0 22px 18px rgba(11,31,69,.20))';
+  parent.appendChild(n);
+}
+const box = document.getElementById('notes');
+//        kind  x    y    s    rx   ry   rz   A   k    ph
+makeNote(box, 'a', 470, 140, 1.00, 18, -14, -58, 62, 1.0, 0.4);
+makeNote(box, 'a', 120, 300, 0.92, 32, 18, 24, 40, 0.7, 2.2);
+makeNote(box, 'b', 700, 160, 0.95, -22, 20, -38, 52, 0.8, 1.2);
+makeNote(box, 'a', 690, 390, 0.82, 52, -20, 10, 34, 0.6, -1.0);
+makeNote(box, 'c', 560, -40, 0.72, 40, 10, 6, 30, 0.6, 1.8);
+makeNote(box, 'b', 140, 70, 0.55, 30, -30, -24, 58, 0.9, 0.2);
+makeNote(box, 'c', 330, 320, 0.42, 48, 20, -12, 40, 0.8, 1.0);
+makeNote(box, 'a', 450, 110, 0.30, 20, -20, 30, 40, 0.8, 1.0);
+makeNote(box, 'c', 100, 460, 0.30, 10, 30, 14, 40, 0.8, 0.1);
+makeNote(box, 'b', 840, 330, 0.40, 40, 20, -16, 40, 0.8, 2.3);
+makeNote(box, 'a', 760, -40, 0.62, 25, -10, 160, 42, 0.8, 1.4);
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => 0))));
+</script>
+</body></html>
