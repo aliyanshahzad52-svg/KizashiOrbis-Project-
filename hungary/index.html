@@ -3,7 +3,8 @@
 <!-- OrbisNexa — Study in Hungary at IBS (1080 x 1350). Follows the supplied poster's layout top to bottom:
      logo, headline + two sub lines, intake/deadline badge, hero photo, "Why study at IBS?" panel (left),
      requirements + popular fields panel (right), closing strip — rebuilt in OrbisNexa branding, then the usual ending.
-     Hero photo: Hungarian Parliament, Budapest (Nan Palmero, CC BY 2.0, Wikimedia Commons). -->
+     Hero: Hungarian Parliament seen across the Danube, sky removed so it sits on the clean cloudy background as in the reference
+     (photo Christian Gebhardt / Bybbisch94, CC BY-SA 4.0, Wikimedia Commons). -->
 <style>
   @font-face { font-family: C; font-weight: 800; src: url(assets/barlow-condensed-latin-800-normal.woff2); }
   @font-face { font-family: C; font-weight: 900; src: url(assets/barlow-condensed-latin-900-normal.woff2); }
@@ -34,12 +35,7 @@
   #badge .r b { display: block; font: 700 27px/1.2 P; color: #bfe4ff; }
   #badge::after { content: ''; position: absolute; top: 0; left: var(--sx, -140px); width: 80px; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent); transform: skewX(-20deg); }
   /* hero photo */
-  #hero { left: 0; top: 470px; width: 1080px; height: 420px; overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 82%, transparent 100%); }
-  #hero img { position: absolute; left: 0; top: -40px; width: 1080px; height: 472px; object-fit: cover; object-position: 50% 45%; }
-  #chip { left: 40px; top: 772px; display: flex; align-items: center; gap: 8px; padding: 9px 18px 9px 12px; border-radius: 30px; background: rgba(255,255,255,.94);
-    font: 600 20px/1 P; color: var(--navy2); box-shadow: 0 8px 20px rgba(11,31,69,.25); }
-  #chip svg { width: 22px; height: 22px; fill: var(--azure); }
+  #hero { left: 70px; top: 471px; width: 940px; transform-origin: 50% 90%; }
   /* panels */
   .pn { top: 832px; height: 350px; border-radius: 22px; box-sizing: border-box; padding: 24px 26px; color: #fff; box-shadow: 0 22px 44px rgba(11,31,69,.3); }
   #why { left: 22px; width: 572px; background: linear-gradient(160deg, #13306a 0%, #0b1f45 100%); }
@@ -77,8 +73,7 @@
 </style></head>
 <body><div id="p">
   <div id="clouds" class="abs"></div>
-  <div id="hero" class="abs"><img src="assets/budapest.jpg" alt=""></div>
-  <div id="chip" class="abs"><span data-i="pin"></span>Budapest, Hungary</div>
+  <img id="hero" class="abs" src="assets/parliament.png" alt="Hungarian Parliament, Budapest">
   <img id="logo" class="abs" src="assets/logo.png" alt="OrbisNexa Consultancy">
   <div id="h1" class="abs">Study in Hungary</div>
   <div id="h2" class="abs"><span class="a">At International Business School (IBS)</span><span class="b">Earn a British or Irish degree in the heart of Europe.</span></div>
@@ -105,7 +100,7 @@
     <div class="num"><span class="ic p"></span><span class="ic wa"></span><b>+92 312 4222204</b></div>
   </div>
   <div id="eaddr" class="abs"><span class="ic pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
-  <div id="credit" class="abs">Photo: Hungarian Parliament, Budapest — Nan Palmero, CC BY 2.0, via Wikimedia Commons</div>
+  <div id="credit" class="abs">Photo: Hungarian Parliament, Budapest — Christian Gebhardt, CC BY-SA 4.0, via Wikimedia Commons</div>
 </div>
 <script src="assets/gsap.min.js"></script>
 <script>
@@ -142,9 +137,8 @@ tl.fromTo('#badge .d', { scaleY: 0 }, { scaleY: 1, duration: .35, ease: 'power3.
 tl.fromTo('#badge .r', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: .45, ease: 'power3.out' }, 3.0); S('click', 3.0, .25);
 tl.fromTo('#badge .r b', { scale: 1.5, opacity: 0, transformOrigin: '0% 50%' }, { scale: 1, opacity: 1, duration: .4, ease: 'power4.in' }, 3.25); S('stamp', 3.62, .4);
 // hero photo
-tl.fromTo('#hero', { clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0% 0 0%)', duration: 1.0, ease: 'power3.inOut' }, 3.9); S('whoosh', 3.9, .35);
-tl.fromTo('#hero img', { scale: 1.18 }, { scale: 1.0, duration: POSTER - 3.9, ease: 'power1.out' }, 3.9);
-tl.fromTo('#chip', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .5, ease: 'back.out(1.8)' }, 4.8); S('pop', 4.85, .3);
+tl.fromTo('#hero', { opacity: 0, y: 70, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.2, ease: 'power3.out' }, 3.9); S('whoosh', 3.9, .35); S('impact_soft', 4.6, .3);
+tl.fromTo('#hero', { scale: 1.05 }, { scale: 1.0, duration: POSTER - 3.9, ease: 'power1.out' }, 3.9);
 // left panel
 tl.fromTo('#why', { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: .75, ease: 'power3.out' }, 5.4); S('whoosh', 5.4, .35); S('impact_soft', 5.9, .3);
 tl.fromTo('#why .pt', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .4 }, 5.85);
@@ -167,7 +161,6 @@ tl.fromTo('#close .c', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .45 
 tl.fromTo('#why em', { textShadow: '0 0 0 rgba(92,188,255,0)' }, { textShadow: '0 0 18px rgba(92,188,255,.95)', duration: .45, yoyo: true, repeat: 1 }, 14.4); S('coin', 14.45, .3);
 tl.fromTo('#badge', { '--sx': '-140px' }, { '--sx': '640px', duration: .9, ease: 'power2.inOut' }, 15.4); S('shimmer', 15.45, .2);
 tl.to('#badge', { scale: 1.04, duration: .35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 15.5);
-tl.fromTo('#chip', { scale: 1 }, { scale: 1.06, duration: .35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 16.6); S('pop', 16.6, .2);
 // ENDING — white card, logo comes down from the top with a full turn into the centre, contacts underneath
 S('reverse_swell', END - 1.15, .25);
 tl.to('#white', { y: 0, duration: .6, ease: 'power3.inOut' }, END); S('whoosh', END, .35);
