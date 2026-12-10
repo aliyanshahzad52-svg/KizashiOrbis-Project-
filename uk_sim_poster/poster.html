@@ -10,63 +10,62 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden;background:var(--navy)}
 #p{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:P,sans-serif;
-  background:radial-gradient(900px 760px at 560px 640px,#1667bf 0%,#0d4c97 38%,#0a2f66 70%,#0b1f45 100%)}
+  background:radial-gradient(820px 700px at 640px 520px,#1a72cc 0%,#11559f 40%,#0b3a78 72%,#0b2550 100%)}
 .abs{position:absolute}
-/* window-light shafts, like sunlight falling through a frame */
-#light{inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.55;filter:blur(14px)}
-#glow{left:240px;top:330px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(92,188,255,.38),rgba(92,188,255,0))}
-#floor{left:0;right:0;top:1040px;height:310px;background:linear-gradient(#0000,rgba(4,14,36,.45))}
-#logo{right:0;top:42px;height:104px;width:300px;background:#fff;border-radius:52px 0 0 52px;display:grid;place-items:center;
-  box-shadow:0 10px 30px rgba(0,10,40,.35)}
-#logo img{height:84px}
-#h1{left:0;width:1080px;top:196px;text-align:center;color:#fff;font:800 80px/1 P;letter-spacing:-1.5px;text-shadow:0 6px 24px rgba(0,10,40,.45)}
-#h2{left:0;width:1080px;top:304px;display:flex;justify-content:center;align-items:center;gap:16px;color:#fff;font:500 44px/1 P;letter-spacing:-.4px}
-#h2 b{font-weight:700;color:var(--navy2);padding:10px 22px 12px;border-radius:14px;
-  background:linear-gradient(135deg,#d9f0ff 0%,#8fd3ff 45%,#5cbcff 100%);box-shadow:0 8px 22px rgba(0,10,40,.35),inset 0 2px 0 rgba(255,255,255,.7)}
-/* 3D SIM card */
-#scene{left:0;top:0;width:1080px;height:1350px}
-#card{position:absolute;left:262px;top:770px;width:540px;height:338px;transform-origin:50% 0;transform:perspective(1500px) rotateY(-14deg) rotateX(4deg)}
-.L{position:absolute;inset:0;clip-path:polygon(0 0,86% 0,100% 18%,100% 100%,0 100%);border-radius:0}
-.ed{background:linear-gradient(90deg,#c7ced8,#eef2f7 40%,#9aa6b6)}
-#face{overflow:hidden}
+/* window shadows falling across the wall (as in the reference) */
+#win{left:0;top:0;pointer-events:none;filter:blur(18px);opacity:.55}
+/* floor plane */
+#floor{left:0;right:0;top:1100px;height:250px;background:linear-gradient(rgba(8,40,88,0),#0a3470 18%,#08295a 60%,#071f46)}
+#floorline{left:0;right:0;top:1130px;height:40px;background:linear-gradient(rgba(120,190,255,.10),rgba(120,190,255,0))}
+#logo{right:0;top:56px;height:82px;width:292px;background:#fff;border-radius:41px 0 0 41px;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(0,10,40,.35)}
+#logo img{height:68px}
+#h1{left:0;width:1080px;top:256px;text-align:center;color:#fff;font:700 68px/1 P;letter-spacing:-1px;text-shadow:0 5px 20px rgba(0,10,40,.4)}
+#h2{left:0;width:1080px;top:356px;display:flex;justify-content:center;align-items:center;gap:10px;color:#fff;font:500 40px/1 P;letter-spacing:-.4px}
+#h2 b{font-weight:500;color:#fff;padding:6px 14px 8px;border-radius:9px;
+  background:var(--navy2);box-shadow:0 6px 18px rgba(0,10,40,.35),inset 0 0 0 1.5px rgba(92,188,255,.45)}
+/* SIM card */
+#cshadow{left:150px;top:1100px;width:640px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,8,26,.75),rgba(0,8,26,0));filter:blur(8px)}
+#card{left:280px;top:713px;width:432px;height:434px}
+.L{position:absolute;inset:0;border-radius:16px;clip-path:polygon(0 0,82% 0,100% 15%,100% 100%,0 100%)}
+.ed{background:linear-gradient(180deg,#f4f7fb,#c9d2de)}
+#face{overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.65)}
 #face svg.flag{position:absolute;inset:0;width:100%;height:100%}
-#gloss{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.06) 32%,rgba(255,255,255,0) 50%,rgba(255,255,255,.12) 80%,rgba(255,255,255,0) 100%)}
-#rim{position:absolute;inset:0}
-#chip{position:absolute;left:48px;top:138px;width:178px;height:150px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
-#legsh{position:absolute;inset:0;pointer-events:none}
-#shadow{left:240px;top:1092px;width:620px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,6,20,.7),rgba(0,6,20,0));filter:blur(6px)}
-#student{left:452px;top:394px;height:600px}
-#body{left:0;width:1080px;top:1186px;text-align:center;color:rgba(255,255,255,.95);font:500 27px/1.42 P;letter-spacing:-.1px}
+#gloss{position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.05) 35%,rgba(255,255,255,0) 55%,rgba(0,0,0,.10) 100%)}
+#chip{position:absolute;left:93px;top:116px;width:232px;height:211px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}
+#student{left:442px;top:415px;height:540px}
+#body{left:0;width:1080px;top:1172px;text-align:center;color:#fff;font:500 27px/1.45 P;letter-spacing:-.1px}
 /* footer bar */
-#foot{left:0;bottom:0;width:1080px;height:84px;display:flex}
-#fl{width:470px;background:linear-gradient(135deg,var(--azure),var(--royal));display:flex;align-items:center;justify-content:center;gap:14px;color:#fff}
-#fr{flex:1;background:#081733;display:flex;align-items:center;justify-content:center;gap:14px;color:rgba(255,255,255,.92);font:500 20px/1.3 P}
-.ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
-.ic svg{width:22px;height:22px;fill:#fff}
+#foot{left:0;bottom:0;width:1080px;height:58px;display:flex}
+#fl{width:540px;background:linear-gradient(135deg,var(--azure),var(--royal));display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font:600 21px/1 P;letter-spacing:-.2px}
+#fr{flex:1;background:#081733;display:flex;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,.92);font:500 17.5px/1 P}
+.ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ic svg{width:19px;height:19px;fill:#fff}
 .wa{background:#25d366}.pin{background:var(--azure)}
-#nums{font:600 21px/1.28 P;letter-spacing:-.2px}
+.sep{width:2px;height:22px;background:rgba(255,255,255,.5)}
 </style></head>
 <body><div id="p">
-  <svg id="light" class="abs" width="1080" height="1350" viewBox="0 0 1080 1350">
-    <defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd8ff" stop-opacity=".55"/><stop offset="1" stop-color="#5cbcff" stop-opacity="0"/></linearGradient></defs>
-    <g transform="translate(560,-40) skewX(-28)">
-      <rect x="0" y="0" width="190" height="300" fill="url(#sh)"/><rect x="214" y="0" width="190" height="300" fill="url(#sh)"/>
-      <rect x="0" y="324" width="190" height="300" fill="url(#sh)" opacity=".7"/><rect x="214" y="324" width="190" height="300" fill="url(#sh)" opacity=".7"/>
+  <svg id="win" class="abs" width="1080" height="1350" viewBox="0 0 1080 1350">
+    <g transform="translate(700,170) skewX(-18) rotate(6)">
+      <rect x="0" y="0" width="560" height="980" fill="#8fd0ff" opacity=".22"/>
+      <rect x="250" y="-40" width="46" height="1080" fill="#05183a" opacity=".85"/>
+      <rect x="-60" y="430" width="700" height="44" fill="#05183a" opacity=".85"/>
+      <rect x="-20" y="-40" width="30" height="1080" fill="#05183a" opacity=".6"/>
     </g>
   </svg>
-  <div id="glow" class="abs"></div><div id="floor" class="abs"></div>
+  <div id="floor" class="abs"></div><div id="floorline" class="abs"></div>
   <div id="logo" class="abs"><img src="assets/logo.png" alt="OrbisNexa"></div>
   <div id="h1" class="abs">Landed in the UK?</div>
   <div id="h2" class="abs"><span>Your First Essential:</span><b>A SIM Card</b></div>
 
-  <div id="shadow" class="abs"></div>
-  <div id="scene" class="abs"><div id="card"></div></div>
+  <div id="cshadow" class="abs"></div>
+  <div id="card" class="abs"></div>
   <img id="student" class="abs" src="assets/student.png" alt="">
 
   <div id="body" class="abs">Stay connected, access maps, contact your university,<br>and start your journey with confidence.</div>
   <div id="foot" class="abs">
-    <div id="fl"><span class="ic wa" data-i="wa"></span><div id="nums">+92 370 0035896<br>+92 312 4222204</div></div>
-    <div id="fr"><span class="ic pin" data-i="pin"></span><div>Iqbal, 8 Allama, Raza Block Town,<br>Lahore, Pakistan</div></div>
+    <div id="fl"><span class="ic wa" data-i="wa"></span>+92 370 0035896<span class="sep"></span>+92 312 4222204</div>
+    <div id="fr"><span class="ic pin" data-i="pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
   </div>
 </div>
 <script>
@@ -76,10 +75,10 @@ const ICONS={
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ICONS[e.dataset.i]);
 
 const card=document.getElementById('card');
-// extruded edge: stacked silhouettes behind the face
-const DEPTH=22;
-for(let i=DEPTH;i>=1;i--){const l=document.createElement('div');l.className='L ed';l.style.transform=`translate(${i*.7}px,${i*.85}px)`;
-  const k=i/DEPTH; l.style.filter=`brightness(${.55+.45*(1-k)})`;card.appendChild(l);}
+// card thickness: stacked silhouettes offset up-left so the top and left edges show, as in the reference
+const DEPTH=16;
+for(let i=DEPTH;i>=1;i--){const l=document.createElement('div');l.className='L ed';l.style.transform=`translate(${-i*.55}px,${-i*.6}px)`;
+  l.style.filter=`brightness(${.82+.18*(1-i/DEPTH)})`;card.appendChild(l);}
 const face=document.createElement('div');face.className='L';face.id='face';
 face.innerHTML=`
 <svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="none">
@@ -90,32 +89,33 @@ face.innerHTML=`
  <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
  <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
 </svg>
-<svg id="chip" viewBox="0 0 178 150">
+<svg id="chip" viewBox="0 0 232 211">
  <defs>
-  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#e9c46a"/><stop offset=".7" stop-color="#c9973a"/><stop offset="1" stop-color="#f2d58a"/></linearGradient>
-  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8dc" stop-opacity=".8"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".3" stop-color="#e5c06a"/><stop offset=".55" stop-color="#cfa14a"/><stop offset=".8" stop-color="#e8c878"/><stop offset="1" stop-color="#c89a45"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
  </defs>
- <rect x="1" y="1" width="176" height="148" rx="26" fill="url(#g)" stroke="#9a7128" stroke-width="2"/>
- <g fill="none" stroke="#8a6322" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M2 48 H52 Q64 48 64 36 V2"/><path d="M2 102 H52 Q64 102 64 114 V148"/>
-  <path d="M176 48 H126 Q114 48 114 36 V2"/><path d="M176 102 H126 Q114 102 114 114 V148"/>
-  <path d="M2 75 H44"/><path d="M176 75 H134"/>
-  <rect x="64" y="44" width="50" height="62" rx="10"/>
+ <rect x="1.5" y="1.5" width="229" height="208" rx="30" fill="url(#g)" stroke="#8d6626" stroke-width="3"/>
+ <g fill="none" stroke="#6f4f1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 60 H70 Q86 60 86 44 V2"/>
+  <path d="M2 150 H70 Q86 150 86 166 V209"/>
+  <path d="M2 105 H62"/>
+  <path d="M230 60 H162 Q146 60 146 44 V2"/>
+  <path d="M230 150 H162 Q146 150 146 166 V209"/>
+  <path d="M230 105 H170"/>
+  <path d="M86 44 V166 M146 44 V166"/>
  </g>
- <rect x="1" y="1" width="176" height="148" rx="26" fill="url(#g2)"/>
+ <rect x="1.5" y="1.5" width="229" height="208" rx="30" fill="url(#g2)"/>
 </svg>
-<div id="gloss"></div>
-<svg id="rim" viewBox="0 0 540 338" preserveAspectRatio="none"><polygon points="1.5,1.5 463,1.5 538.5,61 538.5,336.5 1.5,336.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/></svg>
-`;
+<div id="gloss"></div>`;
 card.appendChild(face);
 
 window.ready=(async()=>{
   await document.fonts.ready;
   const img=document.getElementById('student'); await img.decode();
-  // soft shadow of the student falling onto the card face (a darkened, blurred copy clipped by the face)
-  const sh=document.createElement('img'); sh.src=img.src; sh.id='legsh2';
-  sh.style.cssText=`position:absolute;left:${img.offsetLeft-262+16}px;top:${img.offsetTop-770+22}px;height:600px;filter:brightness(0) blur(9px);opacity:.5`;
-  document.getElementById('face').insertBefore(sh,document.getElementById('gloss'));
+  // soft shadow of the legs cast onto the card face
+  const sh=document.createElement('img'); sh.src=img.src;
+  sh.style.cssText=`position:absolute;left:${img.offsetLeft-280-18}px;top:${img.offsetTop-713+16}px;height:${img.height}px;filter:brightness(0) blur(8px);opacity:.42`;
+  face.insertBefore(sh,document.getElementById('gloss'));
   return true;
 })();
 </script>
