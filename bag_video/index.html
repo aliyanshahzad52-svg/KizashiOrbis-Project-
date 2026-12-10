@@ -40,12 +40,10 @@
   #h1 .sp { width: 40px; }
   #h2 { left: 0; width: 1080px; top: 232px; text-align: center; font: 500 40px/1 P; letter-spacing: 5px; color: #fff; text-shadow: 0 4px 14px rgba(0,10,40,.5); white-space: nowrap; }
   /* bottom copy */
-  #tag { left: 0; width: 1080px; top: 1212px; text-align: center; font: 700 38px/1 P; letter-spacing: -.6px; color: #fff; text-shadow: 0 4px 16px rgba(0,10,40,.55); }
-  #tag span { display: inline-block; }
-  #tag .k { color: #8fd3ff; }
-  #cta { left: 0; width: 1080px; top: 1254px; display: flex; justify-content: center; align-items: center; gap: 22px; }
-  #enq { position: relative; overflow: hidden; height: 66px; padding: 0 30px; border-radius: 18px; display: grid; place-items: center;
-    background: linear-gradient(135deg, #bfe6ff 0%, #8fd3ff 40%, #5cbcff 100%); color: var(--navy2); font: 700 34px/1 P; letter-spacing: -.5px;
+  #tag { left: 0; width: 1080px; top: 1208px; display: flex; justify-content: center; }
+  #cta { left: 0; width: 1080px; top: 1276px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+  #enq { position: relative; overflow: hidden; height: 58px; padding: 0 44px; border-radius: 29px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #bfe6ff 0%, #8fd3ff 40%, #5cbcff 100%); color: var(--navy2); font: 700 32px/1 P; letter-spacing: -.3px;
     box-shadow: 0 10px 24px rgba(0,10,40,.35), inset 0 2px 0 rgba(255,255,255,.7); }
   #enq::after { content: ''; position: absolute; top: 0; bottom: 0; width: 90px; left: var(--sx, -140px);
     background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent); transform: skewX(-20deg); }
@@ -53,8 +51,8 @@
   #nums .ic { width: 40px; height: 40px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
   #nums .ic svg { width: 24px; height: 24px; fill: #fff; }
   #nums .sep { width: 2px; height: 32px; background: rgba(255,255,255,.45); }
-  #foot { left: 0; width: 1080px; top: 1324px; text-align: center; font: 600 21px/1 P; color: rgba(255,255,255,.9); letter-spacing: .3px; }
-  #foot span { font-weight: 400; color: rgba(255,255,255,.75); }
+  #foot { left: 0; width: 1080px; top: 1316px; display: flex; justify-content: center; align-items: center; gap: 10px; font: 500 22px/1 P; color: rgba(255,255,255,.92); letter-spacing: .2px; text-shadow: 0 2px 10px rgba(0,10,40,.45); }
+  #foot .eic { width: 30px; height: 30px; background: var(--azure); box-shadow: 0 3px 10px rgba(0,0,0,.25); } #foot .eic svg { width: 17px; height: 17px; }
   /* ending card (same as the other OrbisNexa videos) */
   #white { left: 0; top: 0; width: 1080px; height: 1350px; background: radial-gradient(900px 900px at 50% 40%, #fff 0%, #f3f7fc 60%, #e6eef8 100%); transform: translateY(100%); z-index: 50; }
   #elogo { left: 290px; top: 250px; width: 500px; z-index: 51; opacity: 0; }
@@ -95,10 +93,10 @@
   <div id="h1" class="abs"></div>
   <div id="h2" class="abs">SO MANY DESTINATIONS</div>
 
-  <div id="tag" class="abs"><span>UK</span> <span>or</span> <span>Canada?</span> <span class="k">You</span> <span class="k">pick.</span> <span class="k">We</span> <span class="k">plan.</span></div>
-  <div id="cta" class="abs"><div id="enq">Enquire Now</div>
+  <div id="tag" class="abs"><div id="enq">Inquire Now</div></div>
+  <div id="cta" class="abs">
     <div id="nums"><span class="ic"></span>+92 370 0035896<span class="sep"></span>+92 312 4222204</div></div>
-  <div id="foot" class="abs">OrbisNexa Consultancy <span>· Lahore, Pakistan</span></div>
+  <div id="foot" class="abs"><span class="eic pin"></span>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
 
   <div id="white" class="abs"></div>
   <img id="elogo" class="abs" src="assets/logo.png" alt="">
@@ -250,7 +248,7 @@ const FRAMES = [0xd7e2f0, 0x5cbcff, 0xe3c27a, 0x1b86d6];      // silver, sky, ch
 const DEST = [
   ['USA', 'usa', 214, 764, -7, 10], ['UK', 'uk', 428, 748, 3, -4], ['CANADA', 'canada', 652, 752, -3, 5], ['AUSTRALIA', 'australia', 866, 768, 7, -10],
   ['FRANCE', 'france', 152, 926, 5, 12], ['GERMANY', 'germany', 382, 916, -4, 4], ['ITALY', 'italy', 622, 918, 4, -4], ['DUBAI (UAE)', 'dubai', 880, 926, -6, -11],
-  ['FINLAND', 'finland', 280, 1104, -5, 8], ['SWEDEN', 'sweden', 540, 1110, 2, 0], ['MALAYSIA', 'malaysia', 800, 1102, 6, -8],
+  ['FINLAND', 'finland', 280, 1102, -5, 8], ['SWEDEN', 'sweden', 540, 1098, 2, 0], ['MALAYSIA', 'malaysia', 800, 1104, 6, -8],
 ];
 const loader = new THREE.TextureLoader();
 const tiles = DEST.map((d, i) => {
@@ -331,10 +329,9 @@ tl.fromTo('#chip', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .6, eas
 S('swoosh_up', .7, .35);                                         // student rises into view
 S('whoosh', 2.4, .3);
 DEST.forEach((d, i) => { S('pop', 3.05 + i * .3 + .18, .32); });
-tl.fromTo('#tag span', { opacity: 0, y: 26, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .45, stagger: .08, ease: 'back.out(2.2)' }, 6.75); S('swoosh_up', 6.75, .25);
-tl.fromTo('#enq', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .55, ease: 'back.out(2.2)' }, 7.3); S('impact_soft', 7.4, .3);
-tl.fromTo('#nums', { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .55, ease: 'power3.out' }, 7.5); S('click', 7.55, .25);
-tl.fromTo('#foot', { opacity: 0 }, { opacity: 1, duration: .6 }, 7.8);
+tl.fromTo('#enq', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .55, ease: 'back.out(2.2)' }, 6.85); S('impact_soft', 6.95, .3);
+tl.fromTo('#nums', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .55, ease: 'power3.out' }, 7.3); S('click', 7.35, .25);
+tl.fromTo('#foot', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: 'power3.out' }, 7.7);
 S('shimmer', 7.75, .3); S('coin', 8.2, .28);                    // UK picked
 S('shimmer', 10.25, .3); S('coin', 10.7, .28);                  // Canada picked
 tl.fromTo('#enq', { '--sx': '-140px' }, { '--sx': '420px', duration: .9, ease: 'power2.inOut' }, 12.2); S('shimmer', 12.25, .2);
