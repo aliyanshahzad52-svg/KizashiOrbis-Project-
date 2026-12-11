@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cover</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@page{size:A4;margin:0}
+body{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff}
+.page{position:absolute;inset:0;overflow:hidden}
+.cwm{position:absolute;right:-48mm;top:60mm;width:150mm;opacity:.035}
+.toprule{position:absolute;left:0;right:0;top:0;height:5mm;background:linear-gradient(90deg,var(--navy2),var(--royal) 60%,var(--sky))}
+.logo{position:absolute;left:20mm;top:20mm;width:58mm}
+.ed{position:absolute;right:20mm;top:24mm;text-align:right;font-family:Poppins;font-weight:600;font-size:7.6pt;letter-spacing:.22em;color:var(--azure);text-transform:uppercase;line-height:1.9}
+.ed span{display:block;color:var(--mute);font-weight:500;letter-spacing:.14em}
+.main{position:absolute;left:20mm;right:20mm;top:104mm}
+.main .k{font-family:Poppins;font-weight:600;font-size:8.4pt;letter-spacing:.24em;text-transform:uppercase;color:var(--azure);display:flex;align-items:center;gap:10px}
+.main .k:before{content:"";width:12mm;height:2px;background:var(--azure)}
+.main h1{font-size:31pt;line-height:1.14;font-weight:700;color:var(--navy2);margin:9pt 0 0;letter-spacing:-.01em}
+.main h1 em{font-style:normal;color:var(--royal)}
+.main p{font-size:11pt;line-height:1.6;color:var(--mute);margin:12pt 0 0;max-width:150mm}
+.chips{display:flex;gap:7pt;margin-top:17pt}
+.chip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:30px;padding:5pt 11pt 5pt 7pt;font-family:Poppins;font-weight:500;font-size:8.6pt;color:var(--navy2);background:#fff}
+.chip i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(27,134,214,.1);color:var(--royal)}
+.chip svg{width:12px;height:12px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:74mm;background:var(--navy2);color:#cfe0f5;overflow:hidden}
+.foot:before{content:"";position:absolute;left:-10mm;right:-10mm;top:-1px;height:1.4mm;background:linear-gradient(90deg,var(--sky),var(--azure) 40%,transparent)}
+.foot .arc{position:absolute;right:-40mm;top:-60mm;width:140mm;height:140mm;border-radius:50%;border:1px solid rgba(92,188,255,.18)}
+.foot .arc2{position:absolute;right:-20mm;top:-40mm;width:100mm;height:100mm;border-radius:50%;border:1px solid rgba(92,188,255,.12)}
+.cols{position:absolute;left:20mm;right:20mm;top:14mm;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10mm}
+.cols b{display:block;font-family:Poppins;font-weight:600;font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin-bottom:3pt}
+.cols div{font-size:9pt;line-height:1.5;color:#e6effa}
+.contact{position:absolute;left:20mm;right:20mm;bottom:13mm;border-top:1px solid rgba(255,255,255,.14);padding-top:9pt;display:flex;gap:16pt;align-items:center;font-size:9pt;color:#fff}
+.contact span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.contact svg{width:13px;height:13px;color:var(--sky)}
+.contact .addr{margin-left:auto}
+</style></head><body>
+<!--ICONS-->
+<div class="page">
+  <div class="toprule"></div>
+  <img class="cwm" src="assets/logo.png" alt="">
+  <img class="logo" src="assets/logo.png" alt="OrbisNexa Consultancy">
+  <div class="ed">Student Guide<span>Edition · December 2026</span></div>
+  <div class="main">
+    <div class="k">Pakistan → Italy · Study visa documentation</div>
+    <h1>Student Document Attestation,<br><em>Apostille &amp; Translation</em> Guide</h1>
+    <p>A complete, step-by-step guide to board verification, the IBCC and HEC online attestation portals, MOFA Apostille, the Family Registration Certificate, sponsor affidavit and Italian translation, for students, parents and consultancy staff.</p>
+    <div class="chips">
+      <div class="chip"><i><svg><use href="#i-stamp"/></svg></i>IBCC Portal</div>
+      <div class="chip"><i><svg><use href="#i-building"/></svg></i>HEC e-Attestation</div>
+      <div class="chip"><i><svg><use href="#i-globe"/></svg></i>MOFA Apostille</div>
+      <div class="chip"><i><svg><use href="#i-lang"/></svg></i>Italian Translation</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="arc"></div><div class="arc2"></div>
+    <div class="cols">
+      <div><b>Prepared by</b>OrbisNexa Consultancy<br>Lahore, Pakistan</div>
+      <div><b>Verified against</b>Official IBCC and HEC websites, 11 December 2026. Items marked "Confirm" must be checked before use.</div>
+      <div><b>Intended for</b>Students, parents and OrbisNexa counselling staff</div>
+    </div>
+    <div class="contact">
+      <span><svg><use href="#i-phone"/></svg><svg><use href="#i-wa"/></svg>+92 370 0035896</span>
+      <span><svg><use href="#i-phone"/></svg><svg><use href="#i-wa"/></svg>+92 312 4222204</span>
+      <span class="addr"><svg><use href="#i-pin"/></svg>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</span>
+    </div>
+  </div>
+</div>
+</body></html>

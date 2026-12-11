@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Back cover</title>
+<link rel="stylesheet" href="style.css">
+<style>
+@page{size:A4;margin:0}
+body{width:210mm;height:297mm;overflow:hidden;position:relative;background:var(--navy2)}
+.page{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120mm 120mm at 85% 10%,rgba(27,134,214,.35),transparent 70%),var(--navy2)}
+.arc{position:absolute;border-radius:50%;border:1px solid rgba(92,188,255,.14)}
+.card{position:absolute;left:50%;top:62mm;transform:translateX(-50%);width:120mm;background:#fff;border-radius:6mm;padding:12mm 12mm 10mm;text-align:center;box-shadow:0 10mm 30mm rgba(0,0,0,.25)}
+.card img{width:70mm}
+.card h3{justify-content:center;font-size:12pt;color:var(--navy2);margin:8mm 0 2mm}
+.card p{font-size:9.2pt;color:var(--mute);margin:0}
+.ct{position:absolute;left:20mm;right:20mm;top:190mm;color:#fff}
+.row{display:flex;align-items:center;gap:10px;font-size:11pt;padding:7pt 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.row svg{width:17px;height:17px;color:var(--sky);flex:none}
+.row b{font-family:Poppins;font-weight:600;font-size:7.4pt;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);width:36mm}
+.note{position:absolute;left:20mm;right:20mm;bottom:16mm;font-size:7.6pt;line-height:1.5;color:#9db7d8}
+</style></head><body>
+<!--ICONS-->
+<div class="page">
+  <div class="arc" style="width:180mm;height:180mm;right:-70mm;top:-60mm"></div>
+  <div class="arc" style="width:130mm;height:130mm;right:-45mm;top:-35mm"></div>
+  <div class="arc" style="width:160mm;height:160mm;left:-90mm;bottom:-70mm"></div>
+  <div class="card">
+    <img src="assets/logo.png" alt="OrbisNexa Consultancy">
+    <h3>Need help with your documents?</h3>
+    <p>Our counsellors review your certificates, plan the right route and track every step, from board verification to Italian translation.</p>
+  </div>
+  <div class="ct">
+    <div class="row"><svg><use href="#i-phone"/></svg><svg><use href="#i-wa"/></svg><b>Call / WhatsApp</b>+92 370 0035896</div>
+    <div class="row"><svg><use href="#i-phone"/></svg><svg><use href="#i-wa"/></svg><b>Call / WhatsApp</b>+92 312 4222204</div>
+    <div class="row"><svg><use href="#i-pin"/></svg><svg style="visibility:hidden"></svg><b>Visit</b>Iqbal, 8 Allama, Raza Block Town, Lahore, Pakistan</div>
+  </div>
+  <div class="note">© 2026 OrbisNexa Consultancy. This guide is for information and planning only and is not an official publication of IBCC, HEC, MOFA, NADRA or the Embassy of Italy. Fees and procedures are set by those authorities and may change. Always follow the official portal at the time of application.</div>
+</div>
+</body></html>
